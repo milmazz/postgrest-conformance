@@ -28,6 +28,6 @@ notes: >-
   insert into a compound-PK relation confirms with matchHeaderAbsent hLocation
   (InsertSpec.hs#L894-L903). Content-Length: 0 is present because the
   MutationCreate clause prepends contentLengthHeader unconditionally
-  (Response.hs#L126), and Content-Range is the insert range base 1 0 with no
-  count preference => "*/*" (Response.hs#L109-L110).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/ApiRequest/Preferences.hs#L176
+  (Response.hs#L125), and Content-Range is the insert range base 1 0 with no
+  count preference => "*/*" (Response.hs#L108-L109).
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/ApiRequest/Preferences.hs#L176

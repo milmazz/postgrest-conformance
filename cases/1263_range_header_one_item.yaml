@@ -13,4 +13,4 @@ expect:
   headers:
     Content-Range: "0-0/*"
 notes: "One-item Range request (0-0) returns a single row, Content-Range '0-0/*'. Mirrors RangeSpec.hs:527."
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RangeSpec.hs#L527
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RangeSpec.hs#L527

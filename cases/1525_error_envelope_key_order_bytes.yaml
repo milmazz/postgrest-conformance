@@ -13,7 +13,7 @@ expect:
 notes: >
   Pins the WIRE BYTES of the error envelope, which no other case can do.
   `errorPayload` constructs the object as [code, message, details, hint]
-  (Error.hs:70-76) but emits it through `JSON.encode` (Error.hs:67) over an
+  (Error.hs:71-77) but emits it through `JSON.encode` (Error.hs:68) over an
   aeson `KeyMap`. postgrest.cabal pins `aeson >= 2.0.3 && < 2.3`
   (postgrest.cabal:108) and neither postgrest.cabal nor cabal.project overrides
   aeson's `ordered-keymap` flag, whose default is True — so KeyMap is
@@ -36,4 +36,4 @@ notes: >
   Bier's default encoder (Elixir's stdlib `JSON`, via Bier.json_library/0)
   preserves insertion order, so an implementation that follows the
   construction order emits a byte-different body that only this case catches.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/io/test_settings.py#L299
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/io/test_settings.py#L299

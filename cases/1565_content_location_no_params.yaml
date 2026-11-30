@@ -10,4 +10,4 @@ expect:
   headers:
     Content-Location: "/simple_pk"
 notes: "No query params -> Content-Location omits the question mark. Mirrors QuerySpec.hs:1435-1441."
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L1435
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L1435

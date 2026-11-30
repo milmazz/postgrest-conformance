@@ -19,11 +19,11 @@ notes: >
   real signature. `schema: test` is load-bearing, not incidental: PGRST202
   qualifies every one of the three strings with the REQUESTED schema, not with
   the schema a matching function was eventually found in — `func = schema <>
-  "." <> procName` in both the message (Error.hs#L249) and the details
-  (Error.hs#L273), and `noRpcHint schema procName …` builds the hint the same
+  "." <> procName` in both the message (Error.hs#L254) and the details
+  (Error.hs#L278), and `noRpcHint schema procName …` builds the hint the same
   way ("Perhaps you meant to call the function " <> schema <> "." <>, Error.hs
-  #L375,
-  https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/Error.hs#L249).
+  #L380,
+  https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Error.hs#L254).
   Under the `rpc` fixture-set label the harness sends `Accept-Profile: rpc`
   (test/support/http_case.ex build_headers), so the wire text would have to
   read `rpc.add_them(…)`; `test` is suppressed as the default schema, which
@@ -32,4 +32,4 @@ notes: >
   404 and the hint's fuzzy match over that single overload's parameter list
   ("(a, b)" vs the supplied "(a, b, smthelse)") reproduce upstream's schema
   cache exactly.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RpcSpec.hs#L300
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RpcSpec.hs#L300

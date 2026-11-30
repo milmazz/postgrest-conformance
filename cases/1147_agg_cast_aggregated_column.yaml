@@ -22,4 +22,4 @@ notes: >
   `select sum((jsonb_col->>'key')::integer) from test.trash_details` => 24.
   Requires db-aggregates-enabled = true (see the harness_exposure gap in
   spec/select.yaml).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L88
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L88

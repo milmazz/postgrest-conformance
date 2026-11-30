@@ -23,7 +23,7 @@ notes: >
   Inside an embed the subquery's FROM is aliased: `addRels` sets
   `fromAlias = newAlias` with
   `newAlias = Just (qiName (relForeignTable r) <> "_" <> show depth)`
-  (Plan.hs:583), and the cited `getQualifiedIdentifier` turns that alias
+  (Plan.hs:580), and the cited `getQualifiedIdentifier` turns that alias
   into the qualifier of every selected column
   (`maybe mainQi (QualifiedIdentifier mempty) tblAlias`, bound at
   QueryBuilder.hs:66 and applied to the select list at L70). So the SQL selects
@@ -41,4 +41,4 @@ notes: >
   was. Siblings: 1532 (an unrelated preceding sibling does not move the
   alias), 1533 (the suffix is depth, not sequence), 1534 (many-to-many sets
   no alias).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/Query/QueryBuilder.hs#L305
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Query/QueryBuilder.hs#L305

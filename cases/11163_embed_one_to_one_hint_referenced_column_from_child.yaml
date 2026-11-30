@@ -1,0 +1,23 @@
+id: 11163
+feature: select/embed/one-to-one-hint-referenced-column
+request:
+  method: GET
+  path: /capital?select=name,country!id(name)
+  headers: { Accept: application/json }
+schema: test
+expect:
+  status: 200
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body_exact:
+    - {"name":"Kabul","country":{"name": "Afghanistan"}}
+    - {"name":"Algiers","country":{"name": "Algeria"}}
+notes: >
+  The mirror image of 11162, from the referencing table:
+  `/capital?select=name,country!id(name)` hints with `id`, the column of
+  `country` that `capital.country_id` references. Mirrors the third request of
+  "works when using column as hint" (QuerySpec.hs:863, request at L872; cited
+  line). Together the two pin that a column hint is matched against BOTH ends
+  of the foreign key (`matchFKSingleCol` or `matchFKRefSingleCol`,
+  Plan.hs:720-721), whichever table the request starts from.
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L872

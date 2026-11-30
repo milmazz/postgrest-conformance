@@ -17,4 +17,4 @@ expect:
 notes: >
   An RPC call (200) emits the full Server-Timing metric set. Mirrors
   ServerTimingSpec.hs:71-80.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/ServerTimingSpec.hs#L71
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/ServerTimingSpec.hs#L71

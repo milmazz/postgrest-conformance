@@ -1,0 +1,25 @@
+id: 11145
+feature: select/spread/to-one-inside-normal-embed
+request:
+  method: GET
+  path: /grandchild_entities?select=name,child_entity:child_entities(name,...entities(parent_name:name))&limit=1
+  headers: { Accept: application/json }
+schema: test
+expect:
+  status: 200
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body_exact:
+    - {"name":"grandchild entity 1","child_entity":{"name": "child entity 1", "parent_name": "entity 1"}}
+notes: >
+  A to-one spread NESTED INSIDE an ordinary (non-spread) embed:
+  `child_entities` stays a nested object and only its own
+  `...entities(parent_name:name)` child is hoisted, into that object — not
+  into the root row. Mirrors "works inside a normal embed"
+  (SpreadQueriesSpec.hs:45, request at L46). Every other to-one spread case in
+  the band (1126, 1127) spreads directly under the root, so none of them pins
+  WHERE the spread columns land when the spread's parent is itself an embed:
+  an implementer that hoists spread columns to the top-level row still passes
+  those, and answers this one with `parent_name` beside `name` at the root
+  instead of inside `child_entity`.
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L45

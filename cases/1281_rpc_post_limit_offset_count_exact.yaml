@@ -22,4 +22,4 @@ notes: >
   RpcSpec.hs:83). Verified against a freshly loaded bier_test:
   pagination.getitemrange(2,4) yields ids 3 and 4 (total 2), so offset=1
   limit=1 returns id 4 as window 1-1 and the status is 206.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RpcSpec.hs#L74
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RpcSpec.hs#L74

@@ -39,4 +39,4 @@ notes: >
   `test.getitemrange`, `RETURNS SETOF ordering.items`; `items` has ids 1..15 in
   the consolidated fixture DB, so the (0,15) window is the whole table and the
   count-less window is `0-14/*`.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RangeSpec.hs#L31
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RangeSpec.hs#L31

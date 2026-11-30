@@ -26,4 +26,4 @@ notes: >
   False (#L191), in: header + type: string (#L195-196). This closes the
   "preferParams empty-enum suppression ... covered indirectly" gap that
   openapi.yaml carried.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/OpenApi/OpenApiSpec.hs#L1131
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/OpenApi/OpenApiSpec.hs#L1131

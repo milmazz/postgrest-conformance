@@ -34,4 +34,4 @@ notes: >
   Fixture check against the consolidated bier_test: grandchild 2 hangs off
   child_entity 1 (entity 1); every other child keeps an empty array, and
   entities 3/4 own no children so the inner join removes them.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/EmbedInnerJoinSpec.hs#L204
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/EmbedInnerJoinSpec.hs#L204

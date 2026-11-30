@@ -44,4 +44,4 @@ notes: >
   `ordering.getitemrange(0,15)` returns `ordering.items` ids 1..15 (the
   consolidated fixture's whole table), reversed here by the desc clause. The
   count-less window stays `0-14/*`.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RangeSpec.hs#L31
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RangeSpec.hs#L31

@@ -22,4 +22,4 @@ notes: >-
   of 1498 (`$.postgrest.a_role`), same payload. Mirrors
   test_config.py:test_deprecated_role_claim_key over deprecatedroleclaims[0];
   upstream asserts the status only.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/io/fixtures/fixtures.yaml#L194
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/io/fixtures/fixtures.yaml#L194

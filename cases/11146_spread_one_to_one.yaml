@@ -1,0 +1,25 @@
+id: 11146
+feature: select/spread/one-to-one
+request:
+  method: GET
+  path: /country?select=name,...capital(capital:name)
+  headers: { Accept: application/json }
+schema: test
+expect:
+  status: 200
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body_exact:
+    - {"name":"Afghanistan","capital":"Kabul"}
+    - {"name":"Algeria","capital":"Algiers"}
+notes: >
+  A spread over a ONE-TO-ONE relationship (`capital.country_id` is a foreign
+  key under a UNIQUE constraint, so country -> capital is O2O, not O2M) hoists
+  the related column as a scalar, exactly like a many-to-one spread. Mirrors
+  "works on a one-to-one relationship" (SpreadQueriesSpec.hs:54, request at
+  L55). The contrast is 11100: there `...processes(...)` is one-to-many and
+  the same syntax yields a JSON ARRAY per column. The cardinality the schema
+  cache infers from the unique/PK foreign key is what selects
+  scalar-versus-array, and this is the only spread case whose scalar result
+  depends on that O2O inference rather than on a plain M2O foreign key.
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L54

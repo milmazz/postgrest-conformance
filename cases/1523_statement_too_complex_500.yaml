@@ -19,7 +19,7 @@ notes: >
   Inserting into test.infinite_inserts fires an AFTER INSERT trigger that
   inserts into the same table, so PostgreSQL aborts with SQLSTATE 54001. 54001
   has no exact rule in the SQLSTATE map and falls to the '5':'4':_ class, which
-  maps to HTTP 500 (Error.hs:574) — the only outside-visible exercise of that
+  maps to HTTP 500 (Error.hs:579) — the only outside-visible exercise of that
   branch. The envelope is the raw PG ServerError: code is the SQLSTATE, message
   and hint come from PG, details is null. Mirrors ErrorSpec.hs "should return
   500 for statement too complex" (L19).
@@ -32,4 +32,4 @@ notes: >
   Reproduced on a freshly loaded bier_test (PostgreSQL default max_stack_depth
   2048kB) in ~34 ms: `ERROR: stack depth limit exceeded`, with the identical
   hint. Fixture objects come from fixtures/errors.delta.sql.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/ErrorSpec.hs#L18
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/ErrorSpec.hs#L18

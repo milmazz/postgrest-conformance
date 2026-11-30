@@ -28,4 +28,4 @@ notes: >
   string is '*' (RangeQuery.hs:121). Verified against a freshly loaded
   bier_test: pagination.getitemrange(2,4) yields ids 3 and 4, so limit=1 with
   order=id returns id 3 as window 0-0.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/Query.hs#L63
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Query.hs#L63

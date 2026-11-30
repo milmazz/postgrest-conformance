@@ -10,4 +10,4 @@ expect:
   headers: {}
   body_exact: {"hint":null,"details":null,"code":"42704","message":"type \"fakecolumntype\" does not exist"}
 notes: "fails on bad casting (wrong cast type) -> PG SQLSTATE 42704 (QuerySpec.hs:703)"
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L703
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L703

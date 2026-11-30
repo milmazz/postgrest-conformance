@@ -19,4 +19,4 @@ notes: >
   transaction, response metrics in that order, each "<name>;dur=<ms>" (one
   decimal). headers_match values are regexes mirroring PostgREST's
   matchServerTimingHasTiming. Mirrors ServerTimingSpec.hs:16-25.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/ServerTimingSpec.hs#L16
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/ServerTimingSpec.hs#L16

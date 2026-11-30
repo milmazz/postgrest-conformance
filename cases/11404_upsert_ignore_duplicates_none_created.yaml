@@ -21,4 +21,4 @@ notes: >-
   the merge-duplicates all-updated case (1375) which degrades to 200. Mirrors
   UpsertSpec.hs#L362-L380 ("succeeds if not a single resource is created"); the
   seeded `tiobe_pls` rows Java(1) and C(2) make both payload rows conflict.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/UpsertSpec.hs#L373
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/UpsertSpec.hs#L373

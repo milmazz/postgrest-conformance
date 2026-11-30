@@ -9,4 +9,4 @@ expect:
   status: 200
   body_exact: [{ "k": "xyyx", "extra": "u" }]
 notes: "like with `*` rewritten to SQL `%` (-> like '%yx'). Mirrors QuerySpec.hs 'matches with like'."
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L150
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L150

@@ -27,10 +27,10 @@ notes: >
 
   `hint` is null, which is worth pinning rather than inferring.
   `test.processes` is a key of the relationships map, so `noRelBetweenHint`
-  takes the CHILD branch (Error.hs:326) and runs `Fuzzy.get` over
+  takes the CHILD branch (Error.hs:331) and runs `Fuzzy.get` over
   `fuzzySetOfChildren` — the foreign tables of processes' own relationships
-  (Error.hs:332) — keeping only a match scoring strictly below 1.0
-  (Error.hs:335). Issue #31 speculated that "clients" might fuzzy-match one
+  (Error.hs:337) — keeping only a match scoring strictly below 1.0
+  (Error.hs:340). Issue #31 speculated that "clients" might fuzzy-match one
   of processes' children (`process_costs`, `process_categories`, ...) and
   draw a "Perhaps you meant ..." hint; the live run shows none does at
   fuzzyset's default threshold, so the envelope's hint is null, the same as
@@ -42,4 +42,4 @@ notes: >
   context (L602-L631) names an unresolvable relation. The body was read off
   a live run of the pinned v16.4 binary against this suite's fixtures
   (issue #31). Contrast 1530, the same child branch WITH a hint.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/Plan.hs#L655
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Plan.hs#L652

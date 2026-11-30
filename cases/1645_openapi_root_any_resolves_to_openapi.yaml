@@ -14,7 +14,7 @@ expect:
 notes: >-
   The root path produces only [MTOpenAPI, MTApplicationJSON, MTAny]; any
   non-empty intersection with the Accept list resolves to MTOpenAPI, and the
-  root response always emits toContentType MTOpenAPI (Response.hs#L218). So
+  root response always emits toContentType MTOpenAPI (Response.hs#L217). So
   Accept */* on "/" yields the OpenAPI document with
   "application/openapi+json; charset=utf-8", not application/json - the
   asymmetry documented in resource_representation.rst ("*/*, resolves to
@@ -22,4 +22,4 @@ notes: >-
   root endpoint") and exercised upstream by OpenApiSpec's plain `get "/"`
   (no Accept header, i.e. */*) at OpenApiSpec.hs#L50-L58. Contrast case 1639
   (same Accept, relation path -> application/json).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/Plan.hs#L270
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Plan.hs#L267

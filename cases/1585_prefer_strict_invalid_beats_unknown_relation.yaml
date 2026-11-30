@@ -1,0 +1,42 @@
+id: 1585
+feature: headers/prefer/handling-strict-before-relation-lookup
+request:
+  method: GET
+  path: /no_such_relation
+  headers:
+    Accept: application/json
+    Prefer: "handling=strict, anything"
+schema: headers
+expect:
+  status: 400
+  headers:
+    Content-Type: application/json; charset=utf-8
+    Proxy-Status: "PostgREST; error=PGRST122"
+    Content-Length: "132"
+  body_exact:
+    code: "PGRST122"
+    message: "Invalid preferences given with handling=strict"
+    details: "Invalid preferences: anything"
+    hint: null
+notes: >
+  NEW ordering in v16.5 (PostgREST 962b26dc, "dedup invalid preferences
+  validation"). The `handling=strict` rejection of an unrecognised preference
+  is now decided while the request is PARSED — in `userApiRequest`, the cited
+  guard — and no longer while it is planned. Planning is where the target
+  relation is looked up, so a strict request with an invalid preference
+  against a relation that does not exist is now a 400 PGRST122, not a 404
+  PGRST205: the preference error wins and the relation is never consulted.
+
+  Through v16.4 the same guard lived in Plan.hs's three plan builders, each of
+  which ran `findTable` first, and this request returned 404 PGRST205 "Could
+  not find the table 'headers.no_such_relation' in the schema cache" (checked
+  against the v16.4 binary). This case therefore FAILS against v16.4 and
+  earlier, by design. 1551 pins the PGRST122 body itself, on a relation that
+  exists, and passes on both sides of the change; only a missing target shows
+  which check runs first.
+
+  DERIVED FROM SOURCE: upstream moved the guard as a refactor and added no
+  test for the ordering (HandlingSpec.hs:15 still uses `/items`).
+  Content-Length 132 is that of the body above, which names no relation and is
+  identical for 1586 and 1587.
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/ApiRequest.hs#L117

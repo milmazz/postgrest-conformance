@@ -28,4 +28,4 @@ notes: >
   bier_test (`SET LOCAL TIME ZONE '+05:30'` over headers.timestamps).
   Mirrors the exact it-block at Preferences/TimezoneSpec.hs:74-84 ("should
   change with positive offset").
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/Preferences/TimezoneSpec.hs#L74
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/Preferences/TimezoneSpec.hs#L74

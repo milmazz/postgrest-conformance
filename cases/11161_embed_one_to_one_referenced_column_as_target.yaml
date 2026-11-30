@@ -1,0 +1,28 @@
+id: 11161
+feature: select/embed/one-to-one-referenced-column-as-target
+request:
+  method: GET
+  path: /country?select=name,id(name)
+  headers: { Accept: application/json }
+schema: test
+expect:
+  status: 200
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body_exact:
+    - {"name":"Afghanistan","id":{"name": "Kabul"}}
+    - {"name":"Algeria","id":{"name": "Algiers"}}
+notes: >
+  A column name is a usable embed target from the REFERENCED side of a foreign
+  key as well: `/country?select=name,id(name)` embeds `capital` under the key
+  `id`. For country -> capital the relationship's own-side column is
+  `country.id` — the column `capital.country_id` references — and
+  `matchFKSingleCol` compares the target with that own-side column whatever
+  the cardinality (Plan.hs:711; the O2O arm at :659 here, since the UNIQUE
+  constraint on `capital.country_id` makes the pair one-to-one). Mirrors the
+  fourth request of "works when using column as target" (QuerySpec.hs:845,
+  request at L858; cited line). The response key is the target as written,
+  `id`, and it holds the embedded OBJECT: the scalar `country.id` is not in
+  the row at all, having not been selected. 1123 embeds by the column that
+  CARRIES the foreign key; this is the opposite end of the same constraint.
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L858

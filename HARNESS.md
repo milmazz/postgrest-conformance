@@ -477,7 +477,11 @@ For each case's `request:` block:
    escapes, `+`, and the reserved delimiters `, ( ) = & ? / . :` and `*` —
    untouched, so the server decodes back to the exact same logical request.
    This is purely a client-side deliverability concern; it does not change
-   what the server receives.
+   what the server receives. **Case 1535 depends on the "leave existing
+   `%XX` escapes untouched" half literally**: its `%E9` is a deliberately
+   invalid UTF-8 escape and must reach the server as those three bytes. A
+   client that rejects the URL, re-encodes the `%`, or "repairs" the byte
+   into valid UTF-8 never triggers the behavior the case records.
 3. **Headers** — send `request.headers` (if present) verbatim, name and
    value as given.
 4. **Schema → profile header.** A case's `schema:` field is a fixture-set
@@ -746,7 +750,7 @@ server's real header survives untouched into your assertion code.
 
 ## 6. Divergence convention
 
-This suite records what the reference implementation (PostgREST v16.4) does
+This suite records what the reference implementation (PostgREST v16.6) does
 — **it never records an implementer's deliberate divergence from that
 behavior.** If your server intentionally does not, and will not, match a
 specific case (a considered design decision, not a bug), keep that decision
@@ -799,7 +803,7 @@ assignment if the two ever look inconsistent.
 |---|---|---:|---|
 | url_grammar | 1000–1035 | 36 | `test`, `multi`, `unicode`, `ordering` |
 | operators | 1050–1099, 10200–10236 | 87 | `operators` |
-| select | 1100–1149, 11100–11144 | 95 | `test` |
+| select | 1100–1149, 11100–11165 | 116 | `test` |
 | filters | 1150–1199 | 50 | `test` |
 | ordering | 1200–1232 | 33 | `ordering`, `test`, `mutations` |
 | pagination | 1250–1288 | 39 | `pagination` |
@@ -807,15 +811,15 @@ assignment if the two ever look inconsistent.
 | mutations | 1350–1399, 11400–11405, 11407–11415 (no 11406) | 65 | `mutations` |
 | rpc | 1400–1443 | 44 | `rpc`, `test` |
 | auth | 1450–1499, 11800–11821 | 72 | `auth` |
-| errors | 1500–1534 | 35 | `test` |
-| headers | 1550–1584 | 35 | `headers`, `test` |
+| errors | 1500–1535 | 36 | `test` |
+| headers | 1550–1590 | 41 | `headers`, `test` |
 | content_negotiation | 1600–1649, 12400–12401 | 52 | `test` |
 | openapi | 1650–1688, 1690 | 40 | `test`, `openapi_no_comment`, `SCHEMA_v3` |
 | config | 1700–1749, 11700–11707 | 58 | `config` |
 | observability | 1750–1771 | 22 | `observability` |
 | domain_representations | 1800–1836 | 37 | `domain_representations`, `test` |
 
-**Total: 832 cases across 17 areas** (36+87+95+50+33+39+32+65+44+72+35+35+52+40+58+22+37 = 832).
+**Total: 860 cases across 17 areas** (36+87+116+50+33+39+32+65+44+72+36+41+52+40+58+22+37 = 860).
 
 Recover a case's area directly from its own file, no index lookup needed:
 

@@ -27,4 +27,4 @@ notes: >
   empty one to `test.menagerie_empty` (fixtures.sql:75-79, :719-722). The
   emptiness is the whole point of the case, so the path targets
   `/menagerie_empty`.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RangeSpec.hs#L333
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RangeSpec.hs#L333

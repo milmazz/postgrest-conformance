@@ -11,4 +11,4 @@ expect:
     Content-Range: "0-2/*"
   body_exact: [{"id":1},{"id":2},{"id":3}]
 notes: "Top level limit with query parameter. Mirrors RangeSpec.hs:235."
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RangeSpec.hs#L235
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RangeSpec.hs#L235

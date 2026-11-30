@@ -33,12 +33,12 @@ notes: >
   area's convention. The label is now `test`, the schema this area's objects
   actually live in and the one upstream documents: OpenApiSpec runs under
   baseCfg's `configDbSchemas = fromList ["test"]`
-  (https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/SpecHelper.hs#L160)
+  (https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/SpecHelper.hs#L160)
   and its it-blocks issue a bare `get "/"` with no Accept-Profile. That matters
   because the root document is generated for the REQUESTED profile — upstream
   asserts exactly that, with `request methodGet "/" [("Accept-Profile","v1")]`
   changing which paths appear
-  (https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/OpenApi/IgnorePrivOpenApiSpec.hs#L53
+  (https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/OpenApi/IgnorePrivOpenApiSpec.hs#L53
   and #L89) — so a label naming an empty schema would have documented nothing.
   Mirrors OpenApiSpec.hs#L1074-1099.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/OpenApi/OpenApiSpec.hs#L1074
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/OpenApi/OpenApiSpec.hs#L1074

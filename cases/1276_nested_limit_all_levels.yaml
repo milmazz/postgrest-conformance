@@ -15,4 +15,4 @@ notes: >
   projects.tasks.limit=1). Embedded limits do not change the top-level
   Content-Range, which reflects only the top-level window '0-0/*'. Mirrors
   RangeSpec.hs:252.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RangeSpec.hs#L252
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RangeSpec.hs#L252

@@ -10,4 +10,4 @@ expect:
   body_jsonpath:
     - { path: "$.definitions.menagerie.properties.enum", equals: { format: "test.enum_menagerie_type", type: "string", enum: ["foo", "bar"] } }
 notes: "Enum column -> type string, format <schema.enum type>, enum array of labels. Mirrors OpenApiSpec.hs:725-742"
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/OpenApi/OpenApiSpec.hs#L725
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/OpenApi/OpenApiSpec.hs#L725

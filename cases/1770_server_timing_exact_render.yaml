@@ -29,4 +29,4 @@ notes: >
   monotonic-clock delta by 1000 (TimeIt.hs:19). The regex is anchored with \A/\z
   so a trailing/leading metric, a missing space after the comma, or a second
   decimal digit all fail.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/Response/Performance.hs#L31
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Response/Performance.hs#L31

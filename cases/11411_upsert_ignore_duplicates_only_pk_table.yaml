@@ -29,4 +29,4 @@ notes: >-
   consolidated fixture, exactly as upstream. The status stays 201 because one
   row was created (contrast case 11404, where nothing is created and
   ignore-duplicates still answers 201 with []).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/UpsertSpec.hs#L354
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/UpsertSpec.hs#L354

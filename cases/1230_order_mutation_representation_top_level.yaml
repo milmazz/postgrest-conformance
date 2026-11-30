@@ -37,4 +37,4 @@ notes: >
   `db_tx_end: :rollback` and every mutation transaction is aborted after the
   response is computed, with no `Prefer: tx=commit` override path — and none of
   those cases sends `tx=commit` anyway.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/UpdateSpec.hs#L529
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/UpdateSpec.hs#L529

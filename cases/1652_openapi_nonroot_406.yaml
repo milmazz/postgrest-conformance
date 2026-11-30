@@ -8,4 +8,4 @@ schema: test
 expect:
   status: 406
 notes: "application/openapi+json on a non-root path is 406. Mirrors OpenApiSpec.hs:33-39"
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/OpenApi/OpenApiSpec.hs#L33
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/OpenApi/OpenApiSpec.hs#L33

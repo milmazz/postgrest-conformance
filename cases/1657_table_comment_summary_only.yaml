@@ -11,4 +11,4 @@ expect:
     - { path: "$.paths['/child_entities'].get.summary", equals: "child_entities comment" }
     - { path: "$.paths['/child_entities'].get.description", absent: true }
 notes: "Single-line table COMMENT -> get.summary, no description key. Mirrors OpenApiSpec.hs:92-94"
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/OpenApi/OpenApiSpec.hs#L92
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/OpenApi/OpenApiSpec.hs#L92

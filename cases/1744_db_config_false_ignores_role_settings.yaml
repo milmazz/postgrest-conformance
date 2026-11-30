@@ -23,4 +23,4 @@ notes: >
   appState` (CLI.hs#L56). With db-config=false the role's `pgrst.db_max_rows`
   setting is never read, so the config-file value stands. Converse of case 1724,
   which sets PGRST_DB_CONFIG=true over the same role settings and gets 500.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/CLI.hs#L56
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/CLI.hs#L56

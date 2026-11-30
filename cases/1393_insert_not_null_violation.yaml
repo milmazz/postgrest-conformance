@@ -11,4 +11,4 @@ expect:
   body_jsonpath:
     - { path: "$.code", equals: "23502" }
 notes: "Insert omitting NOT NULL pk surfaces Postgres 23502 as 400."
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/InsertSpec.hs#L256
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/InsertSpec.hs#L256

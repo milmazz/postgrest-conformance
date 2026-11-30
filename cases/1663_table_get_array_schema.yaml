@@ -11,4 +11,4 @@ expect:
     - { path: "$.paths['/child_entities'].get.responses['200'].schema.type", equals: "array" }
     - { path: "$.paths['/child_entities'].get.responses['200'].schema.items['$ref']", equals: "#/definitions/child_entities" }
 notes: "GET 200 response schema is an array of the table definition. Mirrors OpenApiSpec.hs:133-155"
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/OpenApi/OpenApiSpec.hs#L133
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/OpenApi/OpenApiSpec.hs#L133

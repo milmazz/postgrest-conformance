@@ -21,4 +21,4 @@ notes: >
   (SqlFragment.hs#L285 over the `cfJsonPath=[]` branch). Mirrors QuerySpec.hs
   context "text and json columns" -> it "finds matches with to_tsquery"
   (jsonb_search assertion).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L362
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L362

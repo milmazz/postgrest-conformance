@@ -22,7 +22,7 @@ notes: >-
   matchHeaderAbsent hContentType, "Preference-Applied" <:> "return=minimal"),
   substituting /items for /UnitTest — the mutable relation this area's fixture
   isolates. Status/body come from the None arm of the SingleUpsert dispatch
-  (Response.hs#L162); the echo from responsePreferences passing
-  preferRepresentation through for any MutateReadPlan{} (Response.hs#L288-L290)
-  plus prefAppliedHeader (Response.hs#L151).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/UpsertSpec.hs#L661
+  (Response.hs#L161); the echo from responsePreferences passing
+  preferRepresentation through for any MutateReadPlan{} (Response.hs#L287-L289)
+  plus prefAppliedHeader (Response.hs#L150).
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/UpsertSpec.hs#L661

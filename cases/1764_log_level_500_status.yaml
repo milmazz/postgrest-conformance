@@ -17,4 +17,4 @@ notes: >
   actual stdout line emission is verified at the io level (see gaps in
   observability.yaml). Mirrors test_log.py:51-56 (test_log_level, error branch: exactly one
   access-log line, for the 500).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/io/test_log.py#L51
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/io/test_log.py#L51

@@ -14,4 +14,4 @@ expect:
   headers_absent: [Content-Type, Content-Length]
   body_exact: ""
 notes: "DELETE return=minimal yields 204, empty body, &select ignored, and echoes Preference-Applied: return=minimal. Mirrors DeleteSpec.hs:55."
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/DeleteSpec.hs#L55
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/DeleteSpec.hs#L55

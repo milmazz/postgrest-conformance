@@ -1,0 +1,23 @@
+id: 11165
+feature: select/computed-relationship/one-to-many
+request:
+  method: GET
+  path: /designers?select=name,videogames:computed_videogames(name)
+  headers: { Accept: application/json }
+schema: test
+expect:
+  status: 200
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body_exact:
+    - {"name":"Sid Meier","videogames":[{"name": "Civilization I"}, {"name": "Civilization II"}]}
+    - {"name":"Hironobu Sakaguchi","videogames":[{"name": "Final Fantasy I"}, {"name": "Final Fantasy II"}]}
+notes: >
+  A computed relationship whose function returns `SETOF videogames` WITHOUT
+  `ROWS 1` is a ONE-TO-MANY relationship and embeds as an ARRAY. Mirrors "can
+  define a one-to-many relationship and embed" (ComputedRelsSpec.hs:35,
+  request at L36). 1136 covers the `ROWS 1` function, which the schema cache
+  reads as to-one and embeds as an object; the row estimate on the function is
+  the only thing that differs between the two, so this case is what pins that
+  it decides object-versus-array.
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/ComputedRelsSpec.hs#L35

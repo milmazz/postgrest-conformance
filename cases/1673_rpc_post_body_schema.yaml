@@ -14,4 +14,4 @@ expect:
     - { path: "$.paths['/rpc/varied_arguments_openapi'].post.parameters[0].schema.properties.text_arr", equals: { format: "text[]", type: "array", items: { type: "string" } } }
     - { path: "$.paths['/rpc/varied_arguments_openapi'].post.parameters[0].schema.required[0]", equals: "double" }
 notes: "RPC POST body schema: object with per-arg properties, required = no-DEFAULT args, description from comment. Mirrors OpenApiSpec.hs:892-1025"
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/OpenApi/OpenApiSpec.hs#L892
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/OpenApi/OpenApiSpec.hs#L892

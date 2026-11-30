@@ -16,4 +16,4 @@ notes: >
   (GET /rpc/getproject?id=1&select=id,name) at RpcSpec.hs#L386; the GET request
   line is L389. select shapes the columns of a table-valued proc result the same
   way as on a table.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RpcSpec.hs#L389
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RpcSpec.hs#L389

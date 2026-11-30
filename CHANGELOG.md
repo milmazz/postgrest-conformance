@@ -1,5 +1,108 @@
 # Changelog
 
+## v16.6.0-suite.1
+
+**The pin moves v16.4 → v16.6, and 832 -> 860 cases.** Spans upstream v16.5
+and v16.6. Closes #43 and #44 (the scheduled drift reports for this span),
+#41 (the two coverage ranks #26 recorded but never dispatched, and the stale
+HPC numbers behind them) and #42 (citations of a loader file that no longer
+holds the cited code). No fixture change.
+
+**Behavioral drift: none.** Before any case changed, the suite ran
+**832/832** against the v16.6 binary on a freshly rebuilt fixture database.
+
+**Re-anchoring.** All 2,293 raw citations carry the v16.6 ref. v16.5 switched
+fourmolu to trailing commas and both releases inserted code in the request
+path, so 35 cited upstream files have lines that moved: 1,036 `#L` anchors,
+`source_line:` fields and prose line references were re-mapped to the line
+holding the same content, and every URL anchor was then checked against the
+v16.4 line it replaced. One cited construct did not survive: v16.5 moved the
+`handling=strict` guard out of `Plan.hs`'s three plan builders into
+`userApiRequest` (upstream `962b26dc`), so cases 1288, 1319 and 1325 and the
+pagination and representations models now cite `ApiRequest.hs#L117`. Only
+files whose lines moved were reviewed; that review also corrected a number of
+prose references the v16.4 re-pin had left at their v16.0 line numbers (case
+11139, `spec/errors.yaml`, `spec/url_grammar.md`, `spec/config.yaml`,
+`spec/rpc.yaml`, cases 1432 and 1442).
+
+**New cases for what the two releases changed:**
+
+- **errors, JSON on an escaped exception — 1 case (1535).** v16.6
+  ([PostgREST#5363](https://github.com/PostgREST/postgrest/pull/5363)) renders
+  an exception that escapes the request handler as the standard envelope: 500,
+  code `PGRSTX00`, `Proxy-Status`, JSON. Upstream's own trigger is used, a
+  percent-escape that is not valid UTF-8 (`POST /items?key=caf%E9`). Through
+  v16.5 the same request returned Warp's `text/plain` "Something went wrong".
+  Harness note: the request path must reach the server byte for byte
+  (HARNESS.md §3).
+- **headers, where the strict-preference check runs — 6 cases (1585-1590).**
+  Not in upstream's changelog: a v16.5 refactor moved the `handling=strict`
+  rejection of an invalid preference from planning to request parsing, so it
+  now precedes the relation lookup. A strict request with an invalid
+  preference against a relation or function that does not exist is **400
+  PGRST122** on a read (1585), an RPC (1586) and a write (1587); v16.4
+  answered 404 PGRST205 / PGRST202. Three more cases bound the move: the
+  guard still runs *after* query-string parsing (1588, PGRST100 wins), and is
+  not applied at all on the root endpoint (1589) or on OPTIONS (1590).
+
+1535 and 1585-1587 fail against the v16.4 binary and pass against v16.6; the
+other new cases pass on both.
+
+**Not cased, recorded:** v16.5's `PGRST129` (a `Prefer: timezone` value
+longer than 24 bytes) fires only when the PostgreSQL behind the server
+predates 18.6 / 17.11 / 16.15 / 15.19 / 14.24, so its outcome depends on the
+database's patch level rather than on the request; it is modeled in
+`spec/headers.yaml` and `spec/errors.yaml` with no case. v16.5's admin
+`/live` and `/metrics` fix is a timing property of the admin server under
+pool exhaustion.
+
+**Coverage (#41).** HPC expression coverage was re-measured against an
+instrumented v16.6 build, which passes the suite in full: **86.3%** of
+expressions across the library (17,710/20,528), **91.8%** on the scoped
+request path, up from 84.0% / 88.8% at the last measurement (v16.0, 762
+cases). The two coverage ranks #26 left undispatched were re-scoped against
+the fresh numbers:
+
+- **select, the remaining spread shapes — 10 cases (11145-11154).** A to-one
+  spread inside an ordinary embed, a one-to-one spread, and non-spread
+  to-one/to-many embeds and nested `*` inside one-to-many and many-to-many
+  spreads. Upstream's `SpreadQueriesSpec` is now cited for all 43 of its
+  it-blocks.
+- **select, self-referencing relationships and hint shapes — 11 cases
+  (11155-11165).** The measurement showed `findRel`'s self-relationship
+  branch had never been executed. Now pinned: parents by FK column name
+  (11157), children by `table!column` on each of two self FKs (11158, 11159),
+  and the 300 PGRST201 for the hint-less table target (11160), whose
+  `details` list only the one-to-many sides. Also the referenced column as an
+  embed target (11161), column hints naming either end of the key (11162,
+  11163), a junction table as hint (11164), FK-name and aliased-column embeds
+  beside their own column (11155, 11156), and a one-to-many computed
+  relationship (11165).
+- **Descoped, with reasons** (`spec/select.yaml` → `gaps`, COVERAGE.md): the
+  other 34 `EmbedDisambiguationSpec` and 10 `ComputedRelsSpec` it-blocks each
+  need relations the fixture chain does not carry, and `PlanSpec`'s assert
+  planner costs and plan shapes that vary with the PostgreSQL version.
+
+COVERAGE.md's 2026-11-29 refresh box carries the full before/after table and
+the five gaps the fresh measurement ranks next (not dispatched).
+
+**Docs (#42).** Present-tense citations of bier's
+`lib/mix/tasks/bier.fixtures.load.ex` now name this repo's
+`tools/regen_area_schemas.exs`, where that code has lived since the suite was
+extracted; each range was checked against the file. Citations inside dated
+records are left as written, and the path notes in INDEX.md and COVERAGE.md
+say how to read them.
+
+Tooling: **the HPC rig is in the repository** (`tools/coverage/`). It had
+lived only in an untracked `scratch/` directory, which is why #41's numbers
+could not simply be refreshed. `tools/coverage/measure.sh` builds the
+instrumented binary at the pinned commit, runs the suite against it and
+writes the reports; it refuses to report when the instrumented binary does
+not pass the suite.
+
+Verified: `scripts/check` green (the three Go corpus pins 832 -> 860) and
+`scripts/fresh-db` **TOTAL 860/860** against v16.6.
+
 ## v16.4.0-suite.2
 
 **824 -> 832 cases.** No fixture change, no pin change (still v16.4).

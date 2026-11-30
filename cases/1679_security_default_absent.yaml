@@ -11,4 +11,4 @@ expect:
     - { path: "$.security", absent: true }
     - { path: "$.securityDefinitions", absent: true }
 notes: "By default neither security nor securityDefinitions is present. Mirrors OpenApiSpec.hs:1138-1149"
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/OpenApi/OpenApiSpec.hs#L1138
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/OpenApi/OpenApiSpec.hs#L1138

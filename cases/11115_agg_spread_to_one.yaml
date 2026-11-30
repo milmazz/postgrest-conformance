@@ -19,4 +19,4 @@ notes: >
   Aggregates apply to fields spread from a to-one embed; the plain spread
   field (budget_owner) joins the implicit GROUP BY. Requires
   db-aggregates-enabled=true (AggregateFunctionsSpec.hs:157).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L157
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L157

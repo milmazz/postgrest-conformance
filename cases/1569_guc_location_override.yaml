@@ -14,4 +14,4 @@ expect:
   headers_absent: [Content-Type]
   body_exact: null
 notes: "INSTEAD OF trigger overrides Location via response.headers GUC. Mirrors RpcSpec.hs:1232-1242."
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RpcSpec.hs#L1232
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RpcSpec.hs#L1232

@@ -19,7 +19,7 @@ notes: >
   `pgFmtUnknownLiteralForField`, so the `text AS color` parser is not applied
   and the raw pattern reaches Postgres as `label_color ~~* '#%100'`. Postgres
   then raises 42883 ("operator does not exist: ... color ~~* unknown"), which
-  PostgREST maps to 404 (Error.hs#L584-L587, the "undefined function" arm).
+  PostgREST maps to 404 (Error.hs#L589-L592, the "undefined function" arm).
   The upstream it-block exists only to prove PostgREST does not panic and adds
   no inappropriate SQL. Only `code` and the status are asserted: upstream
   branches the body on the server version (details/hint move between the two on
@@ -29,4 +29,4 @@ notes: >
   deployment that keeps `public` on the search path prints a bare `color`.
   The `#` of the upstream request is sent as `%23`; the server percent-decodes
   it back to the identical logical request.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L1900
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L1900

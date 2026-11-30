@@ -21,4 +21,4 @@ notes: >
   and assert each value appears as its own Set-Cookie response header (Set-Cookie
   must never be comma-folded). This is an encoding workaround, not a behavior
   change. Mirrors RpcSpec.hs:1220-1230.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RpcSpec.hs#L1220
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RpcSpec.hs#L1220

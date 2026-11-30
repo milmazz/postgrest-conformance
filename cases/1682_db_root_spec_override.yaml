@@ -19,7 +19,7 @@ expect:
 notes: >
   With db-root-spec set, GET / no longer emits the generated Swagger document:
   getResource maps the empty path to `ResourceRoutine (qiName qi)` whenever
-  configDbRootSpec is `Just qi` (ApiRequest.hs#L148-153), so the root goes
+  configDbRootSpec is `Just qi` (ApiRequest.hs#L170-175), so the root goes
   through the ordinary routine path and returns the function's value verbatim,
   with the ordinary routine content negotiation — hence `application/json;
   charset=utf-8` here rather than the application/openapi+json of case 1651.
@@ -28,10 +28,10 @@ notes: >
   * status 200 + `Content-Type: application/json; charset=utf-8` come from
     RootSpec.hs, which runs under `baseCfg { configDbRootSpec = Just $
     QualifiedIdentifier mempty "root" }`
-    (https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/OpenApi/RootSpec.hs#L20)
+    (https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/OpenApi/RootSpec.hs#L20)
     and whose `accepts application/json` it-block asserts
     `Content-Type <:> "application/json; charset=utf-8"`
-    (https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/OpenApi/RootSpec.hs#L35
+    (https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/OpenApi/RootSpec.hs#L35
     , header matcher at #L45).
   * the `body_exact` comes from the DOCS, and it CONTRADICTS RootSpec: that
     it-block asserts the body
@@ -58,4 +58,4 @@ notes: >
   root() (`RETURNS json`) does not. A faithful implementation would answer 406
   /PGRST107 there. Same failure shape as the unnamed_bytea_param fixture defect
   recorded in content_negotiation.yaml: every mechanical check stayed green.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/docs/references/api/openapi.rst#L71
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/docs/references/api/openapi.rst#L71

@@ -28,4 +28,4 @@ notes: >-
   Verbatim mirror of UpsertSpec.hs#L187-L197 ("succeeds if the table has only PK
   cols and no other cols"); `only_pk` is seeded with ids 1 and 2 in the
   consolidated fixture, exactly as upstream.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/UpsertSpec.hs#L188
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/UpsertSpec.hs#L188

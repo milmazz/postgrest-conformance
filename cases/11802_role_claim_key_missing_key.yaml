@@ -20,4 +20,4 @@ notes: >-
   matches nothing, and the request falls back to `db-anon-role`
   (Auth/Jwt.hs#L121-L120) which cannot read `authors_only` -> 401. Upstream
   asserts the status only.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/io/fixtures/fixtures.yaml#L150
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/io/fixtures/fixtures.yaml#L150

@@ -1,16 +1,22 @@
 # Conformance case index
 
-Cross-reference of the **832** conformance cases under [`cases/`](cases/).
-Pinned target: **PostgREST v16.4** — re-pinned from v16.0 and re-verified
-mechanically on **2026-10-02** at the 824-case state: 824 files, 824 distinct
+Cross-reference of the **860** conformance cases under [`cases/`](cases/).
+Pinned target: **PostgREST v16.6** — re-pinned from v16.4 and re-verified
+mechanically on **2026-11-29** at the 860-case state: 860 files, 860 distinct
 integer ids, 0 schema violations, and every
 `raw.githubusercontent.com/PostgREST/postgrest/<ref>/` URL across `spec/`
-(18 files) and `cases/` — **2224** of them — carries the single ref `v16.4`,
-matching `PIN`. The re-pin moved line anchors, not just the ref: upstream
-reformatted its Haskell sources (fourmolu) and split `test/io/test_io.py`
-between v16.0 and v16.4, so every `#L` anchor and prose line reference was
-re-mapped to the line holding the same content at v16.4 (see
-[`CHANGELOG.md`](CHANGELOG.md)). The 2193 → 2224 delta is the re-pin's
+(18 files) and `cases/` — **2293** of them — carries the single ref `v16.6`,
+matching `PIN`. This re-pin, too, moved line anchors and not just the ref:
+v16.5 switched fourmolu to trailing commas (which permutes lines inside
+records) and v16.5/v16.6 inserted code in `ApiRequest.hs`, `App.hs`,
+`Error.hs`, `Plan.hs`, `Response.hs` and `Response/OpenAPI.hs`, so 1,036 `#L`
+anchors, `source_line:` fields and prose line references were re-mapped to
+the line holding the same content at v16.6, and every one of the 2,318
+URL anchor endpoints was then checked against the v16.4 line it replaced
+(see [`CHANGELOG.md`](CHANGELOG.md)). At the previous pin — **v16.4**,
+re-pinned from v16.0 on **2026-10-02** at the 824-case state — the same scan
+counted **2224**; that re-pin had to absorb upstream's fourmolu reformat and
+the split of `test/io/test_io.py`. The 2193 → 2224 delta was that re-pin's
 twelve new cases and the anchors of the claims it rewrote. (At the v16.0 pin,
 on 2026-08-29, the same scan counted **2193**. The count read 2093 at the 762-case
 state and 2149 right after the spread/aggregates passes — +56: 39 new
@@ -77,7 +83,14 @@ each area to are preserved at [`fixtures/provenance/`](fixtures/provenance/)
 > `fixtures/02_base.sql`+`06_area_schemas.sql`, and harness internals
 > (`test/support/*.ex`, `lib/bier/*`, `mix bier.fixtures.load`) → the
 > implementer contract in [`HARNESS.md`](HARNESS.md), which formalizes the same
-> behavior repo-independently.
+> behavior repo-independently. The loader's area-schema code itself
+> (`lib/mix/tasks/bier.fixtures.load.ex`: `isolate_mutations/1`,
+> `isolate_representations/1`, the mirror loop) moved here verbatim as
+> [`tools/regen_area_schemas.exs`](tools/regen_area_schemas.exs); present-tense
+> citations name that file, and a `bier.fixtures.load.ex:<lines>` citation left
+> in a dated record describes the bier-era file, whose "function-heavy areas
+> are NOT mirrored" comment (`:28-34`) survives only as the `@mirror_schemas`
+> list at `tools/regen_area_schemas.exs:5`.
 
 The `schema:` field inside a case is a **fixture-set label, not a filename**:
 the harness contract ([`HARNESS.md`](HARNESS.md) §"Schema → Accept-Profile";
@@ -96,13 +109,13 @@ disk now; read the `feature:` prefix if a row ever looks ambiguous.
 > **Non-contiguous bands.** **Six** areas do not occupy a single contiguous
 > range and regenerating this file must preserve that rather than collapsing it:
 >
-> - **select** (new 2026-08-23) uses **11100–11144** on top of its full primary
+> - **select** (new 2026-08-23) uses **11100–11165** on top of its full primary
 >   band **1100–1149** (all 50 primary ids are in use). Unlike every earlier
 >   overflow, this one is **declared**: `spec/select.yaml` claims the closed
->   range **[11100..11199]** (follow-up 19's convention), so 11145–11199 are
+>   range **[11100..11199]** (follow-up 19's convention), so 11166–11199 are
 >   reserved for select and **only** ids past 11199 are up for future band
 >   grabs. `11100` sorts immediately after `1110` in a *lexical* listing, so
->   these 45 interleave with select's **own** 1110–1119 block — the only
+>   these 66 interleave with select's **own** 1110–1119 block — the only
 >   self-interleaving band in the tree, chosen so the collision stays inside
 >   one area.
 > - **auth** uses **11800–11818** on top of its full primary band **1450–1499**
@@ -194,7 +207,7 @@ disk now; read the `feature:` prefix if a row ever looks ambiguous.
 > at the moment it opened it,** which is the outcome follow-up 19 asked for.
 > `spec/filters.yaml` *declares* `[10600..10799]` as its area's closed
 > overflow range (and has used none of it); `spec/select.yaml` declares
-> **[11100..11199]** and has used 11100–11144 of it; `spec/operators.yaml`
+> **[11100..11199]** and has used 11100–11165 of it; `spec/operators.yaml`
 > declares nothing — its band exists only as the ids on disk;
 > `spec/mutations.yaml` likewise declares nothing and chose 11400+, which
 > lands numerically *between* operators' and auth's ranges;
@@ -227,7 +240,11 @@ disk now; read the `feature:` prefix if a row ever looks ambiguous.
 
 ## Area <-> id band <-> fixture fragment
 
-Re-derived from `cases/*.yaml` on **2026-08-29** — after case **1749**
+Re-derived from `cases/*.yaml` on **2026-11-29** at the 860-case state,
+after the v16.6 re-sync added **11145–11165** to select, **1585–1590** to
+headers and **1535** to errors (the table had last been brought to 832,
+through the v16.4 re-pin at 824 and issues #31/#32). Earlier: 2026-08-29 —
+after case **1749**
 (`db-aggregates-enabled` through the in-database source) closed the config
 band at **1700–1749** (2026-08-24 saw the `--ready` CLI pass add
 **1745–1748** to the same band; 2026-08-23 saw three derivations: before the
@@ -244,7 +261,7 @@ generator inputs); at runtime all areas load from the single numbered chain
 |------|------:|---------|------------------|-----------------------|
 | url_grammar | 36 | 1000–1035 | `fixtures/provenance/url_grammar.sql` + `fixtures/provenance/url_grammar.delta.sql` (case 1029's `test.pgrst_reserved_chars` and case 1035's `test."Server Today"`, both folded) | `test` (18), `multi` (14), `unicode` (3), `ordering` (1) |
 | operators | 87 | 1050–1099, 10200–10236 | `fixtures/provenance/operators.sql` + `fixtures/provenance/operators.delta.sql` (`test.items_with_different_col_types`, `test.tsearch_to_tsvector`, the `test.tsvector_not_null`/`tsvector_not_empty` domains and the `test.text_search_vector(test.tsearch_to_tsvector)` computed field, all folded) | `operators` (87) |
-| **select** | **95** | **1100–1149, 11100–11144** | `fixtures/provenance/select.sql` + `fixtures/provenance/select.delta.sql` (**folded twice, both 2026-08-23**: the nine-table factories family — factories, process_categories, processes, process_costs, supervisors, process_supervisor, factory_buildings, budget_categories, budget_expenses — enabling the spread-to-many/aggregates-on-spreads cases 11100–11121; then the operators + process_operator m2m pair, enabling 11122–11138. The 2026-08-29 nested-empty-projection pair **11139–11140** needed **no** fixture change — it reuses the factories/processes/process_costs chain of the first fold, and so does the unresolvable-empty-embed quartet **11141–11144** (issue #31; `clients` is a base-fixture table)) | `test` (95) |
+| **select** | **116** | **1100–1149, 11100–11165** | `fixtures/provenance/select.sql` + `fixtures/provenance/select.delta.sql` (**folded twice, both 2026-08-23**: the nine-table factories family — factories, process_categories, processes, process_costs, supervisors, process_supervisor, factory_buildings, budget_categories, budget_expenses — enabling the spread-to-many/aggregates-on-spreads cases 11100–11121; then the operators + process_operator m2m pair, enabling 11122–11138. The 2026-08-29 nested-empty-projection pair **11139–11140** needed **no** fixture change — it reuses the factories/processes/process_costs chain of the first fold, and so does the unresolvable-empty-embed quartet **11141–11144** (issue #31; `clients` is a base-fixture table), and so does the 2026-11-29 coverage batch **11145–11165** (issue #41): the ten remaining SpreadQueriesSpec shapes ride the same factories/operators families plus the base fixture's `country`/`capital` and `entities` chains, and the self-reference, hint-shape and computed-relationship embeds use `organizations`, `users`/`tasks`/`users_tasks`, `projects`/`clients` and `designers`/`videogames`, all already loaded) | `test` (116) |
 | filters | 50 | 1150–1199 | `fixtures/provenance/filters.sql` | `test` (50) |
 | ordering | 33 | 1200–1232 | `fixtures/provenance/ordering.sql` | `ordering` (30), `test` (2), `mutations` (1) |
 | pagination | 39 | 1250–1288 | `fixtures/provenance/pagination.sql` (**no delta** — the v16.0 re-sync added eleven cases and zero fixture objects) | `pagination` (39) |
@@ -252,15 +269,15 @@ generator inputs); at runtime all areas load from the single numbered chain
 | **mutations** | **65** | **1350–1399, 11400–11405, 11407–11415** | `fixtures/provenance/mutations.sql` (**no delta** — the v16.0 re-sync added seventeen cases and zero fixture objects) | `mutations` (65) |
 | **rpc** | **44** | **1400–1443** | `fixtures/inputs/rpc.sql` + `fixtures/provenance/rpc.delta.sql` (`test."true"()`, folded — the v16.0 re-sync's three later cases 1441–1443 needed **no** new objects, and `fixtures.sql` was not modified at all) | `rpc` (40), `test` (4) |
 | **auth** | **72** | **1450–1499 + 11800–11821** | `fixtures/provenance/auth.sql` (**no delta** — the v16.4 re-pin's three deprecated role-claim-key cases 11819–11821 reuse `/authors_only`) | `auth` (72) |
-| **errors** | **35** | **1500–1534** | `fixtures/provenance/errors.sql` + `fixtures/provenance/errors.delta.sql` (cases 1523/1524's `test.infinite_inserts` + `test.infinite_recursion`, folded — the PGRST200 hint cases 1527–1530 and the embedded-42703 alias cases 1531–1534 needed **no** new object) | `test` (35) |
-| headers | 35 | 1550–1584 | `fixtures/inputs/headers.sql` + `fixtures/provenance/headers.delta.sql` (`test.get_vary_header_override()`, folded) | `headers` (34), `test` (1) |
+| **errors** | **36** | **1500–1535** | `fixtures/provenance/errors.sql` + `fixtures/provenance/errors.delta.sql` (cases 1523/1524's `test.infinite_inserts` + `test.infinite_recursion`, folded — the PGRST200 hint cases 1527–1530 and the embedded-42703 alias cases 1531–1534 needed **no** new object, nor did the v16.6 escaped-exception envelope case 1535, which targets `/items`) | `test` (36) |
+| **headers** | **41** | **1550–1590** | `fixtures/inputs/headers.sql` + `fixtures/provenance/headers.delta.sql` (`test.get_vary_header_override()`, folded — the v16.5 strict-preference ordering cases 1585–1590 needed **no** new object: three of them target a relation or function that must NOT exist) | `headers` (40), `test` (1) |
 | **content_negotiation** | **52** | **1600–1649, 12400–12401** | `fixtures/provenance/content_negotiation.sql` + `fixtures/provenance/content_negotiation.delta.sql` (**folded twice** — the vendored media-type domains + handlers on 2026-08-08, then on **2026-08-09** the octet-stream **correction**: the new `public."application/octet-stream"` domain plus `test.unnamed_bytea_param` **re-declared in place** to return that domain instead of plain `bytea`, without which case 1622 is unreachable) | `test` (52) |
 | **openapi** | **40** | **1650–1688, 1690** | `fixtures/provenance/openapi.sql` + `fixtures/provenance/openapi.delta.sql` (the mixed-case schema `"SCHEMA_v3"` for case 1690, folded 2026-10-02 at the v16.4 re-pin; the v16.0 re-sync before it had added six cases and touched **no** fixture object) | `test` (38), `openapi_no_comment` (1 — case 1654), `SCHEMA_v3` (1 — case 1690) |
 | **config** | **58** | **1700–1749, 11700–11707** | `fixtures/provenance/config.sql` (**no delta** — cases 1749 and 11707 need no fixture object: their `db_config_authenticator` role is built by each case's own `preconditions_sql`) | `config` (58) |
 | observability | 22 | 1750–1771 | `fixtures/provenance/observability.sql` (**no delta** — the v16.0 re-sync added two cases and zero fixture objects; its `.sql` change is a comment-only provenance re-pin) | `observability` (22) |
 | **domain_representations** | **37** | **1800–1836** | `fixtures/provenance/domain_representations.sql` + `fixtures/provenance/domain_representations.delta.sql` (`test.evil_friends_with_column_default`, folded 2026-08-09 — the channel was opened, used and emptied inside a single pass, a first) | `domain_representations` (36), `test` (1 — case **1822**, and the label is load-bearing: see **Label caveats**) |
 
-Total: **832 cases**, **17 areas**, **17 fixture fragments**
+Total: **860 cases**, **17 areas**, **17 fixture fragments**
 (plus **10** `*.delta.sql` write channels under `fixtures/provenance/`, all
 currently **comment-only**: stripping comment and blank lines leaves zero
 lines in every one. Each carries a `-- Folded into … on <date> …` provenance
@@ -317,7 +334,7 @@ already had — but **the `mutations` schema is a view mirror of `test` except f
 ten relations** the loader replaces with independent real tables (`items`,
 `articles`, `complex_items`, `tiobe_pls`, `simple_pk`, `no_pk`, `single_unique`,
 `compound_unique`, `safe_update_items`, `safe_delete_items`;
-`isolate_mutations/1`, `lib/mix/tasks/bier.fixtures.load.ex:541-544`, a
+`isolate_mutations/1`, `tools/regen_area_schemas.exs:541-544`, a
 **hard-coded** list that no fixtures delta can extend). Ten of the seventeen new
 cases target relations outside it — `menagerie` (11402), `json_table` (11403),
 `car_models` (11408, 11409, 11414), `only_pk` (11410, 11411), `tasks`/`projects`
@@ -617,7 +634,7 @@ sub-features present per area (second segment, as on disk):
 |------|---------|--------------|
 | url_grammar | 1000–1035 | method (incl. the OPTIONS `Allow` matrix on a table 1019, a VOLATILE routine 1031, a STABLE routine 1032 and the root path 1033), path (incl. OPTIONS on an unknown relation -> 404, 1034), percent-encoding (incl. `%20` in both a relation and a column name, 1035), profile, reserved-params (`limit` **and** `offset` forbidden on PUT, 1016/1030), reserved-characters |
 | operators | 1050–1099, 10200–10236 | eq (incl. whole-range and whole-array equality), neq (incl. the null-propagating array form), lt/lte/gt/gte, in (incl. the **empty set** `in.()` / `not.in.()` / whitespace-only / blank-element-400 group), is, like/ilike, match/imatch, fts/plfts/wfts/phfts (incl. the `(language)` modifier on all four, the **automatic `to_tsvector()` coercion** against text/jsonb/domain/recursive-domain/computed-field targets, and the tsquery `&`/`\|`/`!` and websearch `and`/`or`/`-` operand grammars), cs/cd/ov, sl/sr/nxl/nxr/adj, isdistinct (incl. range and array operands, and its null-safe contrast with neq), not (incl. three more logic-tree shapes), quantifier (any/all, incl. `gte(all)`/`lte(all)`) |
-| **select** | **1100–1149, 11100–11144** | columns, alias, cast, alias-and-cast, json-path, composite, array, computed-column, computed-relationship, embed (incl. one-to-one, the v16 alias/legacy-target-name rules and the `table!fk` hint), spread (incl. the three contributes-nothing spellings: literally-empty parens 11138, a nested empty **spread** 11140 → 200, and a nested empty **embed** 11139 → 400 42703; and the **unresolvable** empty embed 11141–11144, which is a 400 PGRST200 whether nested in a spread, nested in an embed or at the root, because emptiness never skips relationship resolution), aggregate |
+| **select** | **1100–1149, 11100–11165** | columns, alias, cast, alias-and-cast, json-path, composite, array, computed-column, computed-relationship (incl. the one-to-many function 11165), embed (incl. one-to-one, the v16 alias/legacy-target-name rules and the `table!fk` hint; **self-references 11157–11160** — parents by column, children by hint on each of two self FKs, and the hint-less table target's PGRST201; and the remaining target/hint shapes 11155–11156, 11161–11164: FK name or aliased column beside its own column, the referenced column as target, a column hint from either end of the key, the junction-table hint), spread (incl. **the ten shapes 11145–11154**: a to-one spread inside a normal embed, a one-to-one spread, and non-spread to-one/to-many embeds and nested `*` inside one-to-many and many-to-many spreads; incl. the three contributes-nothing spellings: literally-empty parens 11138, a nested empty **spread** 11140 → 200, and a nested empty **embed** 11139 → 400 42703; and the **unresolvable** empty embed 11141–11144, which is a 400 PGRST200 whether nested in a spread, nested in an embed or at the root, because emptiness never skips relationship resolution), aggregate |
 | filters | 1150–1199 | horizontal, logical, not, json, quoting, embed |
 | ordering | 1200–1232 | direction, nulls (incl. alongside limits, 1229), json_path, computed_column, multi_column, composite, related (incl. computed relationships, 1227–1228), embed, mutation_representation (1230, `schema: mutations`), rpc (1231–1232), error |
 | pagination | 1250–1288 | limit_offset (incl. HEAD 1277 and the POST-`/rpc/`-with-query-params flavor 1281), range_header (incl. past-the-last-item with count 1278, open-ended non-zero offset 1279, the GET-`/rpc/` flavor 1280, the **method scoping** pair 1284/1285 and the **intersection-not-override** case 1287), count (incl. `count=planned` on an RPC yielding no total 1283, `Preference-Applied` echoed 1286, and `count=none` rejected under `handling=strict` 1288), embedded (**limit only** — `.offset` has no case; see [`COVERAGE.md`](COVERAGE.md) → *Known gaps → pagination*), content_range (1282, the empty-window envelope on an RPC) |
@@ -625,8 +642,8 @@ sub-features present per area (second segment, as on disk):
 | **mutations** | **1350–1399, 11400–11405, 11407–11415** | insert (incl. the `x-www-form-urlencoded` body 11402, insignificant whitespace 11403, the empty-body PGRST102 1398 and the unique-violation 409/`23505` 11401), update (incl. the multi-row 204 + `Content-Range` 11400 and the one-to-one / m2m **resource-embedding** representations 11413/11415), delete (incl. the to-one parent embed 11412), upsert (incl. the only-pk-table merge/ignore pair 11410/11411, composite-pk POST/PUT 11414/11408, the partial-composite-pk PGRST105 11409, `PUT` ignoring `Range` 11407, ignore-duplicates-with-nothing-created 11404 and the PUT-`offset` PGRST114 1399), columns-param (**POST and PATCH only** — the PUT claim was withdrawn as uncited), missing-default, safe-update, safe-delete, max-affected (incl. the UPDATE flavor 11405). **No new sub-feature was minted**: the four review-driven embedding cases live under `update` and `delete` rather than an `embed` sub-feature |
 | **rpc** | **1400–1443** | return, setof, args (incl. the form-urlencoded variadic POST 1442), method, content-negotiation, count, shape, error (incl. the closest-proc PGRST202 hint 1443, the byte-length-pinned complement of the bare-404 probe 1432), overloaded, single-unnamed-param (**json flavor only** — text and xml have no case), name, **prefer** (**1441**, the RPC-only PGRST128 rule — the tree's only assertion of that code). **No sub-feature exists for untyped (`record` / `SETOF record`) returns, non-variadic array parameters, or resource embedding through a table-valued function**; see [`COVERAGE.md`](COVERAGE.md) → *Known gaps → rpc* |
 | auth | 1450–1499, 11800–11821 | anonymous, claims, role, role-claim-key (incl. the v16.2 **deprecated** leading-dot syntax 11819–11821: dotted path, the restored `^==` filter, and the object-element 401), role-switching, jwt, audience, pre-request, guc, rpc |
-| **errors** | **1500–1534** | sqlstate (incl. the two 5xx paths 1523/1524 and the embedded-42703 qualifier cases 1531–1534 — `<table>_<depth>` alias, unmoved by a preceding sibling, suffix tracking depth, bare table inside an m2m embed), pgrst_code (incl. the PGRST205 fuzzy-hint pair 1520/1521 **and the four PGRST200 `noRelBetweenHint` cases 1527–1530** — the parent branch's positive/negative/candidate-set trio plus the child branch it contrasts with), raise, headers (incl. the `Proxy-Status` custom-code case 1519), verbosity (incl. the inline-416 case 1522), envelope (1525, byte-exact key emission order), proxy_status (1526, absent on the inline 416) |
-| headers | 1550–1584 | prefer, profile, location, content-location, guc, vary |
+| **errors** | **1500–1535** | sqlstate (incl. the two 5xx paths 1523/1524 and the embedded-42703 qualifier cases 1531–1534 — `<table>_<depth>` alias, unmoved by a preceding sibling, suffix tracking depth, bare table inside an m2m embed), pgrst_code (incl. **1535**, v16.6's JSON envelope for an exception that escapes the handler — PGRSTX00, where earlier releases answered Warp's plain-text 500; the PGRST205 fuzzy-hint pair 1520/1521 **and the four PGRST200 `noRelBetweenHint` cases 1527–1530** — the parent branch's positive/negative/candidate-set trio plus the child branch it contrasts with), raise, headers (incl. the `Proxy-Status` custom-code case 1519), verbosity (incl. the inline-416 case 1522), envelope (1525, byte-exact key emission order), proxy_status (1526, absent on the inline 416) |
+| **headers** | **1550–1590** | prefer (incl. **1585–1590**, where v16.5 put the `handling=strict` guard: before relation/function lookup on reads, RPC and writes — 400 PGRST122 where v16.4 answered 404 — but after query-string parsing, and not at all on the root endpoint or OPTIONS), profile, location, content-location, guc, vary |
 | **content_negotiation** | **1600–1649, 12400–12401** | json, csv, geojson, octet-stream (incl. the **negative** 1623 — a scalar RPC with no media-type domain is not negotiable as octet-stream — alongside the SETOF flavor 1624), singular, nulls-stripped (incl. the mutation-representation pair **12400**/**12401** and the explicit-`select=` singular 1649), plan, openapi, precedence, error (incl. the unparsable-media-type echo 1647), custom-media-handler, **case-insensitivity** (1648). The band is 1600–**1649**, not 1646: 1647/1648/1649 and the overflow pair 12400/12401 are on disk |
 | **openapi** | **1650–1688, 1690** | root (11 — incl. the mixed-case schema name **1690**, fixed in v16.4 / PostgREST#5158, incl. the document's own `/` path item **1687** and the document-level `produces`/`consumes` list **1688**, both anchored at the generator because no upstream Feature it-block reads either), rpc (8 — incl. the all-OUT args schema that emits neither `properties` nor `required` **1683**, its INOUT-with-no-DEFAULT complement **1684**, and the IMMUTABLE half of the volatility switch **1685**), table (5 — incl. the shared `preferParams` definition and its **suppressed empty enum** **1686**), comments (5), types (4), mode (4), security (2), defaults (1). **No sub-feature exists for the `/rpc/*` per-operation `produces`/`responses` pair or for `$.parameters.on_conflict`**; see [`COVERAGE.md`](COVERAGE.md) → *Known gaps → openapi* |
 | config | 1700–1749, 11700–11707 | dump-config (incl. the v16.2 **deprecated** jwt-role-claim-key syntax 11700–11706: acceptance, the startup WARNING, and its five string-comparison operators), ready, sources (incl. **1749**, `db-aggregates-enabled` driven through `ALTER ROLE … SET pgrst.*` — the first entry of `dbSettingsNames` — and **11707**, `jwt-cache-max-entries` through the same source, fixed in v16.4 / PostgREST#5269), aliases, validation, coercion, parsing, precedence, db-max-rows, db-tx-end, db-extra-search-path, app-settings, server-cors-allowed-origins, cli, client-error-verbosity, server-reuseport, url-use-legacy-target-names, admin-server-unix-socket |
@@ -1016,7 +1033,9 @@ sub-features present per area (second segment, as on disk):
   group-by across an embed). 1143 and 1145 go through `to_jsonb(col)`, so the
   terminal-`->` rule on an actual *json/jsonb* column is still uncased — see
   [`COVERAGE.md`](COVERAGE.md) → *Known gaps → select*.
-- **headers** holds **1550–1584** (35 cases): **1582**/**1583** (the `Vary`
+- **headers** holds **1550–1590** (41 cases; **1585–1590** are the v16.5
+  strict-preference ordering sextet, see `spec/headers.yaml`
+  `headers.prefer.handling.strict.*`): **1582**/**1583** (the `Vary`
   funnel and its absence on errors) and **1584** (the two-token
   `Preference-Applied` echo that 1553 cannot pin). **headers/vary**
   (1575–1576, 1582–1583) covers the new `references/api/vary_header` docs page;
@@ -1106,7 +1125,7 @@ upstream configuration the assertion depends on, but the case still runs against
 a shared instance. Mechanically, **69** HTTP cases carry a non-empty `config:`
 outside `@variant_case_ids` (66 re-derived on disk at the 812-case state against
 the harness's then-live 18-id list, plus the v16.4 re-pin's auth cases
-11819–11821), now out of **781** HTTP cases (832 − 51 CLI); most simply
+11819–11821), now out of **809** HTTP cases (860 − 51 CLI); most simply
 restate what the shared instance already provides. The five most recent are
 **11115–11119**, and none of them restates: each needs
 `db-aggregates-enabled: true`, and the shared instance leaves aggregates

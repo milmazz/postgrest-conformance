@@ -17,4 +17,4 @@ notes: >
   resource: only videogames whose computed designer matches name like
   *Hironobu* are returned, and count=exact yields Content-Range 0-1/2
   (ComputedRelsSpec.hs:54, within "works with !inner and count=exact").
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/ComputedRelsSpec.hs#L54
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/ComputedRelsSpec.hs#L54

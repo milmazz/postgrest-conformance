@@ -13,4 +13,4 @@ expect:
 notes: >
   A computed column (SQL function always_true(test.items) returning boolean)
   is selectable like a normal column (QuerySpec.hs:882).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L882
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L882

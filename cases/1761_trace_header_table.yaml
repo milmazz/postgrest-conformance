@@ -15,4 +15,4 @@ expect:
 notes: >
   The trace header is echoed on a table read (HEAD /projects). Mirrors
   ObservabilitySpec.hs:25-31.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/ObservabilitySpec.hs#L25
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/ObservabilitySpec.hs#L25

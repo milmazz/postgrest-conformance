@@ -1,4 +1,4 @@
-# Behavior model for the "filters" feature area of PostgREST v16.4.
+# Behavior model for the "filters" feature area of PostgREST v16.6.
 #
 # Scope: horizontal filters, logical and/or/not, grouping & precedence,
 # value quoting, JSON arrow filters, filtering on embedded resources.
@@ -106,7 +106,7 @@
 #     (34/26 minimal, not 35/27) and the +8 anchor shift was spelled out.
 
 area: filters
-version: PostgREST v16.4
+version: PostgREST v16.6
 fixtures: spec/conformance/fixtures/filters.sql
 
 entries:
@@ -121,13 +121,13 @@ entries:
       A value without a recognized leading operator is a 400 PGRST100 parse
       error ("failed to parse filter (...)", "expecting 'not' or operator
       (eq, gt, ...)") for table reads.
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/ApiRequest/QueryParams.hs#L279
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/ApiRequest/QueryParams.hs#L279
     cases: [1150]
 
   - id: filters.horizontal.eq
     claim: >
       `col=eq.<v>` matches rows where col equals v.
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L36
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L36
     cases: [1150]
 
   - id: filters.horizontal.in
@@ -135,7 +135,7 @@ entries:
       `col=in.(a,b,c)` matches rows where col is in the parenthesized,
       comma-separated list. List elements may be bare or double-quoted
       (pListVal / pListElement).
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L64
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L64
     cases: [1151, 1166]
 
   - id: filters.horizontal.is
@@ -143,7 +143,7 @@ entries:
       `col=is.<v>` accepts only null, not_null, true, false, unknown
       (case-insensitive). Any other value is a 400. `is.null` matches NULLs;
       `is.true/false/unknown` match trilean boolean values.
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/ApiRequest/QueryParams.hs#L720
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/ApiRequest/QueryParams.hs#L720
     cases: [1152, 1153, 1163]
 
   # like and ilike are modelled as SEPARATE entries: they are asserted by two
@@ -158,7 +158,7 @@ entries:
       "matches with like" asserts `/simple_pk?k=like.*yx` and
       `/simple_pk?k=like.xy*` return only "xyyx" while `/simple_pk?k=like.*YY*`
       returns only "xYYx" (QuerySpec#L136-L142).
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L150
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L150
     cases: [1154]
 
   - id: filters.horizontal.ilike
@@ -169,7 +169,7 @@ entries:
       `/simple_pk?k=ilike.*YY*&order=extra.asc` each return BOTH "xyyx" and
       "xYYx" (QuerySpec#L148-L154) - the two rows `like` separates at L150.
       No filters case duplicates it; claimed cross-area, see gaps.
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L162
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L162
     cases: []
 
   # cs and cd are modelled as SEPARATE entries for the same reason like/ilike
@@ -182,7 +182,7 @@ entries:
       whose array contains every listed element: upstream's it-block "matches
       with cs operator" asserts `/complex_items?select=id&arr_data=cs.{2}`
       returns ids 2 and 3 (QuerySpec#L560-L563).
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L640
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L640
     cases: [1164]
 
   - id: filters.horizontal.cd
@@ -193,14 +193,14 @@ entries:
       `/complex_items?select=id&arr_data=cd.{1,2,4}` returns ids 1 and 2
       (QuerySpec#L565-L568). No filters case exercises `cd`; claimed
       cross-area, see gaps.
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L646
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L646
     cases: []
 
   - id: filters.horizontal.isdistinct
     claim: >
       `col=isdistinct.<v>` implements SQL `IS DISTINCT FROM` (NULL-aware
       inequality); negatable with `not.`.
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/ApiRequest/QueryParams.hs#L709
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/ApiRequest/QueryParams.hs#L709
     cases: [1165]
 
   # ---------------------------------------------------------------------------
@@ -211,14 +211,14 @@ entries:
       A filter value may be prefixed with `not.` to negate the operator:
       `col=not.<op>.<v>`. `pOpExpr` consumes a leading `not` + delimiter into
       a boolean negation flag before parsing the operator.
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/ApiRequest/QueryParams.hs#L700
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/ApiRequest/QueryParams.hs#L700
     cases: [1155, 1156]
 
   - id: filters.not.is_not_null_equivalence
     claim: >
       `not.is.not_null` is equivalent to `is.null` (double negation of the
       null test).
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L94
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L94
     cases: [1156]
 
   # ---------------------------------------------------------------------------
@@ -228,7 +228,7 @@ entries:
     claim: >
       `or=(cond,cond,...)` ORs its comma-separated conditions. Each condition
       is itself a filter `field.op.value` or a nested `and(...)/or(...)` group.
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/AndOrParamsSpec.hs#L17
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/AndOrParamsSpec.hs#L17
     cases: [1157]
 
   - id: filters.logic.and
@@ -237,7 +237,7 @@ entries:
       keys are parsed by `pLogicTree`; the parser internally rewrites
       `or=(..)` to `or(..)` so the top-level key and nested groups share one
       grammar.
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/ApiRequest/QueryParams.hs#L883
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/ApiRequest/QueryParams.hs#L883
     cases: [1162]
 
   - id: filters.logic.not_prefix_on_group
@@ -246,7 +246,7 @@ entries:
       (`not.or=(...)`) or inside a nested group (`not.and(...)`,
       `not.or(...)`). `pLogicPath` lifts a `not` token out of the key path,
       and `pNot` consumes `not.` before a nested group.
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/ApiRequest/QueryParams.hs#L912
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/ApiRequest/QueryParams.hs#L912
     cases: [1158, 1161]
 
   - id: filters.logic.nesting
@@ -254,14 +254,14 @@ entries:
       and/or groups nest arbitrarily: `or=(and(...),and(...))`, and multiple
       top-level logic params combine (implicitly ANDed with each other and
       with traditional filters).
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/AndOrParamsSpec.hs#L54
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/AndOrParamsSpec.hs#L54
     cases: [1159, 1160, 1162]
 
   - id: filters.logic.combined_with_traditional
     claim: >
       A logic param and a traditional horizontal filter on the same request
       are ANDed together, e.g. `or=(id.eq.1,id.eq.2)&name=eq.entity 1`.
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/AndOrParamsSpec.hs#L22
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/AndOrParamsSpec.hs#L22
     cases: [1160]
 
   - id: filters.logic.arity
@@ -269,14 +269,14 @@ entries:
       A logic group must have at least one condition (sepBy1). Zero
       conditions `or=()` is a 400 PGRST100 ("failed to parse logic tree (())").
       A single condition is allowed; three or more are allowed.
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/AndOrParamsSpec.hs#L223
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/AndOrParamsSpec.hs#L223
     cases: [1167, 1168]
 
   - id: filters.logic.whitespace
     claim: >
       Whitespace is permitted around grouping parens, commas, and the and/or
       keywords inside a logic tree (lexeme / ws in pLogicTree).
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/AndOrParamsSpec.hs#L218
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/AndOrParamsSpec.hs#L218
     cases: [1169]
 
   - id: filters.logic.reserved_word_columns
@@ -285,7 +285,7 @@ entries:
       (e.g. and_starting_col, or_starting_col) can still be filtered inside a
       logic group; the and/or keyword match does not greedily consume column
       names.
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/AndOrParamsSpec.hs#L310
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/AndOrParamsSpec.hs#L310
     cases: [1170]
 
   # ---------------------------------------------------------------------------
@@ -298,7 +298,7 @@ entries:
       e.g. `or=(name.eq."(grandchild,entity,4)",...)`. Backslash escapes the
       next char inside quotes (pQuotedValue / pCharsOrSlashed). like/ilike
       patterns may also be quoted.
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/ApiRequest/QueryParams.hs#L753
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/ApiRequest/QueryParams.hs#L753
     cases: [1171, 1172, 1166]
 
   # ---------------------------------------------------------------------------
@@ -310,14 +310,14 @@ entries:
       json) and `->>` (returns text) arrows ending in a key, e.g.
       `data->foo->>bar=eq.baz`. The json path is parsed by `pJsonPath` after
       the field name in `pTreePath`.
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/JsonOperatorSpec.hs#L191
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/JsonOperatorSpec.hs#L191
     cases: [1173, 1174]
 
   - id: filters.json.arrow_not
     claim: >
       JSON arrow filters can be negated with `not.`, e.g.
       `data->foo->>bar=not.eq.baz`.
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/JsonOperatorSpec.hs#L201
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/JsonOperatorSpec.hs#L201
     cases: [1175]
 
   - id: filters.json.array_index
@@ -326,7 +326,7 @@ entries:
       `data->>0=eq.1`, `data->1->>2=eq.13`. `pJsonPath` distinguishes JIdx
       (numeric) from JKey. This entry covers ONLY positive indexes (the
       "can filter by array indexes" it-block, v16.0 L194).
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/JsonOperatorSpec.hs#L223
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/JsonOperatorSpec.hs#L223
     cases: [1176]
 
   - id: filters.json.negative_index
@@ -335,28 +335,28 @@ entries:
       the end, e.g. `data->>-3=eq.1` (the -3rd == element 0 of a 3-element
       array). This is a distinct "can filter with negative indexes" it-block
       from the positive-index one, hence a separate anchor.
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/JsonOperatorSpec.hs#L326
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/JsonOperatorSpec.hs#L326
     cases: [1177]
 
   - id: filters.json.in_logic_tree
     claim: >
       JSON arrow paths work inside and/or logic groups, e.g.
       `or=(jsonb_col->a->>b.eq.foo,jsonb_col->>b.eq.bar)`.
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/JsonOperatorSpec.hs#L213
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/JsonOperatorSpec.hs#L213
     cases: [1178]
 
   - id: filters.json.jsonb_value
     claim: >
       A jsonb sub-document obtained via `->` can be compared with `eq` to a
       JSON literal, e.g. `data->a=eq.{"b":2}` and `data->c=eq.[1,2,3]`.
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/JsonOperatorSpec.hs#L241
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/JsonOperatorSpec.hs#L241
     cases: [1179]
 
   - id: filters.json.bad_syntax
     claim: >
       Malformed json paths produce a 400 PGRST100 parse error, e.g.
       `select=data->>--34` -> "unexpected '-' expecting digit".
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/JsonOperatorSpec.hs#L344
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/JsonOperatorSpec.hs#L344
     cases: [1180]
 
   # ---------------------------------------------------------------------------
@@ -371,7 +371,7 @@ entries:
       field (or and/or keyword). The path may be more than one segment deep,
       addressing an arbitrarily nested embed
       (`child_entities.grandchild_entities.or=(...)`).
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/ApiRequest/QueryParams.hs#L329
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/ApiRequest/QueryParams.hs#L329
     cases: [1181, 1182, 1191]
 
   - id: filters.embed.third_level
@@ -381,7 +381,7 @@ entries:
       `child_entities.grandchild_entities.or=(id.eq.1,id.eq.2)`. With the
       default left join every level above the filtered one is preserved, its
       related array emptied where nothing below it matches.
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/AndOrParamsSpec.hs#L36
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/AndOrParamsSpec.hs#L36
     cases: [1191]
 
   - id: filters.embed.left_join_default
@@ -389,7 +389,7 @@ entries:
       With the default (left join) embedding, filtering an embedded resource
       filters the embedded rows but keeps parent rows (with an empty array /
       null embedding) that no longer match.
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/AndOrParamsSpec.hs#L27
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/AndOrParamsSpec.hs#L27
     cases: [1182]
 
   - id: filters.embed.inner_join_filters_parent
@@ -397,7 +397,7 @@ entries:
       With `!inner`, filtering the embedded resource also filters the source
       (parent) table: parents whose embedding becomes empty are dropped. A
       filter that matches no embedded rows yields an empty top-level array.
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/EmbedInnerJoinSpec.hs#L151
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/EmbedInnerJoinSpec.hs#L151
     cases: [1181, 1183, 1184]
 
   - id: filters.embed.inner_join_transitive
@@ -408,7 +408,7 @@ entries:
       level up to the root; when the innermost embedding is a plain (left)
       join, the filter empties that level's arrays and changes nothing above
       it.
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/EmbedInnerJoinSpec.hs#L173
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/EmbedInnerJoinSpec.hs#L173
     cases: [1192, 1193]
 
   - id: filters.embed.nonexistent_resource_error
@@ -417,7 +417,7 @@ entries:
       query parameter is a 400 PGRST108 ("'<name>' is not an embedded
       resource in this request") with details null and hint
       "Verify that '<name>' is included in the 'select' query parameter."
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L608
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L608
     cases: [1185]
 
   # The upstream context "related conditions through null operator on embed"
@@ -435,13 +435,13 @@ entries:
       that have NO related row). `addNullEmbedFilters` rewrites any `is null`
       / `not.is null` filter whose field names an embed into a
       `CoercibleFilterNullEmbed` over that embed's aggregate alias
-      (Plan.hs#L1037-L1040), rendered as `<agg> IS [NOT] DISTINCT FROM NULL`
+      (Plan.hs#L1034-L1037), rendered as `<agg> IS [NOT] DISTINCT FROM NULL`
       (SqlFragment.hs#L425). The embed is typically projected empty
       (`embed()`) so the related array/object is omitted from the body. This
       entry states the ONE-TO-MANY branch (upstream "works on a one-to-many
       relationship", L174-L198); the many-to-one and many-to-many branches are
       separate entries below.
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RelatedQueriesSpec.hs#L174
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RelatedQueriesSpec.hs#L174
     cases: [1186, 1187]
 
   - id: filters.embed.null_filtering_many_to_one
@@ -452,7 +452,7 @@ entries:
       projects that have a client, and `clients=is.null` keeps only the
       client-less "Orphan" project. A distinct upstream it-block ("works on a
       many-to-one relationship") from the one-to-many one.
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RelatedQueriesSpec.hs#L152
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RelatedQueriesSpec.hs#L152
     cases: [1196, 1197]
 
   - id: filters.embed.null_filtering_many_to_many
@@ -466,7 +466,7 @@ entries:
       users who own task 1; the `is.null` branch keeps the user who does not
       (not merely users with no tasks at all). A distinct upstream it-block
       ("works on a many-to-many relationship").
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RelatedQueriesSpec.hs#L200
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RelatedQueriesSpec.hs#L200
     cases: [1198, 1199]
 
   - id: filters.embed.or_across_embeds
@@ -476,7 +476,7 @@ entries:
       least one of its independently-filtered embeds is non-null:
       `or=(<embedA>.not.is.null,<embedB>.not.is.null)`. `newNullFilters`
       recurses through `CoercibleExpr` before rewriting leaves
-      (Plan.hs#L1035-L1036), so each `<embed>.not.is.null` leaf inside the group
+      (Plan.hs#L1032-L1033), so each `<embed>.not.is.null` leaf inside the group
       is rewritten to a `CoercibleFilterNullEmbed` exactly as a top-level one
       would be. Each embed keeps its OWN filter inside its lateral, so a
       filtered-out embed aggregates to NULL instead of removing the parent —
@@ -486,7 +486,7 @@ entries:
       `/films?select=title,actors(),directors()&directors.first_name=eq.John&actors.first_name=eq.John&or=(directors.not.is.null,actors.not.is.null)`
       has exactly the shape asserted here) and its own upstream it-block
       ("can do an or across embeds").
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RelatedQueriesSpec.hs#L225
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RelatedQueriesSpec.hs#L225
     cases: [1195]
 
   - id: filters.embed.null_filtering_nested
@@ -498,8 +498,8 @@ entries:
       child has a grandchild. `addNullEmbedFilters` recurses into the whole
       read-plan forest, rewriting each `is null` / `not.is null` filter whose
       field names an embed into a `CoercibleFilterNullEmbed` over that
-      embed's aggregate alias (Plan.hs#L1027-L1031, #L1037-L1041).
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RelatedQueriesSpec.hs#L217
+      embed's aggregate alias (Plan.hs#L1024-L1028, #L1034-L1038).
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RelatedQueriesSpec.hs#L217
     cases: [1194]
 
   - id: filters.embed.alias_target
@@ -511,11 +511,11 @@ entries:
       resolves an embed path segment against `relName == segment ||
       relAlias == Just segment`; matching by alias leaves
       `relIsLegacyTargetNameMatch` unset (see `updateLegacyAttrs`,
-      Plan.hs#L1101-L1104), so `readPlanWarning` (Plan.hs#L188) yields
+      Plan.hs#L1098-L1101), so `readPlanWarning` (Plan.hs#L188) yields
       Nothing and NO deprecation `Warning` header is emitted. This is the
       forward-compatible spelling, and the only one accepted when
       `url-use-legacy-target-names = false`.
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/Plan.hs#L1097
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Plan.hs#L1094
     cases: [1188, 1190]
 
   - id: filters.embed.legacy_target_name_deprecation
@@ -528,10 +528,10 @@ entries:
       `Warning: 299 PostgRESTv<version> "Embedded resource was referenced by
       relation name even though it has an alias. This is deprecated and will
       stop working in a future release. Update `<relName>` to `<alias>` in
-      query string filters, orders or limits."` (App.hs#L235 gates it on the
-      config flag; App.hs#L286-L293 builds the header) and the same message is
+      query string filters, orders or limits."` (App.hs#L241 gates it on the
+      config flag; App.hs#L291-L298 builds the header) and the same message is
       logged. Multiple offending embeds are joined into one hint with ", ".
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L1341
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L1341
     cases: [1189]
 
   - id: filters.embed.legacy_target_names_disabled
@@ -541,11 +541,11 @@ entries:
       only, so targeting an aliased embed by its relation name is a 400
       PGRST108 with message "'<relName>' is not an embedded resource in this
       request", details "Target names are not allowed in filters if they have
-      an alias" (Error.hs#L216) and hint "Change '<relName>' to '<alias>' in
-      filters, orders or limits." (Error.hs#L221). This is also what makes
+      an alias" (Error.hs#L220) and hint "Change '<relName>' to '<alias>' in
+      filters, orders or limits." (Error.hs#L226). This is also what makes
       embedding + filtering the SAME table more than once behave correctly
       (QuerySpec#L1699-L1707). No conformance case: see gaps.
-    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L1957
+    source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L1957
     cases: []
 
 gaps:
@@ -678,9 +678,9 @@ gaps:
   - >
       PGRST120 ("Bad operator on the '<target>' embedded resource", details
       "Only is null or not is null filters are allowed on embedded resources",
-      Error.hs#L166/#L192/#L211) is modelled by NO entry and NO case: at
+      Error.hs#L168/#L195/#L215) is modelled by NO entry and NO case: at
       v16.0 the `UnacceptableFilter` constructor has no raise site anywhere
-      under `src/` (it is declared in Error/Types.hs#L52 and mapped in
+      under `src/` (it is declared in Error/Types.hs#L54 and mapped in
       Error.hs, nothing constructs it) and no spec file asserts the code. It
       is therefore unreachable at this pin, and any expected body for it would
       be a guess.
@@ -736,7 +736,7 @@ gaps:
   - >
       Out-of-area v16.0 changes touched while diffing, recorded so they are not
       lost: (a) every response now carries `Vary: Accept, Prefer, Range`
-      (App.hs#L281, upstream #4609) - headers-area scope, so no filters case
+      (App.hs#L286, upstream #4609) - headers-area scope, so no filters case
       asserts it; (b) PostgreSQL 19+ changes the wording of SQLSTATE 42883
       ("operator does not exist") bodies, which JsonOperatorSpec#L69-L93 and
       QuerySpec#L1655-L1668 now branch on via pgVersion190 - errors/operators

@@ -13,4 +13,4 @@ expect:
     - { "id": 1 }
     - { "id": 2 }
 notes: "nxr -> `&<` does not extend to the right of, on numrange. Mirrors AndOrParamsSpec.hs 'can handle range operators'."
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/AndOrParamsSpec.hs#L151
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/AndOrParamsSpec.hs#L151

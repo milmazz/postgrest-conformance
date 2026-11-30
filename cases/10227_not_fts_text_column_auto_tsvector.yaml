@@ -18,4 +18,4 @@ notes: >
   (SqlFragment.hs#L427 for the operand ordering, SqlFragment.hs#L285 for the
   wrap). Mirrors QuerySpec.hs context "text and json columns" -> it "can be
   negated with not operator" (first text_search assertion).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L485
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L485

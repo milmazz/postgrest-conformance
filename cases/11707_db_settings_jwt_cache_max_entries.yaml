@@ -26,13 +26,13 @@ notes: >
   replaced the entry (the source anchor). The values are upstream's and
   were changed in the same fix so that a missing override is detectable: the
   file says 86400
-  (https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/io/configs/no-defaults.config#L27),
+  (https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/io/configs/no-defaults.config#L27),
   the role setting says 123
-  (https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/io/fixtures/db_config.sql#L18),
+  (https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/io/fixtures/db_config.sql#L18),
   and the golden dump says 123
-  (https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/io/configs/expected/no-defaults-with-db.config#L30).
+  (https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/io/configs/expected/no-defaults-with-db.config#L30).
   Mirrors test_cli.py:test_expected_config_from_db_settings for
   db_config_authenticator; its other_authenticator parametrization (456,
   db_config.sql#L76) asserts the same mechanism and is not cased separately.
   Same shape as 1749 (db-aggregates-enabled) and 1724.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/Config/Database.hs#L63
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Config/Database.hs#L63

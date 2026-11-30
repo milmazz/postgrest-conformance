@@ -19,4 +19,4 @@ notes: >-
   `unique_key` and the seeded row (1, 'A'). Upstream asserts only the status;
   the SQLSTATE is 23505 (unique_violation), the same code InsertSpec.hs#L375
   asserts for the pk flavor.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/InsertSpec.hs#L381
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/InsertSpec.hs#L381

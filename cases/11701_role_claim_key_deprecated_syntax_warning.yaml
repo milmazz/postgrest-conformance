@@ -21,4 +21,4 @@ notes: >
   running server. Only the WARNING line is asserted: the second line embeds a
   URL into upstream's main-branch CHANGELOG that the suite does not want to
   pin. Same input as 11700.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/io/test_config.py#L314
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/io/test_config.py#L314

@@ -11,4 +11,4 @@ expect:
   status: 205
   body_exact: null
 notes: "INSTEAD OF UPDATE trigger sets response.status=205. Mirrors RpcSpec.hs:1280-1284."
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RpcSpec.hs#L1280
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RpcSpec.hs#L1280

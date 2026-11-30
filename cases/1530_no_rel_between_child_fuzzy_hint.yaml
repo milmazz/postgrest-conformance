@@ -19,18 +19,18 @@ expect:
 notes: >
   The contrasting branch to 1527/1528/1529, and the reason those three need a
   relationship-free origin to reach the parent path at all. `noRelBetweenHint`
-  branches on `isJust findParent` (Error.hs:325): `test.clients` IS a key of the
+  branches on `isJust findParent` (Error.hs:330): `test.clients` IS a key of the
   relationships map (`projects.client_id` references it), so the `then` branch
   runs and the suggestion is drawn from `fuzzySetOfChildren` — the foreign tables
-  of THAT origin's relationships (Error.hs:332) — rendered as "Perhaps you meant
+  of THAT origin's relationships (Error.hs:337) — rendered as "Perhaps you meant
   '<match>' instead of '<child>'." with the CHILD, not the origin, in the second
-  slot (Error.hs:326).
+  slot (Error.hs:331).
 
   `clients` has exactly one relationship in `test` (verified by embedding each of
   the schema's 89 relations from `/clients`: only `projects` resolves), so
   `fuzzySetOfChildren` is the singleton {"projects"} and `Fuzzy.get` scores
   "project" against it at 0.875 — above the 0.33 default and strictly below 1.0,
-  which is what `headMay [snd k | k <- …, fst k < 1.0]` requires (Error.hs:335;
+  which is what `headMay [snd k | k <- …, fst k < 1.0]` requires (Error.hs:340;
   the < 1.0 guard is why an embed hint naming a relation that DOES exist yields
   no suggestion at all — case 1124).
 
@@ -44,4 +44,4 @@ notes: >
   `car_model_sales` (nor its `car_model_sales_202101` partition) at all, so the
   upstream URL is not runnable here. Content-Length 306 was recounted against the
   body above.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L972
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L972

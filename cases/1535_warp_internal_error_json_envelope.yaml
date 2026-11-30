@@ -1,0 +1,45 @@
+id: 1535
+feature: errors/pgrst_code/warp_internal_server_error
+request:
+  method: POST
+  path: /items?key=caf%E9
+  headers: { Accept: application/json }
+schema: test
+expect:
+  status: 500
+  headers:
+    Content-Type: application/json; charset=utf-8
+    Proxy-Status: "PostgREST; error=PGRSTX00"
+    Content-Length: "127"
+  body_exact:
+    code: "PGRSTX00"
+    message: "Cannot decode byte '\\xe9': Data.Text.Encoding: Invalid UTF-8 stream"
+    details: null
+    hint: null
+notes: >
+  NEW in v16.6 (PostgREST#5363). An exception that escapes the request
+  handler now reaches the client as the STANDARD error envelope: 500 with
+  code PGRSTX00, `application/json`, `Proxy-Status` and `Content-Length`
+  like any other PostgREST error. The trigger is upstream's own: `%E9` is a
+  lone Latin-1 byte, not valid UTF-8, and decoding the query string throws
+  (the cited test, request at test_misc.py:17, assertions at L20-L23).
+
+  Up to v16.5 the same request returned Warp's default exception response —
+  500 `text/plain; charset=utf-8` with the body "Something went wrong" and
+  no Proxy-Status (checked against the v16.4 binary on this suite's
+  fixtures) — the only response PostgREST could produce that was not JSON.
+  v16.6 installs `setOnExceptionResponse` (App.hs:131) with a handler that
+  renders `InternalServerErr (WarpServerError ex)` through
+  `errorResponseFor` (App.hs:149); status 500 and code PGRSTX00 come from
+  Error.hs:696 and :700, and `details`/`hint` are null.
+
+  `message` is `show ex` (Error.hs:701) — the Haskell exception's own
+  rendering, backslash included: on the wire the JSON string spells it
+  `\\xe9` (an escaped backslash, then `xe9`), so the decoded message holds
+  one literal backslash followed by `xe9`. Content-Length 127 was
+  counted on that wire form. PGRSTX00 is shared with the pre-existing
+  internal-Hasql-error use of the code (Error.hs:512), which no black-box
+  request reaches; this is the first case that observes the code at all.
+  The method is upstream's (POST, no body); the failure precedes method
+  dispatch, and a GET to the same URL answers identically.
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/io/test_misc.py#L12

@@ -22,4 +22,4 @@ notes: >
   'amusant' does not stem to the same lexeme. Mirrors the upstream it-block
   literally titled "finds matches with different dictionaries and uses them as
   configuration for to_tsvector()" (text_search assertion).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L459
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L459

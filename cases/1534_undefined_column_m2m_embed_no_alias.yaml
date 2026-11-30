@@ -21,7 +21,7 @@ notes: >
   `supervisors_1`. The M2M branch of `addRels` (cited line) builds the plan
   WITHOUT setting `fromAlias` — the comment on the line before it reads "m2m
   does internal implicit joins that don't need aliasing" — whereas the
-  generic branch (Plan.hs:594) sets `fromAlias = newAlias` (L583).
+  generic branch (Plan.hs:591) sets `fromAlias = newAlias` (L580).
   With `fromAlias = Nothing`, `getQualifiedIdentifier` (QueryBuilder.hs:305)
   falls back to `mainQi`, the schema-qualified `test.supervisors`, and
   PostgreSQL's message renders it unqualified by schema. An implementer that
@@ -30,4 +30,4 @@ notes: >
   EXTRAPOLATION beyond upstream's own coverage, as for 1531. The body was
   read off a live run of the pinned v16.4 binary against this suite's
   fixtures (issue #32).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/Plan.hs#L590
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Plan.hs#L587

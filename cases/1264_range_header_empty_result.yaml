@@ -20,4 +20,4 @@ notes: >
   fixture kept openapi.sql's 7-column type-mapping table as `test.menagerie`
   and renamed the empty one to `test.menagerie_empty` (fixtures.sql:75-79,
   :719-722), so the path targets `/menagerie_empty`.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RangeSpec.hs#L516
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RangeSpec.hs#L516

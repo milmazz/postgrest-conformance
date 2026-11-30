@@ -24,15 +24,16 @@ notes: >-
   (Preferences.hs#L171-L172 over #L225-L228), so `parsePrefs [Full, None,
   HeadersOnly]` finds no match and preferRepresentation is Nothing
   (Preferences.hs#L133); the dispatch then takes the Nothing branch
-  (Response.hs#L124) and prefAppliedHeader returns Nothing for the empty
+  (Response.hs#L123) and prefAppliedHeader returns Nothing for the empty
   prefsVals list (Preferences.hs#L176-L177) — invalidPrefs are never echoed, the
   collection at #L182-L192 does not include them. (2) The token IS recorded in
   invalidPrefs (`filter isUnacceptable prefs`, Preferences.hs#L140-L165, since
   "return=bogus" is not in acceptedPrefs #L145-L151), but the 400 PGRST122
   "Invalid preferences given with handling=strict" is raised only when
-  `preferHandling == Just Strict` (Plan.hs#L228 for the mutate path, #L220 for
-  reads, #L254 for RPC) — with no handling token the guard is false and the
-  request succeeds. Upstream pins the same lenient-by-default treatment for a
+  `preferHandling == Just Strict` (ApiRequest.hs#L117 — since v16.5 a single
+  guard in `userApiRequest` covering every db action but the root read; v16.4
+  repeated it in Plan.hs's read, mutate and RPC plan builders) — with no
+  handling token the guard is false and the request succeeds. Upstream pins the same lenient-by-default treatment for a
   bare invalid pref at
   test/spec/Feature/Query/Preferences/HandlingSpec.hs#L48-L50
   (handling=lenient + "anything" => 200) against the strict variant at #L15-L19
@@ -40,8 +41,8 @@ notes: >-
   test/spec/Feature/Query/Preferences/, NOT beside InsertSpec.hs /
   UpdateSpec.hs in test/spec/Feature/Query/, so the bare basename does not
   resolve the way the other specs cited here do — full URL:
-  https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/Preferences/HandlingSpec.hs#L48
+  https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/Preferences/HandlingSpec.hs#L48
   Grepping v16.0's test/spec
   finds no it-block sending a malformed `return=` value specifically, so the
   return-token specialization is DERIVED FROM SOURCE.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/Plan.hs#L228
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/ApiRequest.hs#L117

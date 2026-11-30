@@ -18,4 +18,4 @@ expect:
 notes: >
   PATCH with default return (204, no body) still emits the full Server-Timing
   metric set. Mirrors ServerTimingSpec.hs:38-47.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/ServerTimingSpec.hs#L38
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/ServerTimingSpec.hs#L38

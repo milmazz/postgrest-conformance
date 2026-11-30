@@ -21,4 +21,4 @@ notes: >
   a doubly-quoted "\"true\"" all parse. Mirrors configs/boolean-string.config
   verbatim (line 3 of that file is `jwt-secret-is-base64 = "\"true\""`); the
   expected dump is configs/expected/boolean-string.config.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/io/configs/boolean-string.config#L2
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/io/configs/boolean-string.config#L2

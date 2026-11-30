@@ -16,4 +16,4 @@ expect:
 notes: >
   HEAD on the root spec emits the full Server-Timing metric set. Mirrors
   ServerTimingSpec.hs:82-91.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/ServerTimingSpec.hs#L82
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/ServerTimingSpec.hs#L82

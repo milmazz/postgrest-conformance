@@ -23,4 +23,4 @@ notes: >
   returns Nothing for a request carrying no other preference
   (Preferences.hs:176-187). Contrast case 1286, where count=exact IS echoed.
   Upstream asserts only the Content-Range here; the absence is source-derived.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RangeSpec.hs#L208
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RangeSpec.hs#L208

@@ -16,15 +16,15 @@ expect:
 notes: >-
   `return=` is a MUTATION preference: a plain read parses it but never applies
   or echoes it. responsePreferences rewrites preferRepresentation to Nothing for
-  every plan that is not a MutateReadPlan{} (Response.hs#L288-L290), and a GET on
-  a relation is a WrappedReadPlan (Plan.hs#L215-L221). The read dispatch builds
+  every plan that is not a MutateReadPlan{} (Response.hs#L287-L289), and a GET on
+  a relation is a WrappedReadPlan (Plan.hs#L215-L220). The read dispatch builds
   its prefHeader from that rewritten preference set (Response.hs#L68), so with
   no other preference in play prefsVals is empty and prefAppliedHeader yields
   Nothing — no Preference-Applied header at all (Preferences.hs#L176-L177). The
   response is otherwise an ordinary read: 200 with the JSON array body. Note the
   preference is not an error either — it is a well-formed, accepted token
   (Preferences.hs#L147), so it never reaches invalidPrefs and cannot trip the
-  handling=strict guard at Plan.hs#L220. DERIVED FROM SOURCE: v16.0 has no
+  handling=strict guard at ApiRequest.hs#L117. DERIVED FROM SOURCE: v16.0 has no
   it-block sending `return=` on a GET, so the absence assertion comes from the
   cited dispatch rather than an upstream expectation.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/Response.hs#L290
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Response.hs#L289

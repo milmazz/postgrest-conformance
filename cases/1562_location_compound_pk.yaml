@@ -21,4 +21,4 @@ notes: >
   Compound PK -> Location includes every PK column. Mirrors InsertSpec.hs:172-187
   (upstream uses a partitioned car_models; behavior under test is the multi-column
   Location filter).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/InsertSpec.hs#L172
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/InsertSpec.hs#L172

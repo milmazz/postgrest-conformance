@@ -30,6 +30,6 @@ notes: >
   (the source anchor) — `server_port` is absent from that list, so the role
   setting never reaches `overrideFromDbOrEnvironment` and PGRST_SERVER_PORT
   stands. Mirrors the db_config.sql non-reloadable block
-  (https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/io/fixtures/db_config.sql#L56),
+  (https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/io/fixtures/db_config.sql#L56),
   with a parseable value so the assertion can actually fail.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/Config/Database.hs#L44
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Config/Database.hs#L44

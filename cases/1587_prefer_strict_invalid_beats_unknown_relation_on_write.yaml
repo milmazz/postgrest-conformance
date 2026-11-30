@@ -1,0 +1,34 @@
+id: 1587
+feature: headers/prefer/handling-strict-before-relation-lookup-on-write
+request:
+  method: POST
+  path: /no_such_relation
+  headers:
+    Accept: application/json
+    Content-Type: application/json
+    Prefer: "handling=strict, anything"
+  body: {}
+schema: headers
+expect:
+  status: 400
+  headers:
+    Content-Type: application/json; charset=utf-8
+    Proxy-Status: "PostgREST; error=PGRST122"
+    Content-Length: "132"
+  body_exact:
+    code: "PGRST122"
+    message: "Invalid preferences given with handling=strict"
+    details: "Invalid preferences: anything"
+    hint: null
+notes: >
+  The mutation leg of 1585: the hoisted guard precedes `mutateReadPlan`'s
+  relation lookup exactly as it precedes the read's. Through v16.4 this POST
+  returned 404 PGRST205 (checked against the v16.4 binary). Nothing is written
+  either way — the request never reaches the database on v16.5+, and never
+  found a relation before.
+
+  The payload is parsed BEFORE the guard (`getPayload`, ApiRequest.hs:113), so
+  the body here is deliberately valid JSON: an unparseable body would answer
+  PGRST102 on every version and say nothing about where the preference check
+  sits. DERIVED FROM SOURCE, as 1585.
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/ApiRequest.hs#L117

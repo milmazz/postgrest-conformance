@@ -22,4 +22,4 @@ notes: >
   echoed verbatim in Content-Profile. The Accept-Profile / Content-Profile
   values are the raw schema name (double-quote, slash, backslash, hash, tilde
   included). Mirrors the exact it-block at MultipleSchemaSpec.hs:79-88.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/MultipleSchemaSpec.hs#L79
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/MultipleSchemaSpec.hs#L79

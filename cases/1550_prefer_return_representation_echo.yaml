@@ -27,4 +27,4 @@ notes: >
   deliberately exercises the single-preference path, so Content-Range is "*/*".
   Mirrors the exact it-block at InsertSpec.hs:138-152 ("should not throw and
   return location header when selecting without PK").
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/InsertSpec.hs#L138
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/InsertSpec.hs#L138

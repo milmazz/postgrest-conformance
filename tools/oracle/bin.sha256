@@ -1,4 +1,4 @@
-bf544f94f305a1ff37d82f5ef1298d584f1f98b51dfd8182d1437a02073d8731  postgrest-v16.4-linux-static-aarch64.tar.xz
-b47ecc82fce1dcebbbc4183d839e52f07f7630c9d7ad0f54db753d1939299354  postgrest-v16.4-linux-static-x86-64.tar.xz
-5720fbde4a19ade9fb189791615c84beb9f0e58201b1b6d17fe3b698faf60776  postgrest-v16.4-macos-aarch64.tar.xz
-9c50547cddf94ede6abf42dacc586caa18e17db4557aee386c6e45e6806aaed2  postgrest-v16.4-macos-x86-64.tar.xz
+bceeb740e954da0163d9f05fee4355b24af45522ecf9099aacb396400ea8852d  postgrest-v16.6-linux-static-aarch64.tar.xz
+335ea29f00145705fb569b1268b9c8e53d062f8f6f9188192e92ea3781d2dca1  postgrest-v16.6-linux-static-x86-64.tar.xz
+8cde0b4272939cf2f7c8e081068a41e9da4335bfd1d7c94716772a4ee4b324d4  postgrest-v16.6-macos-aarch64.tar.xz
+c95f7fa58cc31593036827990ef50ee8922ba82ad77413f7d105a76d5e94c18d  postgrest-v16.6-macos-x86-64.tar.xz

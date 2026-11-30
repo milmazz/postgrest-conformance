@@ -20,4 +20,4 @@ expect:
 notes: >
   Aggregates apply inside an embedded resource; the embed remains a JSON array
   with one aggregated object (AggregateFunctionsSpec.hs:107).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L107
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L107

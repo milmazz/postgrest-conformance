@@ -1,0 +1,25 @@
+id: 1590
+feature: headers/prefer/handling-strict-not-applied-to-options
+request:
+  method: OPTIONS
+  path: /items
+  headers:
+    Prefer: "handling=strict, anything"
+schema: headers
+expect:
+  status: 200
+  headers:
+    Allow: OPTIONS,GET,HEAD,POST,PUT,PATCH,DELETE
+    Content-Length: "0"
+notes: >
+  The second exemption from the strict-preference guard: the non-database
+  actions. `_ -> pure () -- the *Info (OPTIONS) requests don't apply
+  preferences`, the cited line, is the fall-through of the `case act of` that
+  holds the guard, so an OPTIONS request with `handling=strict` and an invalid
+  preference is answered normally — here the relation's `Allow` list (cf.
+  1019) with an empty body — instead of 400 PGRST122.
+
+  As with 1589 the behavior predates v16.5 (the info plans never checked
+  preferences) and is recorded because the hoisted guard now has to carve it
+  out explicitly. DERIVED FROM SOURCE.
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/ApiRequest.hs#L124

@@ -32,4 +32,4 @@ notes: >
   it-block requests an unknown column inside an embed. The body was read
   off a live run of the pinned v16.4 binary against this suite's fixtures
   (issue #32).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/Plan.hs#L583
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Plan.hs#L580

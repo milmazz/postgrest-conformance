@@ -19,4 +19,4 @@ expect:
 notes: >
   Plain fields selected alongside aggregates become an implicit GROUP BY;
   one row per distinct group (AggregateFunctionsSpec.hs:52).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L52
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L52

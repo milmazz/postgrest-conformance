@@ -13,4 +13,4 @@ config:
 expect:
   status: 200
 notes: "With jwt-aud unset, any aud value is ignored -> 200."
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Auth/AudienceJwtSecretSpec.hs#L178
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Auth/AudienceJwtSecretSpec.hs#L178

@@ -1,0 +1,33 @@
+id: 1586
+feature: headers/prefer/handling-strict-before-function-lookup
+request:
+  method: GET
+  path: /rpc/no_such_function
+  headers:
+    Accept: application/json
+    Prefer: "handling=strict, anything"
+schema: headers
+expect:
+  status: 400
+  headers:
+    Content-Type: application/json; charset=utf-8
+    Proxy-Status: "PostgREST; error=PGRST122"
+    Content-Length: "132"
+  body_exact:
+    code: "PGRST122"
+    message: "Invalid preferences given with handling=strict"
+    details: "Invalid preferences: anything"
+    hint: null
+notes: >
+  The RPC leg of 1585. `ActDb _` on the line above the cited guard covers
+  every database action, function calls included, so a strict request with an
+  invalid preference to a function that does not exist is a 400 PGRST122,
+  decided before `findProc` runs. Through v16.4 `callReadPlan` resolved the
+  function first and this request returned 404 PGRST202 "Could not find the
+  function headers.no_such_function without parameters in the schema cache"
+  (checked against the v16.4 binary); the case fails against v16.4 and
+  earlier, by design.
+
+  DERIVED FROM SOURCE, as 1585: no upstream it-block sends an invalid strict
+  preference to an unknown function.
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/ApiRequest.hs#L117

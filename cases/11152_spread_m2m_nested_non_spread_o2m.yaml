@@ -1,0 +1,26 @@
+id: 11152
+feature: select/spread/many-to-many-nested-non-spread-one-to-many
+request:
+  method: GET
+  path: /operators?select=operator:name,...processes(process:name,process_supervisor(supervisor_id))&order=name&processes.order=name
+  headers: { Accept: application/json }
+schema: test
+expect:
+  status: 200
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body_exact:
+    - {"operator":"Alfred","process":["Process C2", "Process XX"],"process_supervisor":[[{"supervisor_id": 3}], []]}
+    - {"operator":"Anne","process":["Process A1", "Process A2", "Process B2"],"process_supervisor":[[{"supervisor_id": 1}], [{"supervisor_id": 2}], [{"supervisor_id": 1}, {"supervisor_id": 2}]]}
+    - {"operator":"Jeff","process":["Process A2", "Process B1", "Process B2", "Process C2"],"process_supervisor":[[{"supervisor_id": 2}], [{"supervisor_id": 3}, {"supervisor_id": 4}], [{"supervisor_id": 1}, {"supervisor_id": 2}], [{"supervisor_id": 3}]]}
+    - {"operator":"Liz","process":[],"process_supervisor":[]}
+    - {"operator":"Louis","process":["Process A1", "Process A2"],"process_supervisor":[[{"supervisor_id": 1}], [{"supervisor_id": 2}]]}
+notes: >
+  11148 over a MANY-TO-MANY spread: a non-spread one-to-many embed
+  (`process_supervisor`) inside the m2m spread yields an array of arrays, with
+  `[]` for a process that has no supervisor rows ("Process XX" under Alfred).
+  Mirrors "should show a nested non-spread one-to-many relationship as an
+  array of arrays" (SpreadQueriesSpec.hs:482, request at L483). Unlike 11148
+  the request carries NO order for the nested embed; the inner order asserted
+  is what upstream's it-block records for this fixture.
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L482

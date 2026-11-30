@@ -16,4 +16,4 @@ expect:
     - { path: "$.securityDefinitions.JWT.name", equals: "Authorization" }
     - { path: "$.securityDefinitions.JWT.description", equals: "Add the token prepending \"Bearer \" (without quotes) to it" }
 notes: "openapi-security-active=true adds security + JWT apiKey securityDefinition. Mirrors SecurityOpenApiSpec.hs:17-44"
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/OpenApi/SecurityOpenApiSpec.hs#L17
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/OpenApi/SecurityOpenApiSpec.hs#L17

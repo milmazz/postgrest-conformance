@@ -30,7 +30,7 @@ notes: >
   "OPTIONS preflight request should allow all origins when config is not set or
   empty", whose two matchers are `"Access-Control-Allow-Origin" <:> "*"` and
   `matchHeaderValuePresent "Access-Control-Allow-Methods" "POST"`
-  (https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/CorsSpec.hs#L151);
+  (https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/CorsSpec.hs#L151);
   the body is explicitly unconstrained upstream (MatchBody (\_ _ -> Nothing)),
   so this case asserts none.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/CorsSpec.hs#L136
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/CorsSpec.hs#L136

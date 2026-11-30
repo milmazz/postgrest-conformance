@@ -21,4 +21,4 @@ notes: >-
   consolidated fixture's `test.car_models` is (name, year) with PRIMARY KEY
   (name, year) and seeds no rows, so the representation is the two-column row
   and the insert leg always applies.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/UpsertSpec.hs#L505
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/UpsertSpec.hs#L505

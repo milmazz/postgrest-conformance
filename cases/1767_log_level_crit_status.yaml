@@ -26,4 +26,4 @@ notes: >
   the upstream configuration the log-line assertion would need. The asserted 200
   is independent of log-level, so the case is sound as written — it is simply
   narrower than its feature name suggests.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/io/test_log.py#L28
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/io/test_log.py#L28

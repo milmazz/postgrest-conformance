@@ -15,9 +15,9 @@ notes: >
   NEW in PostgREST v16.0, companion to case 1575: the default
   `Vary: Accept, Prefer, Range` is only appended when the response does not
   already carry a Vary — `hdrs ++ … ++ [varyHeader | not $ varyHeaderPresent
-  hdrs]` (src/library/PostgREST/App.hs#L275 with #L284). Because the
+  hdrs]` (src/library/PostgREST/App.hs#L280 with #L289). Because the
   `response.headers` GUC is merged into those headers before that check
-  (Response.hs#L247, `addHeadersIfNotIncluded pgrstHeaders (guc headers)`),
+  (Response.hs#L246, `addHeadersIfNotIncluded pgrstHeaders (guc headers)`),
   setting Vary from SQL replaces the default verbatim rather than adding a
   second Vary. The docs state this explicitly and give the very
   `set_config('response.headers', '[{"Vary": "Accept, Prefer, X-Test-Vary"}]',
@@ -35,4 +35,4 @@ notes: >
   from the human-owned `headers.sql` live input. Body 1 follows the scalar
   RPC rendering already modelled by rpc.return.scalar, matching the existing
   `get_int_and_guc_headers` case 1566.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/App.hs#L275
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/App.hs#L280

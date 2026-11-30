@@ -15,4 +15,4 @@ expect:
     details: null
     hint: null
 notes: "Malformed response.headers GUC (object, not array) -> 500 PGRST111. Mirrors RpcSpec.hs:1195-1203."
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RpcSpec.hs#L1195
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RpcSpec.hs#L1195

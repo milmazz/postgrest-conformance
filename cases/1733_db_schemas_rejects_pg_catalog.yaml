@@ -15,4 +15,4 @@ notes: >
   message at #L407); v14.12 accepted it. Mirrors
   test_cli.py:test_restricted_db_schemas over
   fixtures.yaml `restrictedschemas`, single-schema form.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/io/test_cli.py#L307
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/io/test_cli.py#L307

@@ -1,0 +1,28 @@
+id: 11148
+feature: select/spread/one-to-many-nested-non-spread-one-to-many
+request:
+  method: GET
+  path: /factories?select=factory:name,...processes(process:name,process_supervisor(supervisor_id))&order=name&processes.order=name&processes.process_supervisor.order=supervisor_id
+  headers: { Accept: application/json }
+schema: test
+expect:
+  status: 200
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body_exact:
+    - {"factory":"Factory A","process":["Process A1", "Process A2"],"process_supervisor":[[{"supervisor_id": 1}], [{"supervisor_id": 2}]]}
+    - {"factory":"Factory B","process":["Process B1", "Process B2"],"process_supervisor":[[{"supervisor_id": 3}, {"supervisor_id": 4}], [{"supervisor_id": 1}, {"supervisor_id": 2}]]}
+    - {"factory":"Factory C","process":["Process C1", "Process C2", "Process XX", "Process YY"],"process_supervisor":[[{"supervisor_id": 3}], [{"supervisor_id": 3}], [], []]}
+    - {"factory":"Factory D","process":[],"process_supervisor":[]}
+notes: >
+  A NON-spread to-MANY embed nested inside a one-to-many spread yields an
+  ARRAY OF ARRAYS: each spread row contributes its own (already aggregated)
+  embed array as one element. Mirrors "should show a nested non-spread
+  one-to-many relationship as an array of arrays" (SpreadQueriesSpec.hs:228,
+  request at L229). A process with no supervisors contributes an EMPTY inner
+  array — Factory C's last two elements are `[]`, not omitted and not null —
+  so the outer array keeps one slot per process and stays aligned with
+  `process`. The inner order is the nested embed's own
+  (`processes.process_supervisor.order=supervisor_id`), independent of the
+  spread's `processes.order=name`.
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L228

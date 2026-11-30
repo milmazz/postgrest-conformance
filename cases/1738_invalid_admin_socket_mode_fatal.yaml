@@ -16,4 +16,4 @@ notes: >
   are built from the key name (#L416/#L419), so an invalid admin socket mode
   reports the admin key rather than the hard-coded server-unix-socket-mode text
   used in v14.12. Same 600..777 octal rule as case 1714/1715.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/Config.hs#L416
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Config.hs#L416

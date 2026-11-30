@@ -1,0 +1,24 @@
+id: 11158
+feature: select/embed/self-reference-children-by-hint
+request:
+  method: GET
+  path: /organizations?select=id,name,refereeds:organizations!referee(id,name)&id=eq.1
+  headers: { Accept: application/json }
+schema: test
+expect:
+  status: 200
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body_exact:
+    - {"id":1,"name":"Referee Org","refereeds":[{"id": 3, "name": "Acme"}, {"id": 4, "name": "Umbrella"}]}
+notes: >
+  The ONE-TO-MANY side of a self-reference: `organizations!referee` reads "the
+  organizations whose `referee` column points at me". With a hint, `findRel`'s
+  self-relationship branch requires the target to be the table name, the
+  cardinality to be O2M and the hint to equal the REFERENCING column
+  (Plan.hs:696-698, `matchFKRefSingleCol`). Mirrors the first request of
+  "embeds children" (EmbedDisambiguationSpec.hs:462, request at L463).
+  Organization 1 is referee of 3 and 4 and auditor of nobody, so resolving the
+  hint to the other self FK returns an empty array and resolving it to the M2O
+  side returns an object — both are caught here.
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/EmbedDisambiguationSpec.hs#L462

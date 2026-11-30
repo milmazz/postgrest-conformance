@@ -13,7 +13,7 @@ expect:
   body_exact: null
 notes: >
   PostgREST sets the `Server` response header once, as a Warp server setting:
-  `setServerName ("postgrest/" <> prettyVersion)` (App.hs:160). It is therefore
+  `setServerName ("postgrest/" <> prettyVersion)` (App.hs:165). It is therefore
   unconditional — no config key gates it, and it rides on every response
   regardless of method, status or content type — which is what the docs page for
   this area states ("returned on every request",
@@ -33,4 +33,4 @@ notes: >
   the tree to assert a `Server:` response header — an earlier revision of
   spec/observability.yaml wrongly deferred the header to the headers area,
   which carries no entry for it.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/App.hs#L160
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/App.hs#L165

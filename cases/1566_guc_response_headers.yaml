@@ -18,4 +18,4 @@ notes: >
   the headers" it-block (RpcSpec.hs:1169), namely
   GET /rpc/get_int_and_guc_headers?num=1 with its assertions at
   RpcSpec.hs:1178-1183.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RpcSpec.hs#L1178
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RpcSpec.hs#L1178

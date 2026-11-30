@@ -1,0 +1,25 @@
+id: 11157
+feature: select/embed/self-reference-parents-by-column
+request:
+  method: GET
+  path: /organizations?select=id,name,referee(id,name),auditor(id,name)&id=eq.3
+  headers: { Accept: application/json }
+schema: test
+expect:
+  status: 200
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body_exact:
+    - {"id":3,"name":"Acme","referee":{"id": 1, "name": "Referee Org"},"auditor":{"id": 2, "name": "Auditor Org"}}
+notes: >
+  A table with TWO self-referencing foreign keys (`organizations.referee` and
+  `organizations.auditor`, both to `organizations.id`). Naming the FK COLUMN
+  as the embed target selects that key's MANY-TO-ONE side — the parent row —
+  with no hint: `findRel`'s self-relationship branch takes "the M2O by using
+  the column name in the target" (Plan.hs:693). Mirrors "embeds parents"
+  (EmbedDisambiguationSpec.hs:446, request at L447). A single self FK already
+  yields two relationships of opposite cardinality between the same pair of
+  tables; the column-versus-table spelling of the target, not a hint, is what
+  tells them apart, and with two FKs each column still resolves to exactly one
+  of the four.
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/EmbedDisambiguationSpec.hs#L446

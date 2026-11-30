@@ -20,4 +20,4 @@ notes: >-
   invalid. Verbatim mirror of InsertSpec.hs#L478-L487 (context "insignificant
   whitespace"), which POSTs this exact padded payload to /json_table with
   return=representation and asserts 201 with [{"data":{"foo":"bar"}}].
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/InsertSpec.hs#L484
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/InsertSpec.hs#L484

@@ -1,0 +1,25 @@
+id: 11149
+feature: select/spread/one-to-many-nested-non-spread-many-to-many
+request:
+  method: GET
+  path: /factories?select=factory:name,...processes(process:name,supervisors(name))&order=name&processes.order=name&processes.supervisors.order=name
+  headers: { Accept: application/json }
+schema: test
+expect:
+  status: 200
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body_exact:
+    - {"factory":"Factory A","process":["Process A1", "Process A2"],"supervisors":[[{"name": "Mary"}], [{"name": "John"}]]}
+    - {"factory":"Factory B","process":["Process B1", "Process B2"],"supervisors":[[{"name": "Peter"}, {"name": "Sarah"}], [{"name": "John"}, {"name": "Mary"}]]}
+    - {"factory":"Factory C","process":["Process C1", "Process C2", "Process XX", "Process YY"],"supervisors":[[{"name": "Peter"}], [{"name": "Peter"}], [], []]}
+    - {"factory":"Factory D","process":[],"supervisors":[]}
+notes: >
+  The many-to-many leg of 11148: `supervisors` is reached from `processes`
+  through the `process_supervisor` junction, embedded WITHOUT a spread inside
+  the one-to-many spread, and so arrives as an array of arrays of objects.
+  Mirrors "should show a nested non-spread many-to-many relationship as an
+  array of arrays" (SpreadQueriesSpec.hs:239, request at L240). Inner arrays
+  follow `processes.supervisors.order=name` (Peter before Sarah), empty for a
+  process nobody supervises.
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L239

@@ -15,4 +15,4 @@ expect:
     Content-Length: "2"
   body_exact: []
 notes: "PATCH return=representation matching zero rows yields 200 with empty JSON array [] (Content-Length 2), NOT 204. Mirrors UpdateSpec.hs:86."
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/UpdateSpec.hs#L86
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/UpdateSpec.hs#L86

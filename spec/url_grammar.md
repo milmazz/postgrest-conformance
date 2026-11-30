@@ -30,8 +30,8 @@ into the internal `ApiRequest`. The ordered steps are:
 5. `getRanges` — fold `Range` header + `limit`/`offset` params.
 6. `getPayload` — parse the request body.
 
-Source: postgrest v16.4 `src/library/PostgREST/ApiRequest.hs#L104-L129`
-(<https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/ApiRequest.hs#L104>).
+Source: postgrest v16.6 `src/library/PostgREST/ApiRequest.hs#L106-L142`
+(<https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/ApiRequest.hs#L106>).
 
 The step order is byte-for-byte the same as v14.12; only the file path and the
 line numbers moved (v14.12 had it at `src/PostgREST/ApiRequest.hs#L79-L103`).
@@ -54,7 +54,7 @@ So `/items` is a relation, `/rpc/fn` is a routine, and any path with more
 than one non-rpc segment (e.g. `/first/second/third`, `/invalid/nested/paths`)
 is `InvalidResourcePath`.
 
-Source: postgrest v16.4 `src/library/PostgREST/ApiRequest.hs#L147-L156`.
+Source: postgrest v16.6 `src/library/PostgREST/ApiRequest.hs#L169-L178`.
 
 ### 2.1 Root path `/`
 
@@ -63,9 +63,9 @@ Source: postgrest v16.4 `src/library/PostgREST/ApiRequest.hs#L147-L156`.
 - With a configured `db-root-spec` routine, the root resolves to that routine.
 - Otherwise the root is `ResourceSchema` (serves the OpenAPI document).
 
-Source: postgrest v16.4 `src/library/PostgREST/ApiRequest.hs#L149-L153`;
-`OpenAPIDisabled` status/code/message at `src/library/PostgREST/Error.hs#L126`
-(`HTTP.status404`), `#L172` (`"PGRST126"`), `#L198`
+Source: postgrest v16.6 `src/library/PostgREST/ApiRequest.hs#L171-L175`;
+`OpenAPIDisabled` status/code/message at `src/library/PostgREST/Error.hs#L127`
+(`HTTP.status404`), `#L174` (`"PGRST126"`), `#L201`
 (`"Root endpoint metadata is disabled"`); behavior test
 `test/spec/Feature/OpenApi/DisabledOpenApiSpec.hs#L15-L23`.
 
@@ -99,7 +99,7 @@ as `%20`, in the path segment, in `select`, and in a filter key alike. No `%22`
 quoting is involved — a space is **not** one of the reserved characters of
 §6.3, so the grammar never treats it as structure. The decoded segment is used
 verbatim as the relation name (`[table] -> Right $ ResourceRelation table`,
-`src/library/PostgREST/ApiRequest.hs#L154`, fed from `pathInfo req` at `#L106`),
+`src/library/PostgREST/ApiRequest.hs#L176`, fed from `pathInfo req` at `#L108`),
 and `HTTP.parseQueryReplacePlus True`
 (`src/library/PostgREST/ApiRequest/QueryParams.hs#L197`) decodes the query
 string the same way, so `Just%20A%20Server%20Model` becomes the plain column
@@ -118,7 +118,7 @@ This is a distinct rule from §6.3 (which is about identifiers/values carrying a
 *reserved* character and therefore needing `%22`) and from cases 1017/1018
 (where the `%20`/`+` sits in a filter *value*). Case **1035** pins it.
 
-Docs: `docs/references/api/url_grammar.rst#L38-L47` ("Table / Columns with
+Docs: `docs/references/api/url_grammar.rst#L42-L51` ("Table / Columns with
 spaces", label `.. _tabs-cols-w-spaces:`, example
 `/Order%20Items?Unit%20Price=lt.200`). Source (behavior test): postgrest v16.0
 `test/spec/Feature/Query/QuerySpec.hs#L1468` ("will select and filter a column
@@ -169,18 +169,18 @@ So `DELETE`/`PATCH`/`PUT` on `/rpc/fn` fail with `InvalidRpcMethod`
 
 Any other `(resource, method)` falls through to
 `Left (UnsupportedMethod method)` (`PGRST117`, **405**,
-`src/library/PostgREST/ApiRequest.hs#L176`). Two request shapes reach it: a
+`src/library/PostgREST/ApiRequest.hs#L198`). Two request shapes reach it: a
 mutating method on the schema root (`POST /`, `PUT /`, `PATCH /`, `DELETE /`),
 **or any method outside the seven matched verbs on a relation** (e.g.
 `TRACE /items`, `LINK /items`). Routines are the only resource that never
 reaches the fall-through: `ResourceRoutine` has its own catch-all clause
-(`(ResourceRoutine _, _) -> Left $ InvalidRpcMethod method`, `#L165`) which
+(`(ResourceRoutine _, _) -> Left $ InvalidRpcMethod method`, `#L187`) which
 swallows every unmatched method, whereas the `ResourceRelation` clauses at
-`#L166-L172` enumerate exactly HEAD/GET/POST/PUT/PATCH/DELETE/OPTIONS with no
+`#L188-L194` enumerate exactly HEAD/GET/POST/PUT/PATCH/DELETE/OPTIONS with no
 catch-all. See Gaps — upstream never asserts `PGRST117` black-box, so no case is
 emitted.
 
-Source: postgrest v16.4 `src/library/PostgREST/ApiRequest.hs#L158-L176`
+Source: postgrest v16.6 `src/library/PostgREST/ApiRequest.hs#L180-L198`
 (unchanged from v14.12 apart from the file move).
 
 ### 4.1 The three `*Info` actions and the `Allow` header
@@ -188,7 +188,7 @@ Source: postgrest v16.4 `src/library/PostgREST/ApiRequest.hs#L158-L176`
 The `OPTIONS` rows above are the only actions that never touch the database.
 All three answer **200** with an empty body, `Content-Length: 0`,
 `Access-Control-Allow-Origin: *` and an `Allow` header
-(`src/library/PostgREST/Response.hs#L237-L240`, `respondInfo`). What `Allow`
+(`src/library/PostgREST/Response.hs#L236-L239`, `respondInfo`). What `Allow`
 contains depends on the resource:
 
 | Action            | `Allow`                                                  |
@@ -201,12 +201,12 @@ contains depends on the resource:
 the schema cache and a miss returns `TableNotFound` (**404**), so `OPTIONS` on
 an unknown table is a 404 even though the *path* parsed fine.
 
-Source: postgrest v16.4 `src/library/PostgREST/Response.hs#L219-L231`
-(relation, with the `TableNotFound` miss at `#L222` and the flag-driven
-`allowH` at `#L224-L231`), `#L232-L234` (routine, guarded on
-`pdVolatility proc == Volatile`), `#L235` (schema root).
+Source: postgrest v16.6 `src/library/PostgREST/Response.hs#L218-L230`
+(relation, with the `TableNotFound` miss at `#L221` and the flag-driven
+`allowH` at `#L223-L230`), `#L231-L233` (routine, guarded on
+`pdVolatility proc == Volatile`), `#L234` (schema root).
 
-Behavior tests: postgrest v16.4 `test/spec/Feature/OptionsSpec.hs#L14-L18`
+Behavior tests: postgrest v16.6 `test/spec/Feature/OptionsSpec.hs#L14-L18`
 (writeable table, `Allow` at L17 and `Content-Length: 0` at L18),
 `#L20-L21` (unknown table -> 404), `#L82-L86` (volatile routine),
 `#L88-L92` (stable routine), `#L94-L98` (immutable routine, same header as
@@ -232,9 +232,9 @@ response carries `Content-Profile`:
 
 | profile header | result | `iNegotiatedByProfile` |
 |---|---|---|
-| present, in `db-schemas` | `Right (p, True)` (`#L185`) | **always `True`**, even on a single-schema instance |
-| present, not in `db-schemas` | `Left (UnacceptableSchema …)` (`#L184`) | — (406 `PGRST106`) |
-| absent | `Right (defaultSchema, length configDbSchemas /= 1)` (`#L186`) | `True` only when more than one schema is exposed |
+| present, in `db-schemas` | `Right (p, True)` (`#L207`) | **always `True`**, even on a single-schema instance |
+| present, not in `db-schemas` | `Left (UnacceptableSchema …)` (`#L206`) | — (406 `PGRST106`) |
+| absent | `Right (defaultSchema, length configDbSchemas /= 1)` (`#L208`) | `True` only when more than one schema is exposed |
 
 So the flag is *not* "more than one schema is exposed": that condition governs
 only the no-header branch. An accepted `Accept-Profile`/`Content-Profile`
@@ -245,9 +245,9 @@ when `iNegotiatedByProfile` is set (`profileHeader` returns `Nothing`
 otherwise) — i.e. on every request that carried an accepted profile header, and
 additionally on unprofiled requests to a multi-schema instance.
 
-Source: postgrest v16.4 `src/library/PostgREST/ApiRequest.hs#L180-L198`
-(the `Just p` branch at `#L183-L185`, the `Nothing` branch at `#L186`);
-`Content-Profile` emission at `src/library/PostgREST/Response.hs#L265-L267`;
+Source: postgrest v16.6 `src/library/PostgREST/ApiRequest.hs#L202-L220`
+(the `Just p` branch at `#L205-L207`, the `Nothing` branch at `#L208`);
+`Content-Profile` emission at `src/library/PostgREST/Response.hs#L264-L266`;
 behavior tests `test/spec/Feature/Query/MultipleSchemaSpec.hs#L22-L77`
 (reads: default v1 at L24-L44, `Accept-Profile: v2` at L46-L66, unknown table
 per-schema at L68-L75, unknown profile at L77-L82) and `#L133-L152`
@@ -348,7 +348,7 @@ claim §6's anchors rely on. `*` is reserved because
 literal `*` in a value or identifier must be quoted to survive.
 
 Source (docs): postgrest v16.0
-`docs/references/api/url_grammar.rst#L54` (the reserved-character list, changed
+`docs/references/api/url_grammar.rst#L58` (the reserved-character list, changed
 from v14.12's same line). Source (the `*` -> `%` translation):
 `src/library/PostgREST/Query/SqlFragment.hs#L458` (`star c = if c == '*' then '%' else c`).
 
@@ -365,7 +365,7 @@ containing `(`/`)` at L1319). The dual of this rule for quoted *identifiers*
 
 Backslash escaping inside `in.( … )` (`\"` for a literal double quote, `\\` for
 a literal backslash) is documented at
-`docs/references/api/url_grammar.rst#L68-L74` and tested at
+`docs/references/api/url_grammar.rst#L72-L78` and tested at
 `test/spec/Feature/Query/QuerySpec.hs#L1519-L1539`; see Gaps — no case is
 emitted because the required rows are absent from the consolidated fixture.
 
@@ -406,10 +406,10 @@ Because `offset` is rewritten to `limit` while the query string is parsed
 same top-level range and produce the identical PUT rejection — the message
 names both parameters.
 
-Source: postgrest v16.4 `src/library/PostgREST/ApiRequest.hs#L200-L216`
-(GET-only `Range` at L183, PUT rejection at L178, limit-zero at L188-L190);
-error codes/statuses `src/library/PostgREST/Error.hs#L110` (416),
-`#L113` (400), `#L149` (`PGRST103`), `#L160` (`PGRST114`), `#L187` (message).
+Source: postgrest v16.6 `src/library/PostgREST/ApiRequest.hs#L222-L238`
+(GET-only `Range` at L230, PUT rejection at L225, limit-zero at L235-L237);
+error codes/statuses `src/library/PostgREST/Error.hs#L111` (416),
+`#L114` (400), `#L151` (`PGRST103`), `#L162` (`PGRST114`), `#L190` (message).
 
 Behavior tests for the PUT rejection: postgrest v16.0
 `test/spec/Feature/Query/UpsertSpec.hs#L383-L399`
@@ -442,24 +442,24 @@ Source (postgrest v16.0 `src/library/PostgREST/Error.hs`):
 
 | Error | status | code | message |
 | ----- | ------ | ---- | ------- |
-| InvalidResourcePath | `#L125` | `#L171` | `#L197` |
-| UnsupportedMethod   | `#L118` | `#L163` | `#L190` |
-| InvalidRpcMethod    | `#L109` | `#L147` | `#L178` |
-| UnacceptableSchema  | `#L117` | `#L152` | `#L182` (hint `#L223`) |
-| PutLimitNotAllowed  | `#L113` | `#L160` | `#L187` |
-| OpenAPIDisabled     | `#L126` | `#L172` | `#L198` |
-| QueryParamError     | `#L114` | `#L146` | `#L177` (details `#L203`) |
+| InvalidResourcePath | `#L126` | `#L173` | `#L200` |
+| UnsupportedMethod   | `#L119` | `#L165` | `#L193` |
+| InvalidRpcMethod    | `#L110` | `#L149` | `#L181` |
+| UnacceptableSchema  | `#L118` | `#L154` | `#L185` (hint `#L228`) |
+| PutLimitNotAllowed  | `#L114` | `#L162` | `#L190` |
+| OpenAPIDisabled     | `#L127` | `#L174` | `#L201` |
+| QueryParamError     | `#L115` | `#L148` | `#L180` (details `#L207`) |
 
 **v16 refactor (no wire change at defaults).** v14.12 built the error response
 from a `PgrstError` typeclass whose `headers` prepended `proxyStatusHeader`; v16
 splits that into `ErrorBody` + `ErrorHeaders` and emits `Proxy-Status`
-unconditionally from `errorResponseFor` (`src/library/PostgREST/Error.hs#L89`
-builds the header, `#L91` puts it on every error response). The error data types
-moved to a new module `src/library/PostgREST/Error/Types.hs#L30-L61`.
+unconditionally from `errorResponseFor` (`src/library/PostgREST/Error.hs#L90`
+builds the header, `#L92` puts it on every error response). The error data types
+moved to a new module `src/library/PostgREST/Error/Types.hs#L31-L63`.
 
 v16 also adds `client-error-verbosity`: with the default `verbose` the body
 keeps all four keys, with `minimal` it drops `details` and `hint`
-(`src/library/PostgREST/Error.hs#L65-L81`, default `Verbose` at
+(`src/library/PostgREST/Error.hs#L66-L82`, default `Verbose` at
 `src/library/PostgREST/Config.hs#L373`). All cases in this area assume the
 default, so the envelope shape is unchanged.
 
@@ -487,8 +487,8 @@ underlying relation name. v16 deprecates that:
   comma-separated). The literal `v` belongs to the product token, not to the
   version: upstream builds
   `pgrstVer = "PostgRESTv" <> BS.filter (/= ' ') prettyVersion`
-  (`src/library/PostgREST/App.hs#L291`) and emits `"299 " <> pgrstVer <> …`
-  (`#L293`), so on v16.0 the token is `PostgRESTv16.0`. Case 1028 matches the
+  (`src/library/PostgREST/App.hs#L296`) and emits `"299 " <> pgrstVer <> …`
+  (`#L298`), so on v16.0 the token is `PostgRESTv16.0`. Case 1028 matches the
   token with `\S+` and is therefore version-agnostic.
 - With `url-use-legacy-target-names = false`: the same request is a **400
   `PGRST108`** with `message` `'tasks' is not an embedded resource in this
@@ -501,11 +501,11 @@ Source: config key + default `True` at
 warning collection at `src/library/PostgREST/Plan.hs#L172-L189`
 (`readPlanWarning` matching `relAlias = Just alias, relIsLegacyTargetNameMatch = True`
 at `#L188`); message/hint text and gating at
-`src/library/PostgREST/App.hs#L231-L239`; `Warning` header construction at
-`src/library/PostgREST/App.hs#L286-L293`; the `PGRST108` code at
-`src/library/PostgREST/Error.hs#L154` with this variant's `details` at `#L216`
-and `hint` at `#L221`, and the error constructor carrying the alias pair at
-`src/library/PostgREST/Error/Types.hs#L47`.
+`src/library/PostgREST/App.hs#L237-L245`; `Warning` header construction at
+`src/library/PostgREST/App.hs#L291-L298`; the `PGRST108` code at
+`src/library/PostgREST/Error.hs#L156` with this variant's `details` at `#L220`
+and `hint` at `#L226`, and the error constructor carrying the alias pair at
+`src/library/PostgREST/Error/Types.hs#L49`.
 
 Behavior tests: default/legacy path with the `Warning` header at
 `test/spec/Feature/Query/QuerySpec.hs#L1339-L1343`; the
@@ -523,7 +523,7 @@ the alias (`the_tasks.order=name.asc`) rather than the relation name.
   `openapi-mode=disabled`) rather than the schema fixture, so no black-box
   conformance case is emitted here. Source for behavior is
   `test/spec/Feature/OpenApi/DisabledOpenApiSpec.hs#L15-L23` and
-  `src/library/PostgREST/ApiRequest.hs#L149-L153`. Recorded as a gap because
+  `src/library/PostgREST/ApiRequest.hs#L171-L175`. Recorded as a gap because
   the conformance runner has no config-injection mechanism for arbitrary new
   case ids (see the next item).
 - **`url-use-legacy-target-names = false`** (the 400 `PGRST108` with the
@@ -535,20 +535,20 @@ the alias (`the_tasks.order=name.asc`) rather than the relation name.
   only the **default** (legacy-enabled, `Warning`-header) side is emitted as a
   case (1028).
 - **`UnsupportedMethod` (PGRST117, 405)** — the `getAction` fall-through
-  (`src/library/PostgREST/ApiRequest.hs#L176`, status `Error.hs#L118`, code
-  `#L163`, message `#L190`) is reachable with a mutating method on the schema
+  (`src/library/PostgREST/ApiRequest.hs#L198`, status `Error.hs#L119`, code
+  `#L165`, message `#L193`) is reachable with a mutating method on the schema
   root (`POST /`, `PATCH /`, …), **or with any method outside the seven matched
   verbs on a relation** (`TRACE /items`, `LINK /items`, …): the
-  `ResourceRelation` clauses at `#L166-L172` have no catch-all, unlike
-  `ResourceRoutine`'s at `#L165`, so an unmatched verb on a table is `PGRST117`
+  `ResourceRelation` clauses at `#L188-L194` have no catch-all, unlike
+  `ResourceRoutine`'s at `#L187`, so an unmatched verb on a table is `PGRST117`
   and not `PGRST101`. v16.0's test suite never asserts it:
-  a repo-wide search for `PGRST117` matches only `Error.hs#L163` and the empty
+  a repo-wide search for `PGRST117` matches only `Error.hs#L165` and the empty
   row in `docs/references/errors.rst#L232`. No case is emitted rather than
   inventing an assertion; §4 keeps the source-level contract.
 - **`OPTIONS` `Allow` variants driven by relation updatability**
   (auto-updatable views, trigger-backed views, partitioned tables —
   `test/spec/Feature/OptionsSpec.hs#L23-L79`, flags at
-  `src/library/PostgREST/Response.hs#L224-L231`). The consolidated `bier_test`
+  `src/library/PostgREST/Response.hs#L223-L230`). The consolidated `bier_test`
   has no `projects_*_view_*` relations, and adding them via this area's delta
   would mean re-deriving upstream's trigger/updatability fixture set rather
   than adding one object. Case 1019 pins the writeable-table row of that
@@ -561,7 +561,7 @@ the alias (`the_tasks.order=name.asc`) rather than the relation name.
   name* (`QuerySpec.hs#L1478-L1481`, now covered by case 1029). Rather than
   invent a row+assertion, the dotted-value case is omitted.
 - **Backslash / escaped-double-quote values inside `in.( … )`**
-  (`QuerySpec.hs#L1519-L1539`, docs `url_grammar.rst#L68-L74`) need the rows
+  (`QuerySpec.hs#L1519-L1539`, docs `url_grammar.rst#L72-L78`) need the rows
   `'"'`, `'Double"Quote"McGraw"'`, `'\'` and `'/\Slash/\Beast/\'` in
   `w_or_wo_comma_names` (`test/spec/fixtures/data.sql#L348-L351`). The consolidated `bier_test`
   fixture seeds only the six comma/paren names, and this area's write channel
@@ -575,7 +575,7 @@ the alias (`the_tasks.order=name.asc`) rather than the relation name.
   validation** behavior, not a URL-grammar one; it belongs to the `config`
   area's CLI cases and is not emitted here.
 - **Default `Vary: Accept, Prefer, Range` response header** is new in v16
-  (`src/library/PostgREST/App.hs#L275,L281`, test
+  (`src/library/PostgREST/App.hs#L280,L286`, test
   `test/spec/Feature/HttpHeaderSpec.hs#L28-L39`). It is emitted on *every*
   response, not only profile-negotiated ones, so it belongs to the `headers`
   area rather than to profile negotiation here.

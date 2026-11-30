@@ -22,5 +22,5 @@ notes: >
   test_cli.py:test_expected_config over configs/jspath-str-op-dump1.config,
   which tests one operator per file; the input and the golden dump line are
   upstream's verbatim
-  (https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/io/configs/jspath-str-op-dump1.config#L2).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/io/configs/expected/jspath-str-op-dump1.config#L29
+  (https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/io/configs/jspath-str-op-dump1.config#L2).
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/io/configs/expected/jspath-str-op-dump1.config#L29

@@ -14,4 +14,4 @@ expect:
     - { path: "$.definitions.child_entities_view.properties.parent_id.description", equals: "Note:\nThis is a Foreign Key to `entities.id`.<fk table='entities' column='id'/>" }
     - { path: "$.definitions.child_entities_view.required", absent: true }
 notes: "View definition has object type, comment description, PK/FK notes, and no required key. Mirrors OpenApiSpec.hs:192-222"
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/OpenApi/OpenApiSpec.hs#L192
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/OpenApi/OpenApiSpec.hs#L192

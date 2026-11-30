@@ -16,17 +16,17 @@ expect:
     - "Just A Server Model": " IBM,9133-55A (P5-55A)"
 notes: >
   The documented "Table / Columns with spaces" rule
-  (docs/references/api/url_grammar.rst#L38-L47, label `.. _tabs-cols-w-spaces:`,
+  (docs/references/api/url_grammar.rst#L42-L51, label `.. _tabs-cols-w-spaces:`,
   example `/Order%20Items?Unit%20Price=lt.200`): a space inside a table or
   column identifier is written `%20` and needs NO `%22` quoting, because a
   space is not one of PostgREST's reserved characters
-  (`, . : * ( )`, docs#L54). Distinct from case 1029, which quotes identifiers
+  (`, . : * ( )`, docs#L58). Distinct from case 1029, which quotes identifiers
   that DO carry a reserved character, and from cases 1017/1018, where the
   `%20`/`+` sits in a filter VALUE rather than an identifier. WAI
   percent-decodes the path into `pathInfo` before `getResource` sees it
   (`getResource conf $ pathInfo req`,
-  src/library/PostgREST/ApiRequest.hs#L106; the single-segment clause
-  `[table] -> Right $ ResourceRelation table` at #L154 takes the decoded
+  src/library/PostgREST/ApiRequest.hs#L108; the single-segment clause
+  `[table] -> Right $ ResourceRelation table` at #L176 takes the decoded
   segment verbatim), and `HTTP.parseQueryReplacePlus True` decodes the query
   string (src/library/PostgREST/ApiRequest/QueryParams.hs#L197), so both the
   relation `Server Today` and the column `Just A Server Model` arrive as plain
@@ -45,4 +45,4 @@ notes: >
   space in every value comes from upstream's `COPY ... CSV DELIMITER '|'`
   padding and was reproduced and verified against a loaded bier_test (the row
   order below is the insertion order the unordered SELECT returns).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L1468
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L1468
