@@ -27,6 +27,7 @@ relative one carried over from a previous call.
 | Go tests alone | `cd tools/oracle && go test ./...` |
 | Regenerate `fixtures/06_area_schemas.sql` | `elixir tools/regen_area_schemas.exs` |
 | Prove fixtures match bier's loader | `BIER=/path/to/bier tools/verify_equivalence.sh` |
+| HPC coverage of the pinned PostgREST (Docker; builds an instrumented binary once per pin) | `tools/coverage/measure.sh` |
 
 Prefer the two scripts: they are the sequences that actually get run, and
 they remove the `cd tools/oracle` footgun below.
