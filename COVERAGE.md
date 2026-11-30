@@ -1260,7 +1260,7 @@ ordering audit found a **named docs section** with a worked example
 **worked example on the same page** — `&actors.limit=10&actors.offset=2` — whose
 two halves have 1 case and 0 cases respectively. `url_grammar` makes it a third
 time, and the errors pass a fourth: the tree's **13 HEAD cases all expect 2xx**,
-so a HEAD that errors is untested across **832** cases. The observability pass
+so a HEAD that errors is untested across **860** cases. The observability pass
 added the thirteenth (**1771**, `HEAD /` for the `Server:` header) without closing
 it — the same pattern the pagination pass showed with the twelfth. **The operators
 pass added 37 cases and not one HEAD, the rpc pass three more, the mutations pass
@@ -2919,7 +2919,7 @@ Two missing-coverage findings, **0 citation defects**.
 
   Closing any of these is a harness decision (per-`config` instance booting, or
   `@variant_case_ids` entries) behind the human harness gate, not a spec edit.
-  **138** of the **832** cases carry a `config:` key (134 non-empty), spread over
+  **138** of the **860** cases carry a `config:` key (134 non-empty), spread over
   seven areas: config 58, auth 36, observability 21, select 15, openapi 4,
   errors 3, headers 1
   (that breakdown counts the key's *presence* and sums to 138; the four empty
@@ -2945,7 +2945,7 @@ Two missing-coverage findings, **0 citation defects**.
   **69** HTTP cases now carry a non-empty `config:` outside
   `@variant_case_ids` (66 re-derived on disk at the 812-case state against the
   harness's then-live 18-id list, plus the v16.4 re-pin's 11819–11821), now out
-  of **781** HTTP cases (832 − 51 CLI; the `--ready` cases
+  of **809** HTTP cases (860 − 51 CLI; the `--ready` cases
   and 1749 are all CLI, so they move the numerator not at all and leave 66
   standing — and the denominator not at all either, each adding one to both
   sides). **Corrected rather

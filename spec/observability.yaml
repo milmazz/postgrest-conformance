@@ -222,7 +222,7 @@ entries:
       currently implements the wrong (three-metric) behavior.
     response_header: Server-Timing
     source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/App.hs#L300
-    source_line: 277
+    source_line: 300
     upstream_assertion_source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/ServerTimingSpec.hs#L93
     matcher_source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/SpecHelper.hs#L81
     case_ids: [1757, 1768, 1769]
@@ -283,7 +283,7 @@ entries:
       contract.
     response_header: Server
     source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/App.hs#L165
-    source_line: 145
+    source_line: 165
     source_test: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/io/test_log.py#L226
     source_docs: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/docs/references/observability.rst#L283
     case_ids: [1771]
@@ -735,7 +735,7 @@ gaps:
     CORRECTED CLAIM (carried here so implementers see it): earlier passes of
     this area asserted that OPTIONS responses omit the `plan` and `transaction`
     Server-Timing metrics. That is FALSE at v16.0 and was equally false at
-    v14.12 — `withTiming` has no per-action branch (App.hs#L277-L284), so all
+    v14.12 — `withTiming` has no per-action branch (App.hs#L300-L307), so all
     five metrics are emitted on OPTIONS. Cases 1757/1768/1769 no longer carry
     `headers_absent_in_value`. `lib/bier/plugs/observability.ex:159` still
     implements the three-metric OPTIONS behavior and must be fixed by the

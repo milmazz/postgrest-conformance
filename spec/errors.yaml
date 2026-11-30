@@ -108,7 +108,7 @@ envelope:
   docs_wire_body_source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/docs/references/errors.rst#L28
   # CAVEAT — do not read the docs' *other* JSON blocks as wire order. They are
   # hand-written illustrations and none of them matches the encoder:
-  #   - errors.rst:391-396, 412-417, 440-445 print {message, details, hint,
+  #   - errors.rst:391-396, 416-421, 444-449 print {message, details, hint,
   #     code} — an order of their own, matching neither the alphabetical wire
   #     order nor the construction order recorded above;
   #   - errors.rst:496-501 prints {code, message, details, hint} — exactly the
@@ -328,8 +328,8 @@ sqlstate_to_http:
   # The `code` field in the body for a raw DB error is the 5-char SQLSTATE
   # itself (e.g. "23505"), and `message`/`details`/`hint` are taken from the
   # PG ServerError's message/detail/hint fields verbatim.
-  # CommandError ErrorBody instance, Error.hs:511 (code), 515 (message),
-  # 523 (details), 532 (hint).
+  # CommandError ErrorBody instance, Error.hs:511 (code), 519 (message),
+  # 527 (details), 535 (hint).
   db_error_body:
     code:    "the 5-char SQLSTATE (decoded UTF-8)"
     message: "PG ServerError message"
@@ -408,8 +408,8 @@ pt_custom_error:
 pgrst_custom_error:
   # A function may `RAISE SQLSTATE 'PGRST'` to fully control the response.
   # MESSAGE must be a JSON object; DETAIL must be a JSON object.
-  # Error.hs:598-601 (status), 501-534 (body), 460-465 (headers),
-  # 693-710 (the two FromJSON instances), 712 (parseRaisePGRST).
+  # Error.hs:598-601 (status), 506-536 (body), 466-471 (headers),
+  # 714-731 (the two FromJSON instances), 733 (parseRaisePGRST).
   source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Error.hs#L733
   message_json:
     required: [code, message]

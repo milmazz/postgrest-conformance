@@ -10,5 +10,5 @@ expect:
   body_jsonpath:
     - { path: "$.externalDocs.url", equals: "https://postgrest.org/en/v16/references/api.html" }
     - { path: "$.externalDocs.description", equals: "PostgREST Documentation" }
-notes: "externalDocs points at the pinned docs version (v16). Mirrors OpenApiSpec.hs:49-58 (docsVersion); source OpenAPI.hs:494 (url), 399 (description)."
+notes: "externalDocs points at the pinned docs version (v16). Mirrors OpenApiSpec.hs:49-58 (docsVersion); source OpenAPI.hs:494 (url), 493 (description)."
 source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Response/OpenAPI.hs#L494
