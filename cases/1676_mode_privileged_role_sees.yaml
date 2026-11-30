@@ -13,4 +13,4 @@ expect:
     - { path: "$.paths['/authors_only'].post.tags[0]", equals: "authors_only" }
     - { path: "$.paths['/rpc/privileged_hello'].post.tags[0]", equals: "(rpc) privileged_hello" }
 notes: "With a JWT for a role that has the privilege, the privileged table/function appear. JWT role=postgrest_test_author, secret reallyreallyreallyreallyverysafe. Mirrors OpenApiSpec.hs:230-240, 1015-1022"
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/OpenApi/OpenApiSpec.hs#L230
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/OpenApi/OpenApiSpec.hs#L230

@@ -11,4 +11,4 @@ expect:
     Content-Type: application/json; charset=utf-8
   body_exact: [{"id":1,"clients":{"id":1}},{"id":2,"clients":{"id":1}},{"id":3,"clients":{"id":2}},{"id":4,"clients":{"id":2}}]
 notes: "!inner ignores null embeddings (project 5 with null client_id is dropped) (EmbedInnerJoinSpec.hs:15)"
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/EmbedInnerJoinSpec.hs#L15
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/EmbedInnerJoinSpec.hs#L15

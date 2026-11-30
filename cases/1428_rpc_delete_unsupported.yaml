@@ -15,4 +15,4 @@ expect:
     details: null
     hint: null
 notes: "DELETE on /rpc/<fn> is unsupported -> 405 PGRST101 with the fixed message."
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RpcSpec.hs#L721
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RpcSpec.hs#L721

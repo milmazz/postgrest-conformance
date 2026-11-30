@@ -1,0 +1,28 @@
+id: 11147
+feature: select/spread/one-to-many-nested-non-spread-many-to-one
+request:
+  method: GET
+  path: /factories?select=factory:name,...processes(process:name,process_categories(name))&order=name&processes.order=name
+  headers: { Accept: application/json }
+schema: test
+expect:
+  status: 200
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body_exact:
+    - {"factory":"Factory A","process":["Process A1", "Process A2"],"process_categories":[{"name": "Batch"}, {"name": "Mass"}]}
+    - {"factory":"Factory B","process":["Process B1", "Process B2"],"process_categories":[{"name": "Batch"}, {"name": "Batch"}]}
+    - {"factory":"Factory C","process":["Process C1", "Process C2", "Process XX", "Process YY"],"process_categories":[{"name": "Mass"}, {"name": "Mass"}, {"name": "Mass"}, {"name": "Mass"}]}
+    - {"factory":"Factory D","process":[],"process_categories":[]}
+notes: >
+  A NON-spread to-one embed nested inside a one-to-many spread is aggregated
+  like any other spread column: one element per spread row, so
+  `process_categories` becomes an ARRAY OF OBJECTS aligned index-for-index
+  with `process`. Mirrors "should show a nested non-spread many-to-one
+  relationship as an array of objects" (SpreadQueriesSpec.hs:217, request at
+  L218). The sibling 11109 nests a one-to-ONE non-spread embed; this is the
+  many-to-one leg, whose objects repeat ("Batch" twice for Factory B) because
+  several spread rows share a parent — a de-duplicating aggregation would
+  shorten the array and break the positional alignment with `process`. Factory
+  D, with no processes, yields [] for both keys.
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L217

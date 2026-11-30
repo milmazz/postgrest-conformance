@@ -21,4 +21,4 @@ notes: >-
   exposed by the mutations area. Case 11408 shows that supplying BOTH pk
   columns on the same relation succeeds, so the 405 here is attributable to the
   missing pk column and not to the relation lacking a detectable pk.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/UpsertSpec.hs#L435
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/UpsertSpec.hs#L435

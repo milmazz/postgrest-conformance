@@ -11,4 +11,4 @@ expect:
     - { path: "$.definitions.openapi_types.properties.a_json", equals: { format: "json" } }
     - { path: "$.definitions.openapi_types.properties.a_jsonb", equals: { format: "jsonb" } }
 notes: "json/jsonb produce only a format, no type. Mirrors OpenApiSpec.hs:530-556 and OpenAPI.hs:78-79"
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/OpenApi/OpenApiSpec.hs#L530
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/OpenApi/OpenApiSpec.hs#L530

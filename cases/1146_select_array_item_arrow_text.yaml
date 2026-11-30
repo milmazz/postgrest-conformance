@@ -18,4 +18,4 @@ notes: >
   `c`/`d` — only the final segment uses `->>`, the intermediate dimension keeps
   `->`. Verified live against bier_test with
   `select to_jsonb(numbers)->>0, to_jsonb(numbers_mult)->1->>2 from test.arrays`.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/JsonOperatorSpec.hs#L184
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/JsonOperatorSpec.hs#L184

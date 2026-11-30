@@ -13,4 +13,4 @@ expect:
     - { "id": 2 }
     - { "id": 3 }
 notes: "ov -> `&&` overlap on integer[]. Mirrors AndOrParamsSpec.hs 'can handle array operators'."
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/AndOrParamsSpec.hs#L185
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/AndOrParamsSpec.hs#L185

@@ -26,4 +26,4 @@ notes: >
   status is 200 (RangeQuery.hs:107). Verified against a freshly loaded
   bier_test: pagination.items holds ids 1..15, so skipping 10 leaves 11..15
   and the window is 10-14.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/docs/references/api/pagination_count.rst#L52
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/docs/references/api/pagination_count.rst#L52

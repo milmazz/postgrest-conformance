@@ -10,4 +10,4 @@ schema: auth
 expect:
   status: 200
 notes: "Tokens with extra unknown fields still authenticate."
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Auth/AuthSpec.hs#L80
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Auth/AuthSpec.hs#L80

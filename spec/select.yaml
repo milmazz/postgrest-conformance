@@ -1,11 +1,11 @@
-# Behavior model for the "select" feature area of PostgREST v16.4.
+# Behavior model for the "select" feature area of PostgREST v16.6.
 #
 # Scope: columns, alias, ::cast, JSON paths ->/->>, embeds (one-to-many,
 # many-to-one, one-to-one, many-to-many via junction), !inner/!left,
 # disambiguation hints, spread ...embed, computed columns, computed
 # relationships (SETOF functions), aggregate functions.
 #
-# Every entry carries a `source` URL with a line anchor into PostgREST v16.4.
+# Every entry carries a `source` URL with a line anchor into PostgREST v16.6.
 # Behaviors that could not be traced to a real source line are recorded under
 # spec/select.yaml `gaps` (see end of file) and NOT modeled as claims.
 #
@@ -24,22 +24,25 @@
 # opened 2026-08-23 by the spread-to-many/aggregates-on-spreads pass
 # (11100-11121) and extended the same day by the many-to-many spread pass
 # (11122-11138), then by the nested-empty-projection pass (11139-11140), then
-# by the unresolvable-empty-embed pass (11141-11144, issue #31); 11145+ within
-# the range is free.
+# by the unresolvable-empty-embed pass (11141-11144, issue #31), then by the
+# v16.6 re-sync's coverage batch (11145-11165, issue #41: the ten spread
+# shapes SpreadQueriesSpec still had uncased, the self-reference and
+# hint-shape embeds, and the one-to-many computed relationship); 11166+
+# within the range is free.
 #
 # Convention for `source_url`: raw.githubusercontent.com line anchors, pinned to
-# the v16.4 tag, matching the form mandated by spec/case.schema.json (the lint
+# the v16.6 tag, matching the form mandated by spec/case.schema.json (the lint
 # gate for conformance cases). Each #Lnn lands on the `it`/`spec` line of the
 # upstream HSpec test that demonstrates the behavior; line numbers were
 # re-derived directly from the raw v16.0 files (not GitHub blob HTML). To view
-# in a browser, replace `raw.githubusercontent.com/PostgREST/postgrest/v16.4/`
-# with `github.com/PostgREST/postgrest/blob/v16.4/`; the same #Lnn highlights
+# in a browser, replace `raw.githubusercontent.com/PostgREST/postgrest/v16.6/`
+# with `github.com/PostgREST/postgrest/blob/v16.6/`; the same #Lnn highlights
 # the cited test. Note that v16.0 moved the Haskell sources from `src/` to
 # `src/library/`, so `src/...` anchors from the v14.12 pin do not survive a
 # naive tag swap.
 
 area: select
-version: v16.4
+version: v16.6
 fixture: spec/conformance/fixtures/select.sql
 schema: test
 
@@ -49,14 +52,14 @@ entries:
     claim: >
       When the `select` query parameter is absent, all columns of the resource
       are returned (SELECT *).
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L665
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L665
     source_line: 665
     cases: [1100]
 
   - entry_id: select.single_column
     claim: >
       `select=<col>` returns only that column for every row.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L673
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L673
     source_line: 673
     cases: [1101]
 
@@ -64,7 +67,7 @@ entries:
     claim: >
       A dash `-` is accepted inside a column name in the select list
       (e.g. `field-with_sep`).
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L669
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L669
     source_line: 669
     cases: [1102]
 
@@ -73,7 +76,7 @@ entries:
     claim: >
       `select=<alias>:<col>` renames a column in the response. The alias
       becomes the JSON key.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L679
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L679
     source_line: 679
     cases: [1103]
 
@@ -82,14 +85,14 @@ entries:
     claim: >
       `select=<col>::<type>` casts the column to a Postgres type before
       serialization (e.g. `id::text` returns the integer as a JSON string).
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L685
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L685
     source_line: 685
     cases: [1104]
 
   - entry_id: select.alias_and_cast
     claim: >
       Alias and cast combine: `select=<alias>:<col>::<type>`.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L691
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L691
     source_line: 691
     cases: [1105]
 
@@ -97,7 +100,7 @@ entries:
     claim: >
       Cast target types may contain underscores and digits (e.g. `::int`,
       `::_int4` for an array type).
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L710
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L710
     source_line: 710
     cases: []
 
@@ -105,7 +108,7 @@ entries:
     claim: >
       Casting to a nonexistent type yields HTTP 400 with PG SQLSTATE 42704
       ("type ... does not exist") surfaced in the error body.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L703
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L703
     source_line: 703
     cases: [1106]
 
@@ -115,7 +118,7 @@ entries:
       `->` navigates into a json/jsonb subfield keeping json type; `->>`
       extracts the field as text. The last segment's key becomes the JSON key
       unless aliased. Two-level path `settings->foo->>bar`.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/JsonOperatorSpec.hs#L36
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/JsonOperatorSpec.hs#L36
     source_line: 36
     cases: [1107]
 
@@ -123,14 +126,14 @@ entries:
     claim: >
       A JSON path may be followed by a cast: `settings->foo->>int::integer`
       returns the extracted text coerced to the target type.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/JsonOperatorSpec.hs#L48
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/JsonOperatorSpec.hs#L48
     source_line: 48
     cases: [1108]
 
   - entry_id: select.json_path_alias
     claim: >
       A JSON path can be aliased: `select=<alias>:settings->foo->>bar`.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/JsonOperatorSpec.hs#L42
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/JsonOperatorSpec.hs#L42
     source_line: 42
     cases: [1109]
 
@@ -138,7 +141,7 @@ entries:
     claim: >
       A non-negative integer segment in a JSON path is treated as an array
       index: `data->>0::int` extracts element 0 as text then casts.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/JsonOperatorSpec.hs#L111
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/JsonOperatorSpec.hs#L111
     source_line: 111
     cases: [1110]
 
@@ -146,7 +149,7 @@ entries:
     claim: >
       Malformed JSON path syntax in select yields HTTP 400 with code PGRST100
       and a "failed to parse select parameter" message.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/JsonOperatorSpec.hs#L344
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/JsonOperatorSpec.hs#L344
     source_line: 344
     cases: [1111]
 
@@ -164,7 +167,7 @@ entries:
       `num->>i` yields `{"i":"0.5"}` (text). The last path segment becomes the
       JSON key unless aliased. The column is not json/jsonb, so it is wrapped
       in `to_jsonb(...)` first.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/JsonOperatorSpec.hs#L178
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/JsonOperatorSpec.hs#L178
     source_line: 178
     cases: [1143, 1144]
 
@@ -177,7 +180,7 @@ entries:
       yields json numbers; the `->>` variants yield the same elements as text.
       Multi-dimensional arrays are chained (`numbers_mult->0->0`), because
       `to_jsonb(int[][])` produces nested JSON arrays.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/JsonOperatorSpec.hs#L184
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/JsonOperatorSpec.hs#L184
     source_line: 184
     cases: [1145, 1146]
 
@@ -186,7 +189,7 @@ entries:
     claim: >
       Embedding a parent (many-to-one) returns the related row as a JSON
       object (or null when the FK is null). `projects?select=id,name,clients(*)`.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L718
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L718
     source_line: 718
     cases: [1112]
 
@@ -194,7 +197,7 @@ entries:
     claim: >
       Rows whose FK has no matching parent still appear, with the embed set to
       null (default left join).
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L759
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L759
     source_line: 759
     cases: [1113]
 
@@ -203,7 +206,7 @@ entries:
     claim: >
       Embedding children (one-to-many) returns a JSON array. Rows with no
       children get an empty array `[]`, not null.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L765
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L765
     source_line: 765
     cases: [1114]
 
@@ -211,14 +214,14 @@ entries:
     claim: >
       Embeds nest arbitrarily: `clients?select=id,projects(id,tasks(id))`
       returns children-of-children.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L769
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L769
     source_line: 769
     cases: [1115]
 
   - entry_id: select.embed_alias
     claim: >
       An embedded resource can be aliased with `<alias>:<relation>(...)`.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L749
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L749
     source_line: 749
     cases: [1116]
 
@@ -230,7 +233,7 @@ entries:
   # filter/order/limit resolves to a node of the read plan:
   #   legacy (true):  relName == name || relAlias == Just name   (v14.12 rule)
   #   strict (false): fromMaybe relName relAlias == name
-  # See Plan.hs `matchTarget` (v16.4 src/library/PostgREST/Plan.hs#L1095-L1098).
+  # See Plan.hs `matchTarget` (v16.6 src/library/PostgREST/Plan.hs#L1092-L1095).
   - entry_id: select.embed_alias_legacy_target_name_warning
     claim: >
       NEW in v16.0. Under the default `url-use-legacy-target-names = true`, a
@@ -242,8 +245,8 @@ entries:
       stop working in a future release. Update `<relName>` to `<alias>` in
       query string filters, orders or limits."`. Multiple offending nodes are
       joined with ", " in the "Update ..." clause (App.hs legacyWarnHint,
-      v16.4 src/library/PostgREST/App.hs#L234).
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L1339
+      v16.6 src/library/PostgREST/App.hs#L240).
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L1339
     source_line: 1339
     cases: [1138]
 
@@ -253,8 +256,8 @@ entries:
       no `Warning` header: `readPlanWarning` only fires for a node whose
       `relIsLegacyTargetNameMatch` flag is set, and `updateLegacyAttrs` sets it
       only when the addressed name equals the relation name AND differs from
-      the alias (Plan.hs#L1100-L1104).
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/Plan.hs#L188
+      the alias (Plan.hs#L1097-L1101).
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Plan.hs#L188
     source_line: 188
     note: >-
       Implementation anchor (this claim is about the mechanism). The black-box
@@ -271,10 +274,10 @@ entries:
       message "'<relName>' is not an embedded resource in this request",
       details "Target names are not allowed in filters if they have an alias"
       and hint "Change '<relName>' to '<alias>' in filters, orders or limits."
-      (Error.hs#L216/#L221). The pre-existing not-embedded-at-all form of
+      (Error.hs#L220/#L226). The pre-existing not-embedded-at-all form of
       PGRST108 is unchanged: details null, hint "Verify that '<name>' is
       included in the 'select' query parameter."
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L1957
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L1957
     source_line: 1957
     cases: [1139]
 
@@ -285,7 +288,7 @@ entries:
       each `<name>.` filter/order/limit resolves to exactly one node, so the
       two embeds can be filtered independently. Under the legacy rule both
       filters collapse onto whichever node `find` matched first.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L1945
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L1945
     source_line: 1945
     cases: [1140]
 
@@ -295,7 +298,7 @@ entries:
       A one-to-one relationship established by sharing the primary key as the
       foreign key (students_info's (id, code) PK is also its FK to students) is
       embedded as a single JSON object, not an array, in either direction.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L825
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L825
     source_line: 825
     cases: [1134]
 
@@ -304,7 +307,7 @@ entries:
       A one-to-one relationship established by a UNIQUE-constraint FK
       (capital.country_id is UNIQUE and references country) is embedded as a
       single JSON object, not an array, in either direction.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L835
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L835
     source_line: 835
     cases: [1135]
 
@@ -313,7 +316,7 @@ entries:
     claim: >
       A many-to-many relationship through a junction table is embedded as a
       JSON array of the far-side rows: `tasks?select=id,users(id)`.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L775
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L775
     source_line: 775
     cases: [1117]
 
@@ -322,7 +325,7 @@ entries:
     claim: >
       `<relation>!inner(...)` turns the embed into an inner join: source rows
       with a null many-to-one embedding are dropped (vs default left join).
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/EmbedInnerJoinSpec.hs#L15
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/EmbedInnerJoinSpec.hs#L15
     source_line: 15
     cases: [1118]
 
@@ -334,7 +337,7 @@ entries:
       the shared "ignores null embeddings while the default left join doesn't"
       it-block (its `it` line is L16). L22 is cited because it is the exact line
       demonstrating `!left`.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/EmbedInnerJoinSpec.hs#L22
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/EmbedInnerJoinSpec.hs#L22
     source_line: 22
     cases: [1119]
 
@@ -342,7 +345,7 @@ entries:
     claim: >
       For one-to-many, `!inner` drops source rows whose child array would be
       empty (vs default left join which keeps them with []).
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/EmbedInnerJoinSpec.hs#L127
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/EmbedInnerJoinSpec.hs#L127
     source_line: 127
     cases: [1120]
 
@@ -350,7 +353,7 @@ entries:
     claim: >
       A filter on an `!inner` embedded table filters the source table rows as
       well (e.g. `projects?select=id,clients!inner(id)&clients.id=eq.1`).
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/EmbedInnerJoinSpec.hs#L38
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/EmbedInnerJoinSpec.hs#L38
     source_line: 38
     cases: [1121]
 
@@ -361,7 +364,7 @@ entries:
       clients FK is renamed to `client` in the fixture, so
       `projects?select=id,name,client(id,name)` embeds the parent and the embed
       key is the FK name.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/EmbedDisambiguationSpec.hs#L176
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/EmbedDisambiguationSpec.hs#L176
     source_line: 176
     cases: [1122]
 
@@ -371,7 +374,7 @@ entries:
       `<relation>!<fk>(...)` hint form, e.g.
       `clients?select=id,projects:projects!client(id,tasks(id))`, and the
       hinted embed can itself carry further levels of embedding.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/EmbedDisambiguationSpec.hs#L251
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/EmbedDisambiguationSpec.hs#L251
     source_line: 251
     note: >-
       Split out of the former combined `select.hint_by_fk_name` entry, which
@@ -387,7 +390,7 @@ entries:
       An embed can be disambiguated by the FK column name:
       `projects?select=id,name,client_id(id,name)` embeds the parent and the
       embed key is the column name.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/EmbedDisambiguationSpec.hs#L264
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/EmbedDisambiguationSpec.hs#L264
     source_line: 264
     cases: [1123]
 
@@ -395,7 +398,7 @@ entries:
     claim: >
       An embed hint that does not match any relationship yields HTTP 400 with
       code PGRST200 ("Could not find a relationship ... using the hint ...").
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/EmbedDisambiguationSpec.hs#L221
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/EmbedDisambiguationSpec.hs#L221
     source_line: 221
     cases: [1124]
 
@@ -404,16 +407,131 @@ entries:
       When more than one relationship matches an embed, PostgREST returns HTTP
       300 Multiple Choices with code PGRST201, a `details` array enumerating
       candidate relationships, and a `hint` listing disambiguated targets.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/EmbedDisambiguationSpec.hs#L14
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/EmbedDisambiguationSpec.hs#L14
     source_line: 14
     cases: [1125]
+
+  - entry_id: select.embed_fk_name_with_fk_column
+    claim: >
+      Embedding by FK constraint name does not collide with the FK column:
+      `projects?select=id,name,client_id,client(id,name)` returns the scalar
+      `client_id` and the embedded `client` object side by side.
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/EmbedDisambiguationSpec.hs#L182
+    source_line: 182
+    cases: [11155]
+
+  - entry_id: select.embed_column_aliased_with_column
+    claim: >
+      Embedding by FK column name yields a key equal to the column's own name,
+      so selecting the column AND the embed requires aliasing the embed:
+      `select=id,name,client_id,client:client_id(id,name)` returns both.
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/EmbedDisambiguationSpec.hs#L270
+    source_line: 270
+    cases: [11156]
+
+  - entry_id: select.self_reference_parents_by_column
+    claim: >
+      On a self-referencing table, naming the FK COLUMN as the embed target
+      selects that key's many-to-one side (the parent row) with no hint.
+      `organizations` has two self FKs (`referee`, `auditor`) and each column
+      resolves to its own parent.
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/EmbedDisambiguationSpec.hs#L446
+    source_line: 446
+    note: >-
+      `findRel` handles self-relationships in a branch of its own
+      (Plan.hs:687-698): a self FK gives two relationships of opposite
+      cardinality between one pair of tables, told apart by the SPELLING of
+      the target — column name for M2O (L693), table name for O2M (L690) —
+      rather than by a hint. Before 11157-11160 no case in the tree entered
+      this branch (HPC at v16.6: position 687:33-698:61 never executed by the
+      832-case suite).
+    cases: [11157]
+
+  - entry_id: select.self_reference_children_by_hint
+    claim: >
+      The one-to-many side of a self-reference is selected with the table name
+      as target plus the REFERENCING column as hint:
+      `organizations!referee(...)` embeds the organizations whose `referee`
+      points at the row, `organizations!auditor(...)` those whose `auditor`
+      does.
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/EmbedDisambiguationSpec.hs#L462
+    source_line: 462
+    note: >-
+      The it-block carries two gets, one per self FK (L463, L479); 11158
+      transcribes the first and 11159 the second, anchored at its own request
+      line. Under a hint this branch accepts the referencing column only
+      (`matchFKRefSingleCol`, Plan.hs:698) — not the constraint name, which is
+      why the PGRST201 hint of 11160 suggests a spelling that does not
+      resolve.
+    cases: [11158, 11159]
+
+  - entry_id: select.self_reference_table_target_ambiguous
+    claim: >
+      With no hint, the table name as target selects the one-to-many side of a
+      self-reference; on a table with two self FKs that is ambiguous and
+      yields 300 PGRST201 whose `details` list exactly the two one-to-many
+      relationships — never the many-to-one sides.
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Plan.hs#L690
+    source_line: 690
+    note: >-
+      Source-anchored (the O2M-by-table-name arm; AmbiguousRelBetween is
+      raised at Plan.hs:654): upstream's two-self-FK context never sends the
+      hint-less table spelling, and its single-FK context does so against
+      `family_tree`, which the fixtures lack. Body read off a live run of the
+      pinned v16.6 binary.
+    cases: [11160]
+
+  - entry_id: select.embed_referenced_column_as_target
+    claim: >
+      A column name is a valid embed target from the REFERENCED side of a
+      foreign key too: `country?select=name,id(name)` embeds `capital` under
+      the key `id`, because `matchFKSingleCol` compares the target with the
+      relationship's own-side column.
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L845
+    source_line: 845
+    note: >-
+      The it-block ("works when using column as target") has four gets; 11161
+      transcribes the fourth (L858), the only one whose target is not a column
+      carrying a foreign key. The first three (L846, L850, L854: FK column and
+      constraint name from either side of the one-to-one) are uncased.
+    cases: [11161]
+
+  - entry_id: select.hint_by_foreign_side_column
+    claim: >
+      A column hint is matched against BOTH ends of the foreign key:
+      `country?select=name,capital!country_id(name)` hints with a column of
+      the embedded table, and `capital?select=name,country!id(name)` with the
+      referenced column.
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L863
+    source_line: 863
+    note: >-
+      Second and third gets of "works when using column as hint" (L868, L872),
+      both resolved by `matchFKRefSingleCol` (Plan.hs:721; O2O arm at :664,
+      unexecuted by the 832-case suite per HPC at v16.6). The first and fourth
+      gets (L864, L876) hint with the origin-side column, the shape 1142/1123
+      already exercise on a many-to-one.
+    cases: [11162, 11163]
+
+  - entry_id: select.hint_by_junction
+    claim: >
+      A hint may name the junction table of a many-to-many relationship:
+      `users?select=name,tasks!users_tasks(name)` embeds `tasks` through
+      `users_tasks`, keyed by the target name.
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Plan.hs#L723
+    source_line: 723
+    note: >-
+      Source-anchored at `matchJunction hnt relCardinality`; the request is
+      the one upstream's source comment gives (Plan.hs:722). Upstream's
+      it-block (EmbedDisambiguationSpec.hs:326) needs rows in
+      sites/big_projects/jobs/main_jobs, which the fixtures carry empty.
+    cases: [11164]
 
   # --- spread embeds -------------------------------------------------------
   - entry_id: select.spread_many_to_one
     claim: >
       `...<relation>(...)` spreads a to-one embed's columns into the parent
       object instead of nesting them under a key.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/SpreadQueriesSpec.hs#L13
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L13
     source_line: 13
     cases: [1126]
 
@@ -422,7 +540,7 @@ entries:
       Spreading a one-to-many relationship flattens each selected child column
       into a JSON array on the parent (e.g. names of all child processes); a
       parent with no children gets an empty array.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/SpreadQueriesSpec.hs#L93
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L93
     source_line: 93
     cases: [11100]
 
@@ -431,7 +549,7 @@ entries:
       Every column selected in a spread to-many becomes its own parallel JSON
       array (element i of each array belongs to the same child row); `*`
       spreads all child columns this way.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/SpreadQueriesSpec.hs#L114
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L114
     source_line: 114
     note: >-
       The all-columns flavor is its own it-block at L151 (case 11104).
@@ -441,7 +559,7 @@ entries:
     claim: >
       A spread to-many with no matching children yields an empty array, and
       the embed is filterable with `<embed>=is.null`.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/SpreadQueriesSpec.hs#L135
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L135
     source_line: 135
     cases: [11102]
 
@@ -450,7 +568,7 @@ entries:
       When the child row exists but the selected value is null, the spread
       array contains a single null element — distinct from the empty array of
       the no-children case.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/SpreadQueriesSpec.hs#L143
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L143
     source_line: 143
     cases: [11103]
 
@@ -460,7 +578,7 @@ entries:
       nested to-one contributes one element per intermediate child (null
       where the nested row is missing); a nested to-many contributes an
       array of arrays.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/SpreadQueriesSpec.hs#L162
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L162
     source_line: 162
     note: >-
       One it-block per nested cardinality: one-to-one at L162 (11105),
@@ -473,7 +591,7 @@ entries:
       A NON-spread embed nested inside a spread to-many renders as an array
       of objects (to-one; null where missing) or an array of arrays
       (to-many), not as flattened value arrays.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/SpreadQueriesSpec.hs#L206
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L206
     source_line: 206
     note: >-
       The one-to-one flavor (L206) is cased; the many-to-one (L217),
@@ -485,7 +603,7 @@ entries:
     claim: >
       Filters on the spread embed narrow the arrays without dropping parents;
       `!inner` (or `<embed>=not.is.null`) drops parents with no children.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/SpreadQueriesSpec.hs#L261
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L261
     source_line: 261
     note: >-
       Column filters at L261 (11110); !inner and its not.is.null equivalent
@@ -498,7 +616,7 @@ entries:
       relationship's ordering columns — selected or not — and can order by a
       column of a nested related table (`processes.order=process_costs(cost)`,
       missing nested rows sorting as null).
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/SpreadQueriesSpec.hs#L291
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L291
     source_line: 291
     note: >-
       Ordering columns selected at L291 (11112), unselected at L312 (11113),
@@ -514,7 +632,7 @@ entries:
       each selected far-table column into a parallel JSON array on the
       parent — empty for a parent with no junction rows; `*` spreads all
       far-table columns and no junction columns.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/SpreadQueriesSpec.hs#L336
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L336
     source_line: 336
     note: >-
       Single column at L336 (11122), many columns at L359 (11123), `*` at
@@ -526,7 +644,7 @@ entries:
       On an m2m spread, no junction rows yields an empty array (filterable
       via is.null), while an existing far row whose nested spread value is
       null yields a single-null-element array.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/SpreadQueriesSpec.hs#L382
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L382
     source_line: 382
     note: >-
       Empty at L382 (11124); null element at L390 (11125 — transcribed
@@ -540,7 +658,7 @@ entries:
       the same shapes as the one-to-many flavor: nested to-one contributes
       one element per far row (null where missing), nested to-many an
       array of arrays.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/SpreadQueriesSpec.hs#L410
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L410
     source_line: 410
     note: >-
       One it-block per nested cardinality: one-to-one at L410 (11127),
@@ -555,7 +673,7 @@ entries:
       Filters on an m2m spread embed narrow the arrays without dropping
       parents; `!inner` (or not.is.null) drops parents with no junction
       rows.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/SpreadQueriesSpec.hs#L518
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L518
     source_line: 518
     note: >-
       Column filters at L518 (11132); !inner at L530 (11133, whose second
@@ -568,7 +686,7 @@ entries:
       by spread columns (selected or not), by JSON paths with nulls
       handling (`status->afk.asc.nullsfirst`), or by a column of a nested
       related table.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/SpreadQueriesSpec.hs#L551
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L551
     source_line: 551
     note: >-
       Spread columns at L551 (11134); JSON-path at L563 (11135 — the second
@@ -581,7 +699,7 @@ entries:
     claim: >
       An empty spread `...relation()` contributes no keys — the same
       result as an empty embed, one row per parent.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/SpreadQueriesSpec.hs#L603
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L603
     source_line: 603
     note: >-
       11138 transcribes the it-block's factories get (L624); the
@@ -600,8 +718,8 @@ entries:
       keys and yields one row per parent, the same result as the literally
       empty `...relation()`. `relSelectToSpread` splices a nested spread's
       own (here empty) field list into the parent spread's projection.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/Plan.hs#L771
-    source_line: 771
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Plan.hs#L768
+    source_line: 768
     note: >-
       Deviates from this file's it-line convention: no upstream it-block
       reaches this shape, so the anchor is the Plan.hs branch that produces
@@ -628,8 +746,8 @@ entries:
       the embed unconditionally, never consulting the `rsEmptyEmbed` flag
       computed for the non-spread path, so the SQL selects a column the
       subquery does not project.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/Plan.hs#L769
-    source_line: 769
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Plan.hs#L766
+    source_line: 766
     note: >-
       Deviates from this file's it-line convention for the same reason as
       select.spread_nested_empty_spread: the `empty spreads embeds` context
@@ -657,21 +775,21 @@ entries:
       node's select list; `rsEmptyEmbed` is computed only afterwards, by
       `generateRelSelectField` under `addRelSelects`, and only decides how
       an already-resolved embed renders.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/Plan.hs#L655
-    source_line: 655
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Plan.hs#L652
+    source_line: 652
     note: >-
       Deviates from this file's it-line convention for the same reason as
       select.spread_nested_empty_embed_error: upstream's empty-embed and
       empty-spread it-blocks (SpreadQueriesSpec.hs:603 and its siblings)
       name real relationships only, so the anchor is the `findRel` branch
-      that raises NoRelBetween. The call site is Plan.hs:602
+      that raises NoRelBetween. The call site is Plan.hs:599
       (`rel = findRel schema allRels origin relName relHint`), the
-      depth >= 1 recursion that propagates a child's failure is L604, and
-      `rsEmptyEmbed` is L750. The parent named in the error is the embed's
-      immediate parent (`origin`, L597-L601): 'processes' for the nested
+      depth >= 1 recursion that propagates a child's failure is L601, and
+      `rsEmptyEmbed` is L747. The parent named in the error is the embed's
+      immediate parent (`origin`, L594-L598): 'processes' for the nested
       spellings 11141-11143, 'factories' for the root spelling 11144. All
       four `hint`s are null: each parent is a key of the relationships map,
-      so `noRelBetweenHint` takes its child branch (Error.hs:326) and
+      so `noRelBetweenHint` takes its child branch (Error.hs:331) and
       neither "bogus" nor "clients" fuzzy-matches one of the parent's
       children — issue #31 had speculated that `clients()` might draw a
       hint; it does not. Bodies (with Content-Length) were read off a live
@@ -683,12 +801,88 @@ entries:
       embeds passes 11139 and fails all four (milmazz/bier#161).
     cases: [11141, 11142, 11143, 11144]
 
+  - entry_id: select.spread_inside_normal_embed
+    claim: >
+      A to-one spread nested inside an ordinary embed hoists its columns into
+      THAT embed's object, not into the root row:
+      `grandchild_entities?select=name,child_entity:child_entities(name,...entities(parent_name:name))`.
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L45
+    source_line: 45
+    cases: [11145]
+
+  - entry_id: select.spread_one_to_one
+    claim: >
+      A spread over a one-to-one relationship hoists scalars, like a
+      many-to-one spread: `country?select=name,...capital(capital:name)`.
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L54
+    source_line: 54
+    cases: [11146]
+
+  - entry_id: select.spread_o2m_nested_non_spread_m2o
+    claim: >
+      A non-spread many-to-one embed nested in a one-to-many spread is
+      aggregated per spread row into an array of objects, positionally aligned
+      with the spread's own columns (repeats kept).
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L217
+    source_line: 217
+    cases: [11147]
+
+  - entry_id: select.spread_o2m_nested_non_spread_to_many
+    claim: >
+      A non-spread to-many embed nested in a one-to-many spread yields an
+      array of arrays — one inner array per spread row, `[]` for a row with no
+      children — for both a one-to-many and a many-to-many nested
+      relationship.
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L228
+    source_line: 228
+    note: >-
+      Two it-blocks: the one-to-many nested embed at L228 (11148) and the
+      many-to-many one at L239 (11149).
+    cases: [11148, 11149]
+
+  - entry_id: select.spread_o2m_star_nested_to_one_star
+    claim: >
+      `*` on a one-to-many spread together with `*` on a to-one spread nested
+      in it hoists the columns of both relations as parallel arrays; a missing
+      nested row contributes `null` elements.
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L250
+    source_line: 250
+    cases: [11150]
+
+  - entry_id: select.spread_m2m_nested_non_spread_m2o
+    claim: >
+      The many-to-many twin of select.spread_o2m_nested_non_spread_m2o: array
+      of objects, one per joined row.
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L470
+    source_line: 470
+    cases: [11151]
+
+  - entry_id: select.spread_m2m_nested_non_spread_to_many
+    claim: >
+      The many-to-many twin of select.spread_o2m_nested_non_spread_to_many:
+      array of arrays for a nested one-to-many and a nested many-to-many
+      embed.
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L482
+    source_line: 482
+    note: >-
+      Two it-blocks: L482 (11152) and L494 (11153). Unlike the one-to-many
+      context, neither request orders the nested embed.
+    cases: [11152, 11153]
+
+  - entry_id: select.spread_m2m_star_nested_to_one_star
+    claim: >
+      The many-to-many twin of select.spread_o2m_star_nested_to_one_star; the
+      junction's own columns are not among the hoisted arrays.
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L506
+    source_line: 506
+    cases: [11154]
+
   - entry_id: select.spread_drop_junction
     claim: >
       In a many-to-many embed, spreading the far table inside the junction
       embed (`users_tasks(...tasks(*))`) drops the junction columns from the
       output rows.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/SpreadQueriesSpec.hs#L78
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L78
     source_line: 78
     note: >-
       Deviates from the file-header convention: L78 is the second `get` inside
@@ -704,7 +898,7 @@ entries:
     claim: >
       A computed column (SQL function taking the table row type) can be
       selected like a normal column: `items?select=id,always_true`.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L882
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L882
     source_line: 882
     cases: [1128]
 
@@ -715,7 +909,7 @@ entries:
       on a table's row type, e.g. computed_designers(test.videogames), is
       embeddable like a real relationship and returns a single JSON object for
       the many-to-one case. Supports aliasing (`designer:computed_designers`).
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/ComputedRelsSpec.hs#L13
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/ComputedRelsSpec.hs#L13
     source_line: 13
     cases: [1136]
 
@@ -724,9 +918,18 @@ entries:
       A computed relationship supports `!inner` and filtering on the embedded
       resource; the embedded filter propagates to the source table and
       count=exact reports the filtered total.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/ComputedRelsSpec.hs#L54
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/ComputedRelsSpec.hs#L54
     source_line: 54
     cases: [1137]
+
+  - entry_id: select.computed_rel_one_to_many
+    claim: >
+      A computed relationship whose function returns SETOF without `ROWS 1` is
+      one-to-many and embeds as an array:
+      `designers?select=name,videogames:computed_videogames(name)`.
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/ComputedRelsSpec.hs#L35
+    source_line: 35
+    cases: [11165]
 
   # --- aggregate functions (require db-aggregates-enabled = true) ----------
   - entry_id: select.agg_count_no_field
@@ -734,7 +937,7 @@ entries:
       `select=count()` returns the count of all rows under key "count" when no
       other field is selected. Alias and cast apply (`cnt:count()`,
       `count()::text`).
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L15
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L15
     source_line: 15
     cases: [1129]
 
@@ -742,7 +945,7 @@ entries:
     claim: >
       `select=<col>.sum()` (also avg/min/max/count) aggregates a field; the
       JSON key is the aggregate name unless aliased.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L37
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L37
     source_line: 37
     cases: [1130]
 
@@ -750,7 +953,7 @@ entries:
     claim: >
       Plain (non-aggregated) fields selected alongside an aggregate become an
       implicit GROUP BY; one result row per distinct group.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L52
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L52
     source_line: 52
     cases: [1131]
 
@@ -759,7 +962,7 @@ entries:
       Aggregates support an output alias and a result cast:
       `total_charged:invoice_total.sum()::text` ("allows you to cast the result
       of the aggregate"); the alias-only form is at L69.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L79
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L79
     source_line: 79
     cases: [1132]
 
@@ -774,7 +977,7 @@ entries:
       `s:jsonb_col->>key::integer.sum()::text` -> `[{"s":"24"}]` (L86).
       Documented as "Casting the Aggregated Column"
       (docs/references/api/aggregate_functions.rst:106).
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L88
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L88
     source_line: 88
     cases: [1147, 1148]
 
@@ -788,7 +991,7 @@ entries:
       select.agg_in_embed (the aggregate living *inside* the embed).
       Documented as "Grouping by an Embedded Resource"
       (docs/references/api/aggregate_functions.rst:147).
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L97
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L97
     source_line: 97
     cases: [1149]
 
@@ -796,7 +999,7 @@ entries:
     claim: >
       Aggregates apply within an embedded resource:
       `projects?select=name,project_invoices(invoice_total.sum())`.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L107
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L107
     source_line: 107
     cases: [1133]
 
@@ -806,7 +1009,7 @@ entries:
       (`...budget_categories(budget_owner,total_budget:budget_amount.sum())`);
       plain spread fields join the implicit GROUP BY, and with only
       aggregates supplied a single row aggregates over everything.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L157
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L157
     source_line: 157
     note: >-
       The only-aggregates flavor is its own it-block at L152 (case 11116).
@@ -819,7 +1022,7 @@ entries:
       An aggregate on one to-one spread may be grouped by a plain field
       spread from a different relationship
       (`...process_costs(cost.sum()),...process_categories(name)`).
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L170
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L170
     source_line: 170
     note: >-
       Deeper flavors — nested-relationship spreads (L167-L228) — are traced
@@ -830,7 +1033,7 @@ entries:
     claim: >
       `count()` without a field works inside a to-one spread, grouped by the
       parent's plain columns.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L255
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L255
     source_line: 255
     note: >-
       L231 sits inside the context at L230; the alongside-other-columns
@@ -843,7 +1046,7 @@ entries:
       Even with db-aggregates-enabled=true, an aggregate inside a to-many
       (one-to-many or many-to-many) spread returns HTTP 400 with code
       PGRST127 "Feature not implemented".
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L331
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L331
     source_line: 331
     cases: [11119]
 
@@ -853,7 +1056,7 @@ entries:
       aggregate function returns HTTP 400 with code PGRST123 ("Use of aggregate
       functions is not allowed") — on a plain select, inside an embed, and
       inside spreads.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L346
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L346
     source_line: 346
     note: >-
       Plain form at L312 (11120), to-one spread at L334 (11121); the
@@ -880,6 +1083,67 @@ gaps:
     actors/films get (L604, needs a still-absent fixture pair) and
     grandchild_entities get (L611).
   - >
+    CLOSED 2026-11-29 (issue #41, the v16.6 re-sync): the non-spread nested
+    renderings and nested `*` the 2026-08-23 entry above left uncased are now
+    cased in both contexts — L217/L228/L239/L250 as 11147-11150 and
+    L470/L482/L494/L506 as 11151-11154 — together with the file's two
+    to-one it-blocks that were never cited, "works inside a normal embed"
+    (L45, 11145) and "works on a one-to-one relationship" (L54, 11146). All
+    ten ran green against the pinned v16.6 binary on the fixtures as they
+    stood; no delta was needed. SpreadQueriesSpec.hs is thereby cited for
+    43 of its 43 it-blocks. What remains uncased in the file are single
+    `get`s inside it-blocks already cited: the factory_buildings JSON-path
+    ordering get (L302, rule pinned by 11135), and the empty-spread
+    it-block's actors/films get (L604, fixture pair absent) and
+    grandchild_entities get (L611).
+  - >
+    CLOSED 2026-11-29 (issue #41): `findRel`'s self-relationship branch and
+    three of its hint shapes had no case. HPC at v16.6 showed Plan.hs
+    687:33-698:61 never executed and `matchJunction` (L672) and the O2M/O2O
+    arms of `matchFKRefSingleCol` (L662, L664) never evaluated by the
+    832-case suite. Cased on existing fixtures: self-reference parents by
+    column (11157), children by hint on each of two self FKs (11158, 11159),
+    the hint-less table target's PGRST201 (11160, source-anchored), the
+    referenced column as target (11161), column hints naming the foreign
+    side and the referenced column (11162, 11163), the junction-table hint
+    (11164, source-anchored), plus FK-name and aliased-column embeds beside
+    their own column (11155, 11156) and the one-to-many computed
+    relationship (11165).
+  - >
+    DESCOPED 2026-11-29 (issue #41), with reasons: the rest of
+    EmbedDisambiguationSpec.hs (34 of 43 it-blocks still uncited) and of
+    ComputedRelsSpec.hs (10 of 14). Every one was probed against the pinned
+    v16.6 binary on this suite's fixtures; each fails for want of fixture
+    objects, not for want of authoring. Relations absent from the chain:
+    agents/departments (L47), whatev_sites/whatev_projects/whatev_jobs
+    (L72), posters/subscriptions (L113), first/second (L125), the i2459_*
+    view families (L139, L307, L435), unit_workdays/schedules/activities
+    (L192, L616), orders/addresses (L215, L295, L380),
+    message/person/person_detail (L242, L280, L601), comments (L232),
+    articleStars (L238), ghostBusters (L289), family_tree (L388-L417), job
+    (L418), screens/labels and actors/films (L538), end_1/end_2 (L548),
+    schauspieler/filme (L558), test (L573), adaptation_notifications/series
+    (L591), va/vb (L631). Present but unusable as loaded: sites,
+    big_projects, jobs and main_jobs exist with NO ROWS (L257, L301, L326
+    return `[]`); `projects_view` carries no relationship to `tasks` here
+    (L188, L276 answer PGRST200); `organizations` names its manager FK
+    column `manager_id`, so upstream's `manager(name)` target does not
+    resolve (L496). ComputedRelsSpec needs computed_designers_noset (L24,
+    and the third get of L44), getallvideogames/getalldesigners (L79),
+    web_content (L173), the overriding `designers`/`videogames` computed
+    relationships (L182), first_1/second_1 (L188), fee/jsbaz (L195),
+    computed_projects/computed_clients (L201), computed_rel_overload,
+    items2 and the search functions (L220, L234); "works with mutations"
+    (L97) and "applies data representations to response" (L123) are write
+    paths outside this area. All of it is fixture-owner work for the
+    select.delta.sql channel; the id band keeps 11166-11199 for it.
+    PlanSpec.hs (35 of 44 it-blocks uncited) is descoped on a different
+    ground: its assertions are `planCost`/`totalCost` thresholds and
+    plan-tree shapes read out of `application/vnd.pgrst.plan`, which vary
+    with PostgreSQL version and table statistics and are not expressible as
+    a portable case; the five cited blocks are the ones whose assertion is
+    the response's media type or a fixed field.
+  - >
     CLOSED 2026-08-23: db-aggregates-enabled=false PGRST123 (entry
     select.agg_disallowed) is now cased (11120 plain, 11121 to-one spread)
     — no config block needed; the shared test instance runs with
@@ -893,7 +1157,7 @@ gaps:
     from the literally-empty `...relation()` of 11138, because nothing cased
     it. Now cased both ways — 11140 (nested empty SPREAD, 200, contributes
     nothing) and 11139 (nested empty EMBED, 400 42703) — against the
-    Plan.hs branches that produce them (L771 and L769). Recorded here
+    Plan.hs branches that produce them (L768 and L766). Recorded here
     because the outcome contradicts the issue's own prediction: the issue
     expected `/factories?select=name,...processes(process_costs())` to be a
     200 contributing nothing, and a live run of the pinned v16.0 binary
@@ -985,7 +1249,7 @@ gaps:
     need `url_use_legacy_target_names` mapped in `Bier.Config`.
     Until the harness owner adds all fifteen ids to `@variant_case_ids`, their
     `config:` blocks are inert.
-    Source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/Config.hs#L296
+    Source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Config.hs#L296
   - >
     cast targets containing underscores/digits (entry
     select.cast_underscore_numbers, QuerySpec.hs#L710) is modeled but lacks a
@@ -993,11 +1257,11 @@ gaps:
     `oid_array_col::_int4`), and `oid_test` does not exist in the consolidated
     bier_test database. The plain cast path is covered by cases 1104/1105/1108.
   - >
-    multi-node deprecation warnings: App.hs#L234 joins one `<relName> to
+    multi-node deprecation warnings: App.hs#L240 joins one `<relName> to
     <alias>` clause per offending node with ", " (T.intercalate). Upstream has
     no test for the two-or-more-node form, and the clause order is not stable by
     inspection — `updateNode` moves each matched node to the front of the read
-    plan forest as filters are applied (Plan.hs#L1089-L1090), so the traversal
+    plan forest as filters are applied (Plan.hs#L1086-L1087), so the traversal
     order that `readPlanWarnings` folds over depends on the query-string order.
     The single-node form is cased (1138); the multi-node join order is claimed
     in entry select.embed_alias_legacy_target_name_warning but deliberately not
@@ -1021,8 +1285,8 @@ gaps:
     the fixture argument that justified the ordering-area gap no longer applies
     to it. What is left is a genuine authoring gap, not an ownership one: it
     belongs here, beside 11118 (the other `...processes(count())` aggregate over
-    process_supervisor), and the band has room at 11145+. Its it-block also
+    process_supervisor), and the band has room at 11166+. Its it-block also
     carries a second `get` at #L191 aliasing the aggregate (`cost_sum:`), so
     the block is worth two cases, not one. Deferred only because this pass
     stopped at the two SpreadQueriesSpec contexts it set out to close.
-    Source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L183
+    Source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L183

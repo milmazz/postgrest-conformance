@@ -9,4 +9,4 @@ schema: headers
 expect:
   status: 200
 notes: "handling=lenient ignores invalid preferences and succeeds (200). Mirrors Preferences/HandlingSpec.hs:48-50."
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/Preferences/HandlingSpec.hs#L48
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/Preferences/HandlingSpec.hs#L48

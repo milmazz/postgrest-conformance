@@ -20,4 +20,4 @@ expect:
     Content-Length: "0"
     Preference-Applied: return=headers-only
 notes: 'PostgREST emits the Location header only when return=headers-only is requested; a plain POST (no Prefer) and return=representation do NOT set Location (see InsertSpec.hs#L132/L148/L319, all matchHeaderAbsent hLocation). This case mirrors the auto_incrementing_pk headers-only insert at InsertSpec.hs#L239-L252 ("Location" <:> "/auto_incrementing_pk?id=eq.2"), applied to the serial-pk `items` table. Assumes: DELETE FROM test.items WHERE id >= 100;'
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/InsertSpec.hs#L249
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/InsertSpec.hs#L249

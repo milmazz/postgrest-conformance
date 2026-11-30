@@ -40,4 +40,4 @@ notes: >-
   identical either way, since merge-duplicates puts updated and inserted rows
   alike in the RETURNING set. The conflicting-row leg is NOT derivable here and
   is recorded under gaps.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/UpsertSpec.hs#L74
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/UpsertSpec.hs#L74

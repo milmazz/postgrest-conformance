@@ -27,4 +27,4 @@ notes: >
   inside the same `context "test Prefer: timezone=America/Los_Angeles"` (L13).
   Body verified against a freshly loaded bier_test (`set time zone
   'America/Los_Angeles'` over `headers.timestamps`, 3 rows).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/Preferences/TimezoneSpec.hs#L14
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/Preferences/TimezoneSpec.hs#L14

@@ -44,4 +44,4 @@ notes: >
   bier_test and this case answers 404, not 201. Check that before treating a
   1822 failure as an implementation bug; the delta DDL matches upstream
   schema.sql#L3234-L3237 verbatim.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/InsertSpec.hs#L680
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/InsertSpec.hs#L680

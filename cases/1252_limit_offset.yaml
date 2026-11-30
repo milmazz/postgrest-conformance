@@ -11,4 +11,4 @@ expect:
     Content-Range: "2-4/*"
   body_exact: [{"id":3},{"id":4},{"id":5}]
 notes: "limit and offset on first level; lower bound = offset. Mirrors RangeSpec.hs:259."
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RangeSpec.hs#L259
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RangeSpec.hs#L259

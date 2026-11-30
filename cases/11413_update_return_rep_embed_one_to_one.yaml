@@ -32,4 +32,4 @@ notes: >-
   Doe"}. The block's second request is the mirrored direction
   (/students_info?id=eq.1&select=address,students(name)); only the first is
   cased, the reverse direction adds no new rule.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/UpdateSpec.hs#L672
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/UpdateSpec.hs#L672

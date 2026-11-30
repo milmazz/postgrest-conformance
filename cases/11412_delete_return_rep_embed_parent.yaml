@@ -27,4 +27,4 @@ notes: >-
   docs/references/api/tables_views.rst#L702). Mirrors the it-block "can embed
   (parent) entities" (DeleteSpec.hs#L84-L89), which asserts exactly this request,
   this body, 200 and Content-Range "*/*".
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/DeleteSpec.hs#L84
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/DeleteSpec.hs#L84

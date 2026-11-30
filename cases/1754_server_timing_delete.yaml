@@ -17,4 +17,4 @@ expect:
 notes: >
   DELETE (204, no body) still emits the full Server-Timing metric set. Mirrors
   ServerTimingSpec.hs:60-69.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/ServerTimingSpec.hs#L60
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/ServerTimingSpec.hs#L60

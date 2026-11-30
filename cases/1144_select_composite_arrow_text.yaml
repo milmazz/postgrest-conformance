@@ -15,4 +15,4 @@ notes: >
   the `->>` form of case 1143 extracts the composite field as text, so the same
   values come back quoted. Verified against a freshly loaded bier_test:
   `select to_jsonb(num)->>'i' from test.fav_numbers` => 0.5, 0.6.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/JsonOperatorSpec.hs#L178
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/JsonOperatorSpec.hs#L178

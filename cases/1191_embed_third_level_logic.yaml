@@ -40,4 +40,4 @@ notes: >
   unreconcilable with the fixture data; that was a misreading of the expected
   body (the 1,2,4,5 / 3,6 split is the CHILD distribution, not the
   grandchild one) and the gap is retired by this case.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/AndOrParamsSpec.hs#L36
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/AndOrParamsSpec.hs#L36

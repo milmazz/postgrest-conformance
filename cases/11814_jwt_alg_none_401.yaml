@@ -23,6 +23,6 @@ notes: >-
   signature. jose rejects it with `BadAlgorithm`, mapped to
   `JwtDecodeErr (BadAlgorithm m)` (Auth/Jwt.hs#L111) -> PGRST301 "Wrong or
   unsupported encoding algorithm", with jose's explanation surfaced verbatim in
-  `details` (Error.hs#L678). An unsigned token must never authenticate, so a
+  `details` (Error.hs#L689). An unsigned token must never authenticate, so a
   200 here would be a security bug, not a conformance nit.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/ErrorSpec.hs#L230
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/ErrorSpec.hs#L230

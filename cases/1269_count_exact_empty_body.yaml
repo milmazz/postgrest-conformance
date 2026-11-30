@@ -18,4 +18,4 @@ notes: >
   RangeSpec.hs:187 — inside the context "count with an empty body" at :186 —
   whose request is at :188, whose 'Prefer: count=exact' header is at :191 and
   whose asserted `"Content-Range" <:> "*/0"` is at :194.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RangeSpec.hs#L187
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RangeSpec.hs#L187

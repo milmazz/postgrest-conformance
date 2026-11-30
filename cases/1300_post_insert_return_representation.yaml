@@ -23,4 +23,4 @@ notes: >-
   (Statements.hs#L63-L75), so return=representation never carries one — the
   upstream it-block asserts matchHeaderAbsent hLocation at InsertSpec.hs#L116.
   Mirrors InsertSpec.hs:106.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/InsertSpec.hs#L106
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/InsertSpec.hs#L106

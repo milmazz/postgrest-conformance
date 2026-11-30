@@ -13,4 +13,4 @@ expect:
   headers:
     Content-Range: "10-14/*"
 notes: "Range beyond collection length is truncated to the available rows; status 200, Content-Range '10-14/*'. Mirrors RangeSpec.hs:539 (asserts Content-Range and ok200)."
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RangeSpec.hs#L539
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RangeSpec.hs#L539

@@ -11,4 +11,4 @@ expect:
     - { path: "$.paths['/rpc/varied_arguments_openapi'].get.summary", equals: "An RPC function" }
     - { path: "$.paths['/rpc/varied_arguments_openapi'].get.description", equals: "Just a test for RPC function arguments" }
 notes: "Function COMMENT -> RPC operation summary/description. Mirrors OpenApiSpec.hs:745-757"
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/OpenApi/OpenApiSpec.hs#L745
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/OpenApi/OpenApiSpec.hs#L745

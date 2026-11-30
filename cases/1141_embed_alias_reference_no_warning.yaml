@@ -21,9 +21,9 @@ notes: >
   this deprecation.
 
   Mechanism reference for the `headers_absent: [Warning]` half:
-  https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/Plan.hs#L188
+  https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Plan.hs#L188
   — `readPlanWarning` only emits a `Warning` for a node whose
   `relIsLegacyTargetNameMatch` is True, and `updateLegacyAttrs` sets that flag
   only when the addressed name equals the relation name AND differs from the
-  alias (Plan.hs L1100-L1104), so an alias reference never marks the node.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L1313
+  alias (Plan.hs L1097-L1101), so an alias reference never marks the node.
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L1313

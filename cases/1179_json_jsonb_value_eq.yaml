@@ -16,4 +16,4 @@ notes: >
   L241); the data->a=eq.{"b":2} sub-assertion's get/shouldRespondWith spans
   L246-L244 (the anchor below is the get line, L246). The L242 row of the same
   it-block is the unrelated data=eq.{"e":1} assertion.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/JsonOperatorSpec.hs#L246
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/JsonOperatorSpec.hs#L246

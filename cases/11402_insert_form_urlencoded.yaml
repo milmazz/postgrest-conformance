@@ -16,4 +16,4 @@ notes: >-
   row: the form field names are the column names and `+` decodes to a space.
   Verbatim mirror of InsertSpec.hs#L205-L220 (context "from an html form"),
   including its asserted 201, absent Content-Type and Content-Length 0.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/InsertSpec.hs#L207
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/InsertSpec.hs#L207

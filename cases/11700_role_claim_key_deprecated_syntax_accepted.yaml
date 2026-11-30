@@ -25,4 +25,4 @@ notes: >
   (`$.roles.user_role`) is the ordinary RFC 9535 path already covered by
   1705/1707. Companion of 11701 (the deprecation warning) and 11702-11706 (the
   five string-comparison operators).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/io/test_config.py#L299
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/io/test_config.py#L299

@@ -22,7 +22,7 @@ notes: >
   instance's only schema, a no-op) and the document has no relations, since upstream's
   "SCHEMA_v3" holds none. Fixture: the schema, its COMMENT and a USAGE grant,
   folded into 02_base.sql via openapi.delta.sql (upstream
-  https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/fixtures/schema.sql#L16). Routed like 1654: a variant instance
+  https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/fixtures/schema.sql#L16). Routed like 1654: a variant instance
   whose db-schemas is overridden to SCHEMA_v3 (HARNESS.md §2.5). This case
   fails against v16.0-v16.3 by design.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/OpenApi/RootSpec.hs#L50
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/OpenApi/RootSpec.hs#L50

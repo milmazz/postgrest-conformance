@@ -19,4 +19,4 @@ notes: >
   single INSERT (fixtures.sql: ROW(0.5,0.5),'A' then ROW(0.6,0.6),'B') and no
   case mutates test.fav_numbers, so physical order is stable — kept verbatim to
   match upstream's request byte for byte.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/JsonOperatorSpec.hs#L178
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/JsonOperatorSpec.hs#L178

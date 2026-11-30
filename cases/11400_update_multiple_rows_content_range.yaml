@@ -20,4 +20,4 @@ notes: >-
   read the rows back in the same test; this case omits it because the frozen
   harness runs with db-tx-end=rollback and asserts the wire response only, and
   because a committed write would leak into other cases.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/UpdateSpec.hs#L136
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/UpdateSpec.hs#L136

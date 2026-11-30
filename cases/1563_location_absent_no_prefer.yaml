@@ -18,4 +18,4 @@ notes: >
   it-block at InsertSpec.hs:190-203 ("should not throw and return no location
   header when selecting without PK") inside the "requesting no representation"
   context (L189).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/InsertSpec.hs#L190
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/InsertSpec.hs#L190

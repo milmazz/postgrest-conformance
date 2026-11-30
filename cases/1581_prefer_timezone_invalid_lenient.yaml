@@ -25,4 +25,4 @@ notes: >
   client as a 400. Mirrors the exact it-block at
   Preferences/TimezoneSpec.hs:63-70 ("should throw error with
   handling=lenient").
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/Preferences/TimezoneSpec.hs#L63
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/Preferences/TimezoneSpec.hs#L63

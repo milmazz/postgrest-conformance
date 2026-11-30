@@ -14,4 +14,4 @@ expect:
   headers_absent: [Content-Type, Content-Length]
   body_exact: ""
 notes: "PATCH with no return token yields 204, empty body, no Content-Type/Content-Length, Content-Range 0-0/*. Mirrors UpdateSpec.hs:73."
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/UpdateSpec.hs#L73
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/UpdateSpec.hs#L73

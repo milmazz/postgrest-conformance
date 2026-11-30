@@ -19,4 +19,4 @@ notes: >
   key, because `coerceInt ""` is `Nothing` exactly as an absent key is
   (Config.hs#L533); case 1723 is the one that pins that coercion. Mirrors
   test_cli.py:test_cli_ready_flag_fail_when_no_admin_server.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/io/test_cli.py#L418
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/io/test_cli.py#L418

@@ -14,4 +14,4 @@ expect:
     Preference-Applied: "return=representation, count=exact"
   body_exact: [{ "id": 2 }]
 notes: "DELETE with return=representation yields 200 + JSON array of deleted rows; count=exact populates Content-Range total. Mirrors DeleteSpec.hs:30."
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/DeleteSpec.hs#L30
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/DeleteSpec.hs#L30

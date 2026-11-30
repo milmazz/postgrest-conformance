@@ -1,0 +1,38 @@
+id: 11164
+feature: select/embed/many-to-many-junction-hint
+request:
+  method: GET
+  path: /users?select=name,tasks!users_tasks(name)&id=eq.1
+  headers: { Accept: application/json }
+schema: test
+expect:
+  status: 200
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body_exact:
+    - {"name":"Angela Martin","tasks":[{"name": "Design w7"}, {"name": "Code w7"}, {"name": "Design w10"}, {"name": "Code w10"}]}
+notes: >
+  A hint may name the JUNCTION TABLE of a many-to-many relationship:
+  `tasks!users_tasks` embeds `tasks` through `users_tasks`. This is the
+  fourth and last hint shape `findRel` accepts for an ordinary
+  relationship, after the constraint name, the origin-side column and the
+  foreign-side column (Plan.hs:718-721): `matchJunction hnt relCardinality`
+  on the cited line, which compares the hint with `qiName junTable`
+  (Plan.hs:672) and applies to M2M relationships only. The request is the
+  one upstream's own source comment gives for the branch (Plan.hs:722).
+
+  The response is what the hint-less `tasks(name)` returns, the embed keyed
+  by the TARGET name, not the junction's. That equality is the point: a
+  junction-table name is neither a foreign key name nor a column of either
+  end, so an implementer that resolves hints only against constraints and
+  columns answers this request with 1124's PGRST200 "using the hint
+  'users_tasks'" instead of a 200.
+
+  DERIVED FROM SOURCE: upstream's it-block for this branch, "can specify
+  the junction of an m2m relationship" (EmbedDisambiguationSpec.hs:326),
+  runs against `sites`/`big_projects`, which this suite's fixtures carry
+  with no rows (1125 uses them for the ambiguity error only), so its
+  expectation cannot be transcribed. The body here was read off a live run
+  of the pinned v16.6 binary. Contrast 1127, which reaches the same
+  junction by embedding `users_tasks` itself and spreading its `tasks`.
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Plan.hs#L723

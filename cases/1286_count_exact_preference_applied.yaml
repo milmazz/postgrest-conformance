@@ -17,7 +17,7 @@ notes: >
   `Prefer: count=exact` is echoed back as `Preference-Applied: count=exact` on
   a plain read, not only on mutations. responsePreferences masks
   resolution/representation/missing/max-affected per plan but passes
-  preferCount through unfiltered for EVERY plan (Response.hs:302), and the
+  preferCount through unfiltered for EVERY plan (Response.hs:301), and the
   WrappedReadPlan branch of actionResponse appends
   `prefAppliedHeader $ responsePreferences plan ctxApiRequest` to its headers
   (Response.hs:68); prefAppliedHeader serializes `toHeaderValue <$>
@@ -29,4 +29,4 @@ notes: >
   produces no Preference-Applied header at all. Verified against a freshly
   loaded bier_test: pagination.items exposes only `id` and holds ids 1..15, so
   `id=eq.1` matches exactly one row.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/Response.hs#L68
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Response.hs#L68

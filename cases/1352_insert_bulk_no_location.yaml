@@ -20,4 +20,4 @@ notes: >-
   b); the Location-absent assertion holds there for the additional reason that
   the relation has no primary key (InsertSpec.hs#L262-L273, the single-object
   no-pk it-block).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/InsertSpec.hs#L322
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/InsertSpec.hs#L322

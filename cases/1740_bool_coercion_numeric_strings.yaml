@@ -23,4 +23,4 @@ notes: >
   expected dump is configs/expected/boolean-numeric.config
   (db-channel-enabled = true, db-prepared-statements = false,
   jwt-secret-is-base64 = true).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/io/configs/boolean-numeric.config#L2
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/io/configs/boolean-numeric.config#L2

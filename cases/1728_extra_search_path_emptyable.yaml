@@ -12,4 +12,4 @@ expect:
   dump_contains:
     - 'db-extra-search-path = ""'
 notes: "db-extra-search-path is emptyable: an empty string yields an empty list (not the default ['public']). Source Config.hs splitOnCommasEmptyable (#L550-L551) reached via optStringEmptyable (#L486-L487)."
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/Config.hs#L550
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Config.hs#L550

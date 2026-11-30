@@ -12,4 +12,4 @@ expect:
     Preference-Applied: "handling=strict, max-affected=10"
   body_exact: null
 notes: "Within the max-affected limit -> 204 and the preference echoed in Preference-Applied. Mirrors Preferences/MaxAffectedSpec.hs:24-32."
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/Preferences/MaxAffectedSpec.hs#L24
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/Preferences/MaxAffectedSpec.hs#L24

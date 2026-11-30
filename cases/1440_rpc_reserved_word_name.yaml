@@ -18,7 +18,7 @@ notes: >
   both v16.0 additions, but the behavior is not: the fix it guards shipped in
   14.1 ("Fix db-pre-config function failing when function names are pg reserved
   words",
-  https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/CHANGELOG.md#L255),
+  https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/CHANGELOG.md#L271),
   before the previous v14.12 pin. Upstream runs the
   block under `withConfig baseCfg { configDbPreConfig = Just $
   QualifiedIdentifier "test" "true" }`, so it exercises db-pre-config quoting as
@@ -35,4 +35,4 @@ notes: >
   still succeeds because it performs no write (contrast case 1427). The
   `schema: test` label matches upstream, which runs this against the default
   schema; the function ships in spec/conformance/fixtures/rpc.delta.sql.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RpcSpec.hs#L1700
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RpcSpec.hs#L1700

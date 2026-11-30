@@ -22,4 +22,4 @@ notes: >-
   test_config.py:test_deprecated_role_claim_key over deprecatedroleclaims
   (`^==` entry); upstream asserts the status only. The parse side of all five
   operators is pinned by 11702-11706.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/io/fixtures/fixtures.yaml#L241
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/io/fixtures/fixtures.yaml#L241

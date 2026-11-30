@@ -1,0 +1,31 @@
+id: 1588
+feature: headers/prefer/handling-strict-after-query-parse
+request:
+  method: GET
+  path: /items?select=id(
+  headers:
+    Accept: application/json
+    Prefer: "handling=strict, anything"
+schema: headers
+expect:
+  status: 400
+  headers:
+    Content-Type: application/json; charset=utf-8
+    Proxy-Status: "PostgREST; error=PGRST100"
+  body_jsonpath:
+    - { path: "$.code", equals: PGRST100 }
+notes: >
+  The upper bound on 1585-1587's hoist: the strict-preference guard runs AFTER
+  the query string is parsed. In `userApiRequest` the cited line
+  (`QueryParams.parse`) precedes the guard at L117, and both fail with a 400,
+  so a request carrying a malformed `select` AND an invalid strict preference
+  answers PGRST100 — the parse error — not PGRST122. Only the code is
+  asserted: the PGRST100 message for this input is the select parser's own
+  text, which this case does not mean to pin.
+
+  Unlike 1585-1587 this order is the same on v16.4, where the parse also
+  preceded planning. It is recorded because the v16.5 move makes the guard's
+  position a choice an implementer now has to make: "validate preferences
+  first, they are only headers" is the natural reading of 1585 and it fails
+  here. DERIVED FROM SOURCE.
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/ApiRequest.hs#L111

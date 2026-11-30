@@ -15,4 +15,4 @@ expect:
     Content-Profile: v2
   body_exact: [{ "id": 0, "parent": { "id": 3, "name": "parent v2-3" } }]
 notes: "Content-Profile: v2 targets schema v2 on a write; echoed in Content-Profile. Mirrors the exact it-block at MultipleSchemaSpec.hs:133-142 (\"succeeds inserting on the v2 schema and returning its parent\")."
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/MultipleSchemaSpec.hs#L133
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/MultipleSchemaSpec.hs#L133

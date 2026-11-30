@@ -15,4 +15,4 @@ expect:
     code: "PGRST100"
     hint: null
 notes: "gives a meaningful error on bad syntax -> PGRST100 (JsonOperatorSpec.hs:344)"
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/JsonOperatorSpec.hs#L344
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/JsonOperatorSpec.hs#L344

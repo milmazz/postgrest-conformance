@@ -1,0 +1,15 @@
+#!/bin/sh
+# Handed to `oracle run -bin` inside the suite container (see run-suite.sh).
+# Gives every PostgREST process its own HPCTIXFILE, then exec's the real
+# binary: with exec, SIGTERM from the oracle's instance.Stop reaches PostgREST
+# itself and the RTS writes the tix on clean exit. Without it the wrapper
+# eats the signal and no tix file is ever written.
+#
+# LC_ALL: the oracle passes children only PGRST_* and PATH, and this glibc
+# build honors the locale — with none set it falls back to ASCII stdio and
+# crashes while logging the non-ASCII schema name. (The static musl release
+# binary defaults to UTF-8, which is why the ordinary suite run never sees
+# this.) Paths are the container's: the repo is mounted at /repo.
+export HPCTIXFILE="/repo/scratch/coverage/tix/postgrest-$$-$(date +%s%N).tix"
+export LC_ALL=C.UTF-8
+exec /repo/scratch/coverage/postgrest/covbin/postgrest "$@"

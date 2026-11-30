@@ -28,4 +28,4 @@ notes: >
   function. The DEFAULT half of the upstream assertion (`b` present in
   properties but absent from required) has no fixture and is recorded as a gap
   in openapi.yaml.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/Response/OpenAPI.hs#L175
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Response/OpenAPI.hs#L175

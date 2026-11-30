@@ -19,4 +19,4 @@ expect:
 notes: >
   Aggregate output alias plus result cast: total_charged:invoice_total.sum()::text
   (AggregateFunctionsSpec.hs:79; alias form documented at L70).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L79
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L79

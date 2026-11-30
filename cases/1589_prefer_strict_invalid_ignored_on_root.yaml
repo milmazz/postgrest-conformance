@@ -1,0 +1,27 @@
+id: 1589
+feature: headers/prefer/handling-strict-not-applied-to-root
+request:
+  method: GET
+  path: /
+  headers:
+    Prefer: "handling=strict, anything"
+schema: headers
+expect:
+  status: 200
+  headers:
+    Content-Type: application/openapi+json; charset=utf-8
+notes: >
+  The root endpoint does not apply preferences at all: `ActDb ActSchemaRead{}
+  -> pure () -- root doesn't apply preferences`, the cited line, is matched
+  BEFORE the general `ActDb _` arm that carries the strict guard. So
+  `handling=strict` with an invalid preference is not an error on `/`; the
+  OpenAPI document is served as usual (status and media type asserted; the
+  document itself is the openapi area's business).
+
+  The exemption is as old as the guard — before v16.5 the check sat only in
+  the read, mutate and call plan builders, and the root's `inspectPlan` never
+  had one — but v16.5 is where it became an explicit branch that a
+  re-implementation of the hoisted guard has to reproduce. An implementer who
+  reads 1585 as "strict + invalid preference is always 400" breaks this case.
+  DERIVED FROM SOURCE.
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/ApiRequest.hs#L115

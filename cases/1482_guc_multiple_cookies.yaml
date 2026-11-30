@@ -13,4 +13,4 @@ expect:
   status: 200
   body_exact: "anothervalue"
 notes: "Multiple cookies parsed into request.cookies."
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RpcSpec.hs#L1019
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RpcSpec.hs#L1019

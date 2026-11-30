@@ -18,4 +18,4 @@ expect:
   headers_absent: [Content-Type]
   body_exact: ""
 notes: "return=headers-only yields 201, empty body, and a Location header pointing at the created row by PK. Mirrors InsertSpec.hs:155."
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/InsertSpec.hs#L155
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/InsertSpec.hs#L155

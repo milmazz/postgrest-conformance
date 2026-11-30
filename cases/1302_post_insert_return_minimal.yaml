@@ -15,4 +15,4 @@ expect:
   headers_absent: [Content-Type]
   body_exact: ""
 notes: "return=minimal yields 201, empty body, no Content-Type, and &select is ignored. Mirrors InsertSpec.hs:69."
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/InsertSpec.hs#L69
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/InsertSpec.hs#L69

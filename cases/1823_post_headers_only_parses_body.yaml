@@ -31,4 +31,4 @@ notes: >
   (upstream comment at InsertSpec.hs#L962-L963). A successful 201 with
   return=headers-only therefore proves the write-side casts were installed.
   Location is keyed on the PK of the inserted row.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/InsertSpec.hs#L961
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/InsertSpec.hs#L961

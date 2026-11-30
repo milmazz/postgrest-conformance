@@ -12,4 +12,4 @@ expect:
     Content-Range: "*/*"
   headers_absent: [Content-Type, Content-Length]
 notes: "Empty object body makes no updates -> 204 with Content-Range */*."
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/UpdateSpec.hs#L282
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/UpdateSpec.hs#L282

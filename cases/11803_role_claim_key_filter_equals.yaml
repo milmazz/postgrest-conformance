@@ -18,4 +18,4 @@ notes: >-
   `realm_access.roles` shape). When a filter matches several nodes PostgREST
   takes the first (`evaluateJSPath ... V.!? 0`, Config/JSPath.hs#L49).
   Upstream asserts the status only.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/io/fixtures/fixtures.yaml#L155
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/io/fixtures/fixtures.yaml#L155

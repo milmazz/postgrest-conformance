@@ -26,4 +26,4 @@ notes: >
   child_entity 1 and grandchild 5 off child_entity 2, and both those children
   belong to entity 1, so entity 1 is the only survivor. Entity 2's children
   (3 and 6) own no grandchild at all, and entities 3/4 own no children.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/EmbedInnerJoinSpec.hs#L173
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/EmbedInnerJoinSpec.hs#L173

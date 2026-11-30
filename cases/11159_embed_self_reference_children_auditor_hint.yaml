@@ -1,0 +1,22 @@
+id: 11159
+feature: select/embed/self-reference-children-by-second-fk-hint
+request:
+  method: GET
+  path: /organizations?select=id,name,auditees:organizations!auditor(id,name)&id=eq.2
+  headers: { Accept: application/json }
+schema: test
+expect:
+  status: 200
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body_exact:
+    - {"id":2,"name":"Auditor Org","auditees":[{"id": 3, "name": "Acme"}, {"id": 4, "name": "Umbrella"}]}
+notes: >
+  The second self-referencing FK of the same table: `organizations!auditor`
+  from organization 2, auditor of 3 and 4 and referee of nobody. Mirrors the
+  second request of "embeds children" (EmbedDisambiguationSpec.hs:462, request
+  at L479; cited line). Paired with 11158 it pins that the hint SELECTS
+  between the two one-to-many self-relationships — each request returns its
+  two children only if its own column was used, and an empty array if the
+  other one was.
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/EmbedDisambiguationSpec.hs#L479

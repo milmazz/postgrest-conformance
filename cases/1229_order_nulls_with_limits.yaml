@@ -29,4 +29,4 @@ notes: >
   rows are neither ordered nor limited, so they come back in the relation's
   natural order, and the embedded limits leave the top-level Content-Range at
   the top-level window '0-0/*'.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RangeSpec.hs#L278
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RangeSpec.hs#L278

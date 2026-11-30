@@ -25,4 +25,4 @@ notes: >
   are upstream's, re-verified against a loaded bier_test. Mirrors the exact
   it-block at Preferences/TimezoneSpec.hs:88-98 ("should change with negative
   offset").
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/Preferences/TimezoneSpec.hs#L88
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/Preferences/TimezoneSpec.hs#L88

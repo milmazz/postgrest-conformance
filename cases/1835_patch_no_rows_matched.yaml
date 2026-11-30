@@ -30,4 +30,4 @@ notes: >
   value. Upstream asserts the status and nothing else (`shouldRespondWith` 200 at
   UpdateSpec.hs#L867), so this case does the same; the response body is not
   pinned.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/UpdateSpec.hs#L861
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/UpdateSpec.hs#L861

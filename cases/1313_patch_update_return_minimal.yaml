@@ -24,6 +24,6 @@ notes: >-
   "ignores ?select= when return not set or return=minimal"
   (UpdateSpec.hs#L251-L265), which issues the same PATCH /items?id=eq.1&select=id
   with Prefer: return=minimal. Mechanically this is the `Just None` arm of the
-  MutationUpdate dispatch (Response.hs#L143), whose header list is
-  [contentRangeHeader, prefHeader] only (Response.hs#L137).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/UpdateSpec.hs#L251
+  MutationUpdate dispatch (Response.hs#L142), whose header list is
+  [contentRangeHeader, prefHeader] only (Response.hs#L136).
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/UpdateSpec.hs#L251

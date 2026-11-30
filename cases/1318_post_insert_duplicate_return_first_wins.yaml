@@ -31,6 +31,6 @@ notes: >-
   "tx=commit, tx=rollback")]` => Just Commit (Preferences.hs#L99-L102), and the
   same across separate headers for resolution (Preferences.hs#L104-L112). The
   resulting response is the None arm of the MutationCreate dispatch — 201, empty
-  body, no Content-Type, Content-Length 0 (Response.hs#L122, #L126) — echoing
+  body, no Content-Type, Content-Length 0 (Response.hs#L121, #L125) — echoing
   only the winning token (Preferences.hs#L227).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/ApiRequest/Preferences.hs#L101
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/ApiRequest/Preferences.hs#L101

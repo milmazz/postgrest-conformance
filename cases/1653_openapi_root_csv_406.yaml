@@ -8,4 +8,4 @@ schema: test
 expect:
   status: 406
 notes: "Unsupported media type (text/csv) at root is 406. Mirrors OpenApiSpec.hs:41-47"
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/OpenApi/OpenApiSpec.hs#L41
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/OpenApi/OpenApiSpec.hs#L41

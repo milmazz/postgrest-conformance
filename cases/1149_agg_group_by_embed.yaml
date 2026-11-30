@@ -28,4 +28,4 @@ notes: >
   300/1200/3200/4100 for projects Windows 7 / Windows 10 / IOS / OSX. Requires
   db-aggregates-enabled = true (see the harness_exposure gap in
   spec/select.yaml).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L97
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L97

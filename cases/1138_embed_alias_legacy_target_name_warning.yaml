@@ -20,8 +20,8 @@ notes: >
   carries a deprecation `Warning` header (QuerySpec.hs:1339, "filters, orders
   and limits aliased embeded entities using the target name"). The header value
   is `299 <product-version> "<msg> Update `<relName>` to `<alias>` in query
-  string filters, orders or limits."` (App.hs warningHeaders, v16.0 L286-L293);
+  string filters, orders or limits."` (App.hs warningHeaders, v16.0 L291-L298);
   upstream builds the version token as "PostgRESTv" <> prettyVersion, so the
   case matches it as an opaque token rather than pinning PostgREST's own
   version string.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L1339
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L1339

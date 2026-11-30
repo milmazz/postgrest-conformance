@@ -1,0 +1,25 @@
+id: 11151
+feature: select/spread/many-to-many-nested-non-spread-many-to-one
+request:
+  method: GET
+  path: /operators?select=operator:name,...processes(process:name,process_categories(name))&order=name&processes.order=name
+  headers: { Accept: application/json }
+schema: test
+expect:
+  status: 200
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body_exact:
+    - {"operator":"Alfred","process":["Process C2", "Process XX"],"process_categories":[{"name": "Mass"}, {"name": "Mass"}]}
+    - {"operator":"Anne","process":["Process A1", "Process A2", "Process B2"],"process_categories":[{"name": "Batch"}, {"name": "Mass"}, {"name": "Batch"}]}
+    - {"operator":"Jeff","process":["Process A2", "Process B1", "Process B2", "Process C2"],"process_categories":[{"name": "Mass"}, {"name": "Batch"}, {"name": "Batch"}, {"name": "Mass"}]}
+    - {"operator":"Liz","process":[],"process_categories":[]}
+    - {"operator":"Louis","process":["Process A1", "Process A2"],"process_categories":[{"name": "Batch"}, {"name": "Mass"}]}
+notes: >
+  11147 over a MANY-TO-MANY spread: `operators` reaches `processes` through
+  the `process_operator` junction, and the non-spread to-one
+  `process_categories` nested in that spread is still aggregated into an array
+  of objects, one per joined process. Mirrors "should show a nested non-spread
+  many-to-one relationship as an array of objects" (SpreadQueriesSpec.hs:470,
+  request at L471). Liz, who operates nothing, gets [] for both keys.
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L470

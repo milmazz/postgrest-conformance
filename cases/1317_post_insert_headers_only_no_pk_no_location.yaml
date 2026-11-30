@@ -26,12 +26,12 @@ notes: >-
   coalesce at #L66). With no PK columns, locationF's filter degenerates to
   `WHERE json_data.key IN ('')`, which matches nothing, so array_agg returns
   NULL (SqlFragment.hs#L257-L268) and the coalesce falls through to
-  noLocationF = array[]::text[] (SqlFragment.hs#L127-L128); Response.hs#L100-L102
+  noLocationF = array[]::text[] (SqlFragment.hs#L127-L128); Response.hs#L99-L101
   then emits no header for the empty rsLocation. DERIVED FROM SOURCE: v16.0 has
   no PK-less + headers-only it-block — the /no_pk blocks at
   InsertSpec.hs#L262-L308 use either no Prefer or return=representation
   (case 1316). The Preference-Applied echo follows responsePreferences passing
-  preferRepresentation through for any MutateReadPlan{} (Response.hs#L288-L290),
+  preferRepresentation through for any MutateReadPlan{} (Response.hs#L287-L289),
   prefAppliedHeader (Preferences.hs#L186) and
   toHeaderValue HeadersOnly = "return=headers-only" (Preferences.hs#L228).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/Query/Statements.hs#L66
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Query/Statements.hs#L66

@@ -30,4 +30,4 @@ notes: >-
   Mirroring upstream, the payload carries no `role`: claim validation runs
   before role extraction (Auth/Jwt.hs#L118), so the anon fallback is never
   reached.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/ErrorSpec.hs#L160
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/ErrorSpec.hs#L160

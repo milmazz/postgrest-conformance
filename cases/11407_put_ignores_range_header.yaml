@@ -19,4 +19,4 @@ notes: >-
   ("ignores the Range header"), which PUTs Java with ("Range", "1-1") and still
   gets back the single updated row. The seeded `tiobe_pls` already contains
   Java, so this is the update (200) leg, as in case 1382.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/UpsertSpec.hs#L600
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/UpsertSpec.hs#L600

@@ -23,4 +23,4 @@ notes: >-
   requested representation is exactly HeadersOnly (Statements.hs#L63-L75), so
   return=representation never produces one regardless of the selected columns.
   Mirrors InsertSpec.hs:138.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/InsertSpec.hs#L138
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/InsertSpec.hs#L138

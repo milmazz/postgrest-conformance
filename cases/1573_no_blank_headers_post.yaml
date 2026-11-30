@@ -32,7 +32,7 @@ notes: >
   POST outcome (see cases 1561/1563) and are asserted here as well.
   CONFIG PRECONDITION: upstream runs this it-block under `baseCfg`, whose
   `configServerTraceHeader = Nothing` (SpecHelper.hs#L180,
-  https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/SpecHelper.hs#L180)
+  https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/SpecHelper.hs#L180)
   means NO trace header is configured. On an instance that DOES configure one
   (e.g. the shared instance's `server-trace-header: X-Request-Id`), PostgREST
   echoes a literal blank `X-Request-Id: ` response header whenever the request
@@ -41,4 +41,4 @@ notes: >
   to Nothing by `optString`, Config.hs#L484 — the same pattern case 1763 uses)
   so the case runs on a variant instance reproducing upstream's actual
   test-config context.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RpcSpec.hs#L1248
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RpcSpec.hs#L1248

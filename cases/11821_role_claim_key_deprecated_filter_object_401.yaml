@@ -21,4 +21,4 @@ notes: >-
   over the last deprecatedroleclaims entry, whose fixture comment reads
   "fails because it compares an object with a string"; upstream asserts the
   status only.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/io/fixtures/fixtures.yaml#L262
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/io/fixtures/fixtures.yaml#L262

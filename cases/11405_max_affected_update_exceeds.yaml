@@ -18,4 +18,4 @@ notes: >-
   ("The query affects 1 rows"). Mirrors
   Preferences/MaxAffectedSpec.hs#L35-L42 ("should fail if items updated more
   than 0"), including its single-element-array PATCH payload.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/Preferences/MaxAffectedSpec.hs#L36
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/Preferences/MaxAffectedSpec.hs#L36

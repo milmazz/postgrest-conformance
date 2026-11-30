@@ -16,11 +16,11 @@ expect:
     message: "column factories_processes_1.process_costs does not exist"
 notes: >
   An EMPTY EMBED nested inside a spread does not "contribute nothing" — it
-  is a 400. `generateSpreadSelectFields` (Plan.hs:757) folds every nested
+  is a 400. `generateSpreadSelectFields` (Plan.hs:754) folds every nested
   relation into the spread's projection via `relSelectToSpread`, and its
-  `JsonEmbed` branch (L716) emits one `SpreadSelectField` named after the
+  `JsonEmbed` branch (L766) emits one `SpreadSelectField` named after the
   embed unconditionally — it never consults the `rsEmptyEmbed` flag that
-  L693/L697 computes for the non-spread path. The generated SQL therefore
+  L743/L747 computes for the non-spread path. The generated SQL therefore
   selects `"factories_processes_1"."process_costs"` from a subquery that
   projects no such column, and PostgreSQL raises 42703. The alias is
   PostgREST's deterministic `<parent>_<relation>_<depth>` aggregate alias:
@@ -37,9 +37,9 @@ notes: >
   `empty spreads embeds` context (L602, `it` at L603) has three gets and
   none nests an empty embed inside a spread — L611's
   `...child_entities(parent_name:name,...entities())` nests an empty
-  *spread*, which is the other branch (L718, cased as 11140). With no
+  *spread*, which is the other branch (L768, cased as 11140). With no
   it-block to transcribe, this case anchors the Plan.hs line that produces
   the behavior, and its body was read off a live run of the pinned v16.0
   binary against this suite's fixtures rather than off an upstream
   assertion.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/Plan.hs#L769
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Plan.hs#L766

@@ -18,4 +18,4 @@ notes: >-
   is in the future, i.e. when `now + 30s < iat`
   (Auth/Jwt.hs#L66, #L70, #L75). The 30s allowance is PostgREST's clock skew
   tolerance.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Auth/AuthSpec.hs#L91
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Auth/AuthSpec.hs#L91

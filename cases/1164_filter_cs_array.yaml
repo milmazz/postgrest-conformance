@@ -16,4 +16,4 @@ notes: >
   "can handle array operators" (arr=cs.{1,2}&select=id sub-assertion at L179).
   This is a different test from "can handle cs and cd"
   (or=(arr.cs.{1,2,3},arr.cd.{1})) which lives at L124-125.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/AndOrParamsSpec.hs#L179
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/AndOrParamsSpec.hs#L179

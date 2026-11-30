@@ -138,8 +138,10 @@ new behavior *and* a thin area.
 
 **b. HPC expression coverage (expensive, on demand).** Which PostgREST
 expressions the suite actually executes. Not part of the scheduled run: it
-needs an instrumented build of PostgREST from source. Procedure and its
-hazards: [`references/hpc-measurement.md`](references/hpc-measurement.md).
+needs an instrumented build of PostgREST from source. One command once the
+fixture database exists — `tools/coverage/measure.sh` — and it rebuilds the
+binary whenever `PIN` moves. Procedure and its hazards:
+[`references/hpc-measurement.md`](references/hpc-measurement.md).
 
 When HPC has not been re-run at the new pin, **say so in the report** and mark
 the HPC-derived rows with the pin they were measured at. Stale HPC numbers

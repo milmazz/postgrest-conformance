@@ -27,4 +27,4 @@ notes: >-
   shape has no relative-time primitive, so the 30s skew boundary itself is not
   pinned -- see the `needed_assertion: relative-time claim values` gap in
   spec/auth.yaml.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/ErrorSpec.hs#L175
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/ErrorSpec.hs#L175

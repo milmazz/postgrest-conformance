@@ -21,12 +21,12 @@ notes: >
   my_json json, OUT num int, OUT str text)` has ZERO input arguments —
   pg_proc.proargtypes is empty for it, and the routines query keeps only
   input arguments (`WHERE type IS NOT NULL -- only input arguments`,
-  https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/SchemaCache.hs#L473).
+  https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/SchemaCache.hs#L473).
   So `pdParams pd == []` and makeProcSchema's `properties .~ fromList []`
-  (https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/Response/OpenAPI.hs#L174)
+  (https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Response/OpenAPI.hs#L174)
   leaves the field at its aeson default (an empty map), exactly as
   `required .~ []`
-  (https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/Response/OpenAPI.hs#L175)
+  (https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Response/OpenAPI.hs#L175)
   leaves that one at its default (an empty list). The swagger2 encoder DROPS
   every field still equal to its default (`| Just x == def = rest` in
   Data/Swagger/Internal/AesonUtils.hs), so neither key is emitted.
@@ -34,10 +34,10 @@ notes: >
   whole-schema equality above is safe to assert: the `a_json` column schema is
   asserted to equal EXACTLY `{"format":"json"}` with no `properties`/`required`
   and no `type`
-  (https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/OpenApi/OpenApiSpec.hs#L530
+  (https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/OpenApi/OpenApiSpec.hs#L530
   , the aesonQQ literal running to #L542), and the `child_entities_view`
   definition is asserted as a whole object with no `required` key at all
-  (https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/OpenApi/OpenApiSpec.hs#L192
+  (https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/OpenApi/OpenApiSpec.hs#L192
   , running to #L222). `type: object` IS emitted because makeProcSchema sets it
   explicitly with `?~` (OpenAPI.hs#L173), and `description` is absent because
   the fixture carries no COMMENT on the function.
@@ -53,4 +53,4 @@ notes: >
   #L1259. It carries no explicit GRANT and therefore relies on PostgreSQL's
   default PUBLIC EXECUTE to be visible under the default openapi-mode
   (follow-privileges) to the anonymous role.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/OpenApi/OpenApiSpec.hs#L1046
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/OpenApi/OpenApiSpec.hs#L1046

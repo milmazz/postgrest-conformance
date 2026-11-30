@@ -23,4 +23,4 @@ notes: >
   {{11,12,13},{14,15,16},{17,18,19}}); verified live against bier_test. Upstream
   sends no `order=` and no case mutates test.arrays, so physical order (0 then
   1) is stable.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/JsonOperatorSpec.hs#L184
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/JsonOperatorSpec.hs#L184

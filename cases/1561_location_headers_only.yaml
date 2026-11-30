@@ -22,4 +22,4 @@ notes: >
   it-block at InsertSpec.hs:155-170 ("should not throw and return location
   header when selecting without PK", assertions at L162-L168) inside the
   "requesting headers only representation" context (L154).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/InsertSpec.hs#L155
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/InsertSpec.hs#L155

@@ -21,7 +21,7 @@ notes: >
   * POST 201 "Created", PATCH 204 "No Content", DELETE 204 "No Content" ARE
     asserted upstream, inside the "includes definitions to tables"/child-entities
     block: `postResponse shouldBe Just "Created"`
-    (https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/OpenApi/OpenApiSpec.hs#L127),
+    (https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/OpenApi/OpenApiSpec.hs#L127),
     `patchResponse shouldBe Just "No Content"` (#L129) and
     `deleteResponse shouldBe Just "No Content"` (#L131), reading the lenses
     bound at #L82-L84.
@@ -32,13 +32,13 @@ notes: >
     `description` — that is case 1663's assertion, not this one. Both values
     are therefore cited to the generator that emits them:
     `& at 206 ?~ "Partial Content"`
-    (https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/Response/OpenAPI.hs#L403)
+    (https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Response/OpenAPI.hs#L396)
     and `& at 200 ?~ Inline ((mempty :: Response) & description .~ "OK" ...)`
-    (#L404-L407). PostgREST source is ground truth in its own right, so the
+    (#L397-L400). PostgREST source is ground truth in its own right, so the
     values stay cased; only the citation changes.
   The same function emits the writable-table arms this case reads:
-  `at 201 ?~ "Created"` (OpenAPI.hs#L418), `at 204 ?~ "No Content"` for PATCH
-  (#L422) and for DELETE (#L426), and the post/patch/delete path items exist
+  `at 201 ?~ "Created"` (OpenAPI.hs#L411), `at 204 ?~ "No Content"` for PATCH
+  (#L415) and for DELETE (#L419), and the post/patch/delete path items exist
   only because `tableInsertable || tableUpdatable || tableDeletable` holds for
-  test.child_entities (OpenAPI.hs#L388).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/Response/OpenAPI.hs#L403
+  test.child_entities (OpenAPI.hs#L381).
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Response/OpenAPI.hs#L396

@@ -38,4 +38,4 @@ notes: >-
   (#L651-L668, tasks.name=ilike.code* + tasks.project.name=like.*10, nulling one
   nested parent) is left uncased: embed-level filtering is owned by the
   select/filters bands, not by this one.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/UpdateSpec.hs#L631
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/UpdateSpec.hs#L631

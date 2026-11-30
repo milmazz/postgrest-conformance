@@ -15,4 +15,4 @@ notes: >-
   The PGRST114 restriction covers `offset` as well as `limit` (case 1383): both
   produce the identical envelope. Mirrors UpsertSpec.hs#L394-L399
   ("fails if offset is specified").
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/UpsertSpec.hs#L395
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/UpsertSpec.hs#L395

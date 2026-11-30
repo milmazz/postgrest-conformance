@@ -1,0 +1,51 @@
+id: 11160
+feature: select/embed/self-reference-table-target-ambiguous
+request:
+  method: GET
+  path: /organizations?select=id,organizations(id)
+  headers: { Accept: application/json }
+schema: test
+expect:
+  status: 300
+  headers:
+    Content-Type: application/json; charset=utf-8
+    Proxy-Status: "PostgREST; error=PGRST201"
+    Content-Length: "691"
+  body_exact:
+    code: "PGRST201"
+    message: "Could not embed because more than one relationship was found for 'organizations' and 'organizations'"
+    hint: "Try changing 'organizations' to one of the following: 'organizations!organizations_auditor_fkey', 'organizations!organizations_referee_fkey'. Find the desired relationship in the 'details' key."
+    details:
+      - cardinality: "one-to-many"
+        embedding: "organizations with organizations"
+        relationship: "organizations_auditor_fkey using organizations(id) and organizations(auditor)"
+      - cardinality: "one-to-many"
+        embedding: "organizations with organizations"
+        relationship: "organizations_referee_fkey using organizations(id) and organizations(referee)"
+notes: >
+  The remaining leg of the self-reference rules 11157-11159 pin. With NO
+  hint, naming the TABLE as the target of a self-relationship selects the
+  one-to-many side — "the O2M by using the table name in the target", the
+  cited line. `organizations` has two self-referencing foreign keys, so two
+  one-to-many relationships match and the request is ambiguous:
+  `findRel` answers `AmbiguousRelBetween` (Plan.hs:654), a 300 PGRST201.
+
+  What the body pins is WHICH relationships are candidates. Each self FK
+  contributes a many-to-one and a one-to-many relationship, four in all
+  between this one pair of tables, yet `details` lists exactly the two
+  one-to-many ones: the many-to-one sides are reachable only by column name
+  (11157) and are not offered. An implementer that treats a self-reference
+  like any other pair of tables reports four candidates, or resolves
+  `organizations(...)` to a parent object.
+
+  EXTRAPOLATION beyond upstream's own coverage: EmbedDisambiguationSpec.hs's
+  "two self reference foreign keys" context (L445) embeds parents by column
+  (L446) and children by hint (L462) and never sends the hint-less table
+  spelling; its single-FK sibling context (L387) does, against
+  `family_tree`, a relation this suite's fixtures do not carry. The body
+  was read off a live run of the pinned v16.6 binary; Content-Length 691 was
+  recounted against it. The hint's own suggestion is NOT a working request:
+  under a hint this branch matches the referencing COLUMN only
+  (Plan.hs:696-698), so `organizations!organizations_referee_fkey` does not
+  resolve while `organizations!referee` (11158) does.
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/Plan.hs#L690

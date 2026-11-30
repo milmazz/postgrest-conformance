@@ -19,4 +19,4 @@ notes: >
   same encoding incidentally inside a `not.fts` value; this case pins the
   operator itself. Mirrors QuerySpec.hs it "can use lexeme boolean
   operators(&=%26, |=%7C, !) in to_tsquery" (second assertion).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L213
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L213

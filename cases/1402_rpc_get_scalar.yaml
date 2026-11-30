@@ -20,4 +20,4 @@ notes: >
   200 — but this case sends no Prefer header, so the Prefer-less request shape is
   not itself asserted upstream. The `count=exact` leg of that same it-block IS
   asserted verbatim, by case 1403 (Content-Range 0-0/1).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RpcSpec.hs#L126
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RpcSpec.hs#L126

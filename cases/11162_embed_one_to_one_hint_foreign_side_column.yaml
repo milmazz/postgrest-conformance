@@ -1,0 +1,24 @@
+id: 11162
+feature: select/embed/one-to-one-hint-foreign-side-column
+request:
+  method: GET
+  path: /country?select=name,capital!country_id(name)
+  headers: { Accept: application/json }
+schema: test
+expect:
+  status: 200
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body_exact:
+    - {"name":"Afghanistan","capital":{"name": "Kabul"}}
+    - {"name":"Algeria","capital":{"name": "Algiers"}}
+notes: >
+  A hint may name the column on the FOREIGN side of the relationship:
+  `/country?select=name,capital!country_id(name)` — `country_id` is a column
+  of `capital`, the embedded table, not of `country`. `findRel` accepts it
+  through `matchFKRefSingleCol` (Plan.hs:721, O2O arm at :664). Mirrors the
+  second request of "works when using column as hint" (QuerySpec.hs:863,
+  request at L868; cited line). 1123's hint-free `client_id(...)` and the
+  `table!fk` hint of 1142 both name the origin's side of the key; this is the
+  only case in which the hint names a column the origin table does not have.
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L868

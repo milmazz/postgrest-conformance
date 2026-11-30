@@ -31,5 +31,5 @@ notes: >-
   ordering. Everything else is the ordinary Full arm of the MutationCreate
   dispatch: 201, the &select-shaped array body, Content-Type, and Content-Range
   "*/1" because count=exact makes the insert range base 1 0 report the total
-  (Response.hs#L109-L110, #L121).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/ApiRequest/Preferences.hs#L182
+  (Response.hs#L108-L109, #L120).
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/ApiRequest/Preferences.hs#L182

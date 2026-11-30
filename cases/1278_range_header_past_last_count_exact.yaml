@@ -26,7 +26,7 @@ notes: >
   Range-header route over an empty table. Mirrors RangeSpec.hs:586
   (rangeHdrsWithCount $ ByteRangeFromTo 100 199 = Range 100-199 plus
   'Prefer: count=exact', SpecHelper.hs:201). The status/details come from
-  Error.hs:110/206 and the '*/15' Content-Range from Response.hs:82, which
+  Error.hs:111/212 and the '*/15' Content-Range from Response.hs:81, which
   replaces the body of an otherwise normal response when the status is 416.
   Verified against a freshly loaded bier_test: pagination.items has 15 rows.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RangeSpec.hs#L586
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RangeSpec.hs#L586

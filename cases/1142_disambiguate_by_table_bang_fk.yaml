@@ -19,4 +19,4 @@ notes: >
   seed data matches the upstream fixture exactly here: clients 1..2,
   projects 1..5 (client_id 1,1,2,2,NULL), tasks 1..8 (project_id
   1,1,2,2,3,3,4,4), so client 1 owns projects 1 and 2 with tasks 1,2 and 3,4.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/EmbedDisambiguationSpec.hs#L251
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/EmbedDisambiguationSpec.hs#L251

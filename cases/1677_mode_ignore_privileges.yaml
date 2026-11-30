@@ -13,4 +13,4 @@ expect:
     - { path: "$.paths['/authors_only'].post.tags[0]", equals: "authors_only" }
     - { path: "$.paths['/rpc/privileged_hello'].post.tags[0]", equals: "(rpc) privileged_hello" }
 notes: "openapi-mode=ignore-privileges includes privileged table/function even for anonymous. Mirrors IgnorePrivOpenApiSpec.hs:41-51, 73-79"
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/OpenApi/IgnorePrivOpenApiSpec.hs#L41
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/OpenApi/IgnorePrivOpenApiSpec.hs#L41

@@ -14,4 +14,4 @@ expect:
     details: "Invalid preferences: anything"
     hint: null
 notes: "handling=strict with an unknown preference -> 400 PGRST122. Mirrors Preferences/HandlingSpec.hs:15-18."
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/Preferences/HandlingSpec.hs#L15
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/Preferences/HandlingSpec.hs#L15

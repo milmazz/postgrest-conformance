@@ -27,7 +27,7 @@ expect:
 notes: >
   Upstream runs this it-block under plain `baseCfg`, whose
   `configServerCorsAllowedOrigins = []`
-  (https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/SpecHelper.hs#L176),
+  (https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/SpecHelper.hs#L176),
   so the case must declare `server-cors-allowed-origins: ""` explicitly — the
   "*" answer holds only for the empty origin list, not for a populated
   allowlist (which echoes the Origin and adds Allow-Credentials; see case 1702).
@@ -40,4 +40,4 @@ notes: >
   The `config` block above is not yet honoured by the frozen runner for HTTP
   cases — recorded in config.yaml under
   "needed_assertion: the runner must honour `config` on HTTP cases".
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/CorsSpec.hs#L14
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/CorsSpec.hs#L14

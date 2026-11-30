@@ -1,0 +1,25 @@
+id: 11154
+feature: select/spread/many-to-many-star-nested-to-one-star
+request:
+  method: GET
+  path: /operators?select=operator:name,...processes(*,...process_costs(*))&order=name&processes.order=name
+  headers: { Accept: application/json }
+schema: test
+expect:
+  status: 200
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body_exact:
+    - {"operator":"Alfred","id":[6, 7],"name":["Process C2", "Process XX"],"factory_id":[3, 3],"category_id":[2, 2],"process_id":[6, null],"cost":[70.00, null]}
+    - {"operator":"Anne","id":[1, 2, 4],"name":["Process A1", "Process A2", "Process B2"],"factory_id":[1, 1, 2],"category_id":[1, 2, 1],"process_id":[1, 2, 4],"cost":[150.00, 200.00, 70.00]}
+    - {"operator":"Jeff","id":[2, 3, 4, 6],"name":["Process A2", "Process B1", "Process B2", "Process C2"],"factory_id":[1, 2, 2, 3],"category_id":[2, 1, 1, 2],"process_id":[2, 3, 4, 6],"cost":[200.00, 180.00, 70.00, 70.00]}
+    - {"operator":"Liz","id":[],"name":[],"factory_id":[],"category_id":[],"process_id":[],"cost":[]}
+    - {"operator":"Louis","id":[1, 2],"name":["Process A1", "Process A2"],"factory_id":[1, 1],"category_id":[1, 2],"process_id":[1, 2],"cost":[150.00, 200.00]}
+notes: >
+  11150 over a MANY-TO-MANY spread: `*` on the m2m-spread `processes` plus `*`
+  on its nested to-one spread `process_costs`, all hoisted as parallel arrays.
+  Mirrors "should work when selecting all columns in a nested to-one resource"
+  (SpreadQueriesSpec.hs:506, request at L507). The junction's own columns do
+  NOT appear (only the target's and the nested spread's), and the cost-less
+  "Process XX" contributes `null` to `process_id` and `cost`.
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L506

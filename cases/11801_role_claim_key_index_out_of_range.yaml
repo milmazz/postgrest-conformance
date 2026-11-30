@@ -21,4 +21,4 @@ notes: >-
   the request ends in the 42501 -> 401 envelope of case 1450. Upstream asserts
   the status only; the exact envelope is already pinned by case 1450, so this
   case deliberately pins nothing beyond it.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/io/fixtures/fixtures.yaml#L143
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/io/fixtures/fixtures.yaml#L143

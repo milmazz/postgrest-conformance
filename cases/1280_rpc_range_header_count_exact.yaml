@@ -25,4 +25,4 @@ notes: >
   `SELECT * FROM items WHERE id > 2 AND id <= 4`, yielding ids 3 and 4 (total
   2); the window 1-1 returns id 4, so 1 + 1 - 1 = 1 < 2 and the status is 206
   (RangeQuery.hs:110).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RpcSpec.hs#L62
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RpcSpec.hs#L62

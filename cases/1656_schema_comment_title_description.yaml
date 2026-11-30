@@ -11,4 +11,4 @@ expect:
     - { path: "$.info.title", equals: "My API title" }
     - { path: "$.info.description", equals: "My API description\nthat spans\nmultiple lines" }
 notes: "Schema COMMENT: first line -> info.title, remainder (leading newlines stripped) -> info.description. Mirrors OpenApiSpec.hs:61-70"
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/OpenApi/OpenApiSpec.hs#L61
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/OpenApi/OpenApiSpec.hs#L61

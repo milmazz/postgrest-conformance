@@ -11,4 +11,4 @@ expect:
     Content-Type: application/json; charset=utf-8
   body_exact: [{"bar":"baz"}]
 notes: "obtains a json subfield two levels (string) via -> then ->> (JsonOperatorSpec.hs:36)"
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/JsonOperatorSpec.hs#L36
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/JsonOperatorSpec.hs#L36

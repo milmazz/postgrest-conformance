@@ -15,4 +15,4 @@ expect:
 notes: >
   orders by a field of a composite-type column using the `->` arrow:
   order=num->i.asc. Distinct grammar path from jsonb (arrow on a composite type).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/JsonOperatorSpec.hs#L287
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/JsonOperatorSpec.hs#L287

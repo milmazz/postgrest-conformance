@@ -26,4 +26,4 @@ notes: >
   projects/tasks one-to-many, which exists in bier_test (places/visits do not).
   Under the legacy resolution both filters would collapse onto whichever node
   `find` hit first.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L1945
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L1945

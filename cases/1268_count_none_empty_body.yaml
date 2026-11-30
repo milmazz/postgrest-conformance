@@ -28,4 +28,4 @@ notes: >
   preferCount stays Nothing, prefAppliedHeader has nothing to serialize
   (Preferences.hs:176-187) and the header is omitted. Upstream asserts only the
   Content-Range here; the absence is source-derived.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RangeSpec.hs#L202
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RangeSpec.hs#L202

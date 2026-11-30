@@ -21,4 +21,4 @@ notes: >
   parent's plain column. Requires db-aggregates-enabled=true
   (AggregateFunctionsSpec.hs:255, inside the context at L254; the second
   get, L264, asserts the aliased form).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L255
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/AggregateFunctionsSpec.hs#L255

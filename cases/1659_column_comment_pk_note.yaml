@@ -12,4 +12,4 @@ expect:
     - { path: "$.definitions.child_entities.properties.name.description", equals: "child_entities name comment. Can be longer than sixty-three characters long" }
     - { path: "$.definitions.child_entities.required[0]", equals: "id" }
 notes: "PK column appends Note/<pk/> after the column COMMENT; required lists NOT NULL cols. Mirrors OpenApiSpec.hs:157-190"
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/OpenApi/OpenApiSpec.hs#L157
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/OpenApi/OpenApiSpec.hs#L157

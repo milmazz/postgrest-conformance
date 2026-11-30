@@ -18,4 +18,4 @@ notes: >
   be confused with a filter-level negation (that is spelled `not.` before the
   operator token). Mirrors QuerySpec.hs it "can use boolean operators(and, or,
   -) in websearch_to_tsquery" (third assertion).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L248
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L248

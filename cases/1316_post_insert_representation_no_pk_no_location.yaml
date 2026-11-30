@@ -30,4 +30,4 @@ notes: >-
   table (a, b) mirrored into this area's schema as an auto-updatable view; the
   harness rolls every request back, so the write does not leak into the shared
   test.* fixtures other areas read.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/InsertSpec.hs#L275
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/InsertSpec.hs#L275

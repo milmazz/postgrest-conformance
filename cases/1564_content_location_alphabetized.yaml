@@ -11,4 +11,4 @@ expect:
     Content-Location: "/no_pk?a=eq.1&b=eq.1"
   body_exact: []
 notes: "Content-Location reorders filter params alphabetically (canonical form). Mirrors QuerySpec.hs:1428-1433."
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L1428
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L1428

@@ -15,4 +15,4 @@ notes: >
   response.status GUC overrides HTTP status (403) on RPC. Mirrors the it-block
   "can override the status on RPC" at RpcSpec.hs:1273-1278, inside the "GUC
   status override" context (L1272).
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/RpcSpec.hs#L1273
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/RpcSpec.hs#L1273

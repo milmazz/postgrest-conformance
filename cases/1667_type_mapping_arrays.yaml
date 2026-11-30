@@ -18,4 +18,4 @@ expect:
     - { path: "$.definitions.openapi_types.properties.a_json_arr", equals: { format: "json[]", type: "array", items: {} } }
     - { path: "$.definitions.openapi_types.properties.a_jsonb_arr", equals: { format: "jsonb[]", type: "array", items: {} } }
 notes: "Array types map to type:array with element-typed items; json[]/jsonb[] items are {}. Mirrors OpenApiSpec.hs:558-674"
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/OpenApi/OpenApiSpec.hs#L558
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/OpenApi/OpenApiSpec.hs#L558

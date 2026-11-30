@@ -1,5 +1,5 @@
 # Behavior model for the "domain_representations" feature area of PostgREST
-# v16.4 (upstream name: "Domain Representations", formerly "Data
+# v16.6 (upstream name: "Domain Representations", formerly "Data
 # representations").
 #
 # Scope: PostgreSQL DOMAIN types over a base type, plus the casts that register
@@ -16,7 +16,7 @@
 # the DEFAULT behaviour when no `<domain> AS json` cast exists (the base type's
 # plain JSON rendering, plus column-default-beats-domain-default).
 #
-# Every entry carries a `source` URL with a line anchor into PostgREST v16.4.
+# Every entry carries a `source` URL with a line anchor into PostgREST v16.6.
 # Behaviors that could not be traced to a real source line are recorded under
 # `gaps` (see end of file) and NOT modeled as claims.
 #
@@ -76,15 +76,15 @@
 #     DDL; neither is an implementation defect.
 #
 # Convention for `source_url`: raw.githubusercontent.com line anchors, pinned to
-# the v16.4 tag, matching the form mandated by spec/case.schema.json. Each #Lnn
+# the v16.6 tag, matching the form mandated by spec/case.schema.json. Each #Lnn
 # lands on the `it`/definition line of the upstream HSpec test or SQL fixture
 # that demonstrates the behavior; line numbers were re-derived directly from the
 # raw v16.0 files. To view in a browser, replace
-# `raw.githubusercontent.com/PostgREST/postgrest/v16.4/` with
-# `github.com/PostgREST/postgrest/blob/v16.4/`.
+# `raw.githubusercontent.com/PostgREST/postgrest/v16.6/` with
+# `github.com/PostgREST/postgrest/blob/v16.6/`.
 
 area: domain_representations
-version: v16.4
+version: v16.6
 fixture: spec/conformance/fixtures/domain_representations.sql
 schema: test
 
@@ -95,7 +95,7 @@ entries:
       A column whose type is a DOMAIN with a registered `CREATE CAST (<domain>
       AS json)` is serialized in GET responses by that cast. The `color` domain
       (integer) reads out as the formatted string "#RRGGBB".
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L1777
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L1777
     source_line: 1777
     cases: [1800]
 
@@ -104,7 +104,7 @@ entries:
       Distinct domain columns in the same row each apply their own
       representation cast independently (color -> "#RRGGBB", isodate ->
       timestamptz with trailing "Z").
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L1782
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L1782
     source_line: 1782
     cases: [1801]
 
@@ -113,7 +113,7 @@ entries:
       NULL handling is delegated to the cast function. A NULL `isodate`
       serializes as JSON null; a NULL `color` serializes as the empty string ""
       because its json cast maps NULL to to_json('').
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L1816
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L1816
     source_line: 1816
     cases: [1802]
 
@@ -122,7 +122,7 @@ entries:
       `select=*` formats every domain column via its representation cast:
       bytea_b64 -> unpadded base64 string, unixtz -> integer epoch seconds,
       monetary -> JSON string preserving scale.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L1822
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L1822
     source_line: 1822
     cases: [1803]
 
@@ -132,7 +132,7 @@ entries:
       formatted document as an explicit `select=*`: star expansion happens
       before the representation casts are installed, so every domain column is
       still formatted.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L1831
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L1831
     source_line: 1831
     cases: [1815]
 
@@ -140,7 +140,7 @@ entries:
     claim: >
       A renamed domain column (`select=clr:label_color`) still applies its
       representation cast; only the JSON key changes.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L1806
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L1806
     source_line: 1806
     cases: [1804]
 
@@ -150,7 +150,7 @@ entries:
       (`select=clr:label_color::text`) is applied on top of the representation:
       the formatted JSON string is itself re-serialized, yielding a quoted
       string like "\"#000000\"".
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L1811
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L1811
     source_line: 1811
     cases: [1805]
 
@@ -159,7 +159,7 @@ entries:
       Domain representations apply to view columns, including a computed view
       column whose expression is cast back to the domain
       (e.g. (label_color/2)::color renders as "#RRGGBB").
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L1796
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L1796
     source_line: 1796
     cases: [1806]
 
@@ -167,7 +167,7 @@ entries:
     claim: >
       Domain representations are applied to embedded (joined) resources, so a
       domain column read through a to-one embed is still formatted.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L1849
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L1849
     source_line: 1849
     cases: [1807]
 
@@ -176,7 +176,7 @@ entries:
       A star select INSIDE a to-one embed expands to the embedded relation's
       columns and applies each of their representation casts, exactly as a
       top-level star select does.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L1854
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L1854
     source_line: 1854
     cases: [1816]
 
@@ -187,7 +187,7 @@ entries:
       field, Postgres raises 42703 and PostgREST returns 400 with the standard
       {code, details, hint, message} envelope
       ("column datarep_todos.banana does not exist").
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L1787
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L1787
     source_line: 1787
     cases: [1819]
 
@@ -197,7 +197,7 @@ entries:
       When a `CREATE CAST (text AS <domain>)` is registered, query-string filter
       values are parsed with it before comparison. `label_color=eq.000100`
       matches the row whose color is the parsed value.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L1862
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L1862
     source_line: 1862
     cases: [1808]
 
@@ -206,7 +206,7 @@ entries:
       In the absence of a `text AS <domain>` cast (isodate has none), PostgREST
       does NOT fall back on the JSON parser for query-string filter values; the
       raw value reaches the base type and may error there.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L1867
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L1867
     source_line: 1867
     cases: [1809]
 
@@ -214,7 +214,7 @@ entries:
     claim: >
       The `text AS <domain>` parser is also applied to each value of an `in.(...)`
       predicate.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L1878
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L1878
     source_line: 1878
     cases: [1810]
 
@@ -223,7 +223,7 @@ entries:
       The `text AS <domain>` parser is applied to each value of a negated
       `not.in.(...)` predicate as well; rows whose domain column is NULL are
       excluded by the NOT IN comparison as usual.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L1886
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L1886
     source_line: 1886
     cases: [1817]
 
@@ -233,7 +233,7 @@ entries:
       relation (`<embed>.<domain column>=neq.<value>`); an excluded to-one embed
       collapses to null and a surviving one is still formatted by its
       representation cast.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L1893
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L1893
     source_line: 1893
     cases: [1818]
 
@@ -247,7 +247,7 @@ entries:
       not exist: ... color ~~* unknown"), which PostgREST surfaces as 404. The
       upstream test exists only to prove PostgREST neither panics nor injects
       inappropriate SQL.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L1900
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L1900
     source_line: 1900
     cases: [1821]
 
@@ -258,7 +258,7 @@ entries:
       returned: a `Prefer: return=headers-only` insert of "#001100" into a color
       column succeeds with 201 + Location, which it could not do if the value
       reached the integer base type unparsed.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/InsertSpec.hs#L961
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/InsertSpec.hs#L961
     source_line: 961
     cases: [1823]
 
@@ -267,7 +267,7 @@ entries:
       On POST with return=representation, JSON body values for domain columns
       are parsed via `CREATE CAST (json AS <domain>)`, and the returned columns
       are re-formatted via the `<domain> AS json` cast (round trip).
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/InsertSpec.hs#L980
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/InsertSpec.hs#L980
     source_line: 980
     cases: [1811]
 
@@ -277,7 +277,7 @@ entries:
       the JSON body and formats them back: color "#001100", isodate parsed and
       rendered with trailing Z, bytea_b64 padded on read-back, unixtz as epoch
       integer, monetary preserving its numeric string.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/InsertSpec.hs#L994
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/InsertSpec.hs#L994
     source_line: 994
     cases: [1812]
 
@@ -287,7 +287,7 @@ entries:
       columns fall back to their table DEFAULT (parsed/formatted accordingly),
       e.g. due_at defaults to the isodate '2018-01-01' rendered as
       "2018-01-01T00:00:00Z".
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/InsertSpec.hs#L1009
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/InsertSpec.hs#L1009
     source_line: 1009
     cases: [1813]
 
@@ -297,7 +297,7 @@ entries:
       fails with 400 PGRST204 ("Could not find the '<col>' column of '<relation>'
       in the schema cache") BEFORE any body value is parsed — an invalid
       domain value elsewhere in the body never surfaces and no row is written.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/InsertSpec.hs#L1023
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/InsertSpec.hs#L1023
     source_line: 1023
     cases: [1820]
 
@@ -316,9 +316,9 @@ entries:
       TWO-level mirror, domain_representations.datarep_todos_computed ->
       test.datarep_todos_computed -> test.datarep_todos, a depth upstream never
       exercises.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/InsertSpec.hs#L1035
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/InsertSpec.hs#L1035
     source_line: 855
-    source_view_keys: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/SchemaCache.hs#L891
+    source_view_keys: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/SchemaCache.hs#L891
     source_view_keys_line: 825
     cases: [1824]
 
@@ -327,7 +327,7 @@ entries:
       A POST through an updatable view with return=representation and an
       explicit ?select round-trips the domain value exactly as the table does:
       parsed by `json AS <domain>` in, re-formatted by `<domain> AS json` out.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/InsertSpec.hs#L1054
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/InsertSpec.hs#L1054
     source_line: 1054
     cases: [1825]
 
@@ -336,7 +336,7 @@ entries:
       The representation of an insert through a view includes the view's
       COMPUTED column and formats it too: dark_color = (label_color/2)::color
       renders "#000880" for an inserted "#001100".
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/InsertSpec.hs#L1068
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/InsertSpec.hs#L1068
     source_line: 1068
     cases: [1826]
 
@@ -346,7 +346,7 @@ entries:
       JSON keys are never parsed (so a deliberately invalid due_at is ignored)
       and the omitted domain columns take the base table's DEFAULT, formatted
       through the representation cast.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/InsertSpec.hs#L1083
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/InsertSpec.hs#L1083
     source_line: 1083
     cases: [1827]
 
@@ -360,7 +360,7 @@ entries:
       label_color in the body never surfaces and no row is written through the
       view. Same assertion as the table form (case 1820) and as the PATCH form
       against this same view (case 1834).
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/InsertSpec.hs#L1097
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/InsertSpec.hs#L1097
     source_line: 1097
     cases: [1836]
 
@@ -370,7 +370,7 @@ entries:
       The `json AS <domain>` parsers run on a PATCH payload as well; with
       return=headers-only the response is 204 with no Content-Type and no
       Content-Length, but still carries Content-Range for the matched row.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/UpdateSpec.hs#L750
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/UpdateSpec.hs#L750
     source_line: 750
     cases: [1828]
 
@@ -378,7 +378,7 @@ entries:
     claim: >
       PATCH with return=representation and an explicit ?select parses the
       payload's domain values and re-formats the selected ones on the way out.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/UpdateSpec.hs#L765
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/UpdateSpec.hs#L765
     source_line: 765
     cases: [1829]
 
@@ -386,7 +386,7 @@ entries:
     claim: >
       PATCH with return=representation and no ?select formats every column of
       the patched row, the view's computed dark_color included.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/UpdateSpec.hs#L780
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/UpdateSpec.hs#L780
     source_line: 780
     cases: [1830]
 
@@ -394,7 +394,7 @@ entries:
     claim: >
       A single PATCH payload applied to several rows parses once and formats
       each returned row; Content-Range spans all matched rows.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/UpdateSpec.hs#L795
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/UpdateSpec.hs#L795
     source_line: 795
     cases: [1831]
 
@@ -402,7 +402,7 @@ entries:
     claim: >
       The same multi-row PATCH without ?select returns every column of every
       patched row, all formatted through their representation casts.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/UpdateSpec.hs#L814
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/UpdateSpec.hs#L814
     source_line: 814
     cases: [1832]
 
@@ -411,7 +411,7 @@ entries:
       ?columns= on a PATCH restricts which JSON keys are parsed: an invalid
       value under an unlisted key is never handed to its `json AS <domain>` cast
       and the corresponding stored column comes back unchanged.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/UpdateSpec.hs#L833
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/UpdateSpec.hs#L833
     source_line: 833
     cases: [1833]
 
@@ -420,7 +420,7 @@ entries:
       A PATCH whose ?columns= names a column missing from the schema cache fails
       with 400 PGRST204 naming the target relation, before any body value is
       parsed.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/UpdateSpec.hs#L850
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/UpdateSpec.hs#L850
     source_line: 850
     cases: [1834]
 
@@ -430,7 +430,7 @@ entries:
       the write-side cast would raise on the invalid value carried in the body):
       the parse lives in the LATERAL pgrst_body subquery of the UPDATE, which
       never has to produce a value when the target scan is empty.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/UpdateSpec.hs#L861
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/UpdateSpec.hs#L861
     source_line: 861
     cases: [1835]
 
@@ -442,7 +442,7 @@ entries:
       number). On a POST that omits the domain column with Prefer: missing=default,
       the column takes the domain DEFAULT (666) and the return=representation body
       is [{"id": 666, "name": "Lu"}] with status 201.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/InsertSpec.hs#L669
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/InsertSpec.hs#L669
     source_line: 669
     cases: [1814]
 
@@ -453,7 +453,7 @@ entries:
       evil_friends_with_column_default.id (domain devil_int DEFAULT 666, column
       DEFAULT 420) comes back as 420, still rendered with the base int type's
       plain JSON since devil_int has no representation cast.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/InsertSpec.hs#L680
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/InsertSpec.hs#L680
     source_line: 680
     cases: [1822]
 
@@ -479,7 +479,7 @@ gaps:
       details/hint/message would need either per-PG-version case variants or a
       regex body assertion (`expect.body_matches`), neither of which the case
       contract has.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L1900
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L1900
 
   - id: domain_representations.star_and_explicit_mix
     note: >
@@ -492,7 +492,7 @@ gaps:
       (an `expect.body_raw_json` that compares the exact wire bytes) before the
       case can be added; `body_contains` would be a strictly weaker assertion
       and is not used as a substitute.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/QuerySpec.hs#L1840
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/QuerySpec.hs#L1840
 
   - id: domain_representations.mutation_isolation
     note: >
@@ -510,7 +510,7 @@ gaps:
       model that block, and the previously-suspected collision between
       1811/1812/1813 (three POSTs of id=5 into datarep_todos) does not occur:
       all of them, plus 1823, pass together against the shared instance.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/SpecHelper.hs#L185
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/SpecHelper.hs#L185
 
   - id: domain_representations.view_mirror_hides_column_defaults
     note: >
@@ -530,7 +530,7 @@ gaps:
       `domain_representations` profile, the loader would have to build them as
       REAL TABLES the way `isolate_representations`/`isolate_mutations` already
       do for their areas — a view mirror cannot express this behavior.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/fixtures/schema.sql#L3234
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/fixtures/schema.sql#L3234
 
   - id: domain_representations.update_spec_ordering_block_belongs_to_ordering
     note: >
@@ -564,7 +564,7 @@ gaps:
       1227/1228). Its exclusion is recorded, with reasons, in the two gaps
       `domain_representations.computed_rels_datarep_response` and
       `domain_representations.designers_titlecasetext_fixture_divergence` below.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/UpdateSpec.hs#L870
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/UpdateSpec.hs#L870
 
   - id: domain_representations.computed_rels_datarep_response
     note: >
@@ -627,7 +627,7 @@ gaps:
       profile or a multi-step case shape. With only the fixture fold, the L110
       PATCH alone becomes a legitimate single-request case in this area's
       [1837..1849] range.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/ComputedRelsSpec.hs#L123
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/ComputedRelsSpec.hs#L123
 
   - id: domain_representations.designers_titlecasetext_fixture_divergence
     note: >
@@ -678,7 +678,7 @@ gaps:
       1137's `designer.name=like.*Hironobu*` still resolves because a domain
       over `text` smashes to `text` for `~~` operator resolution — unlike the
       `color` domain over `integer` in case 1821, which is why THAT one 404s).
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/fixtures/schema.sql#L2727
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/fixtures/schema.sql#L2727
 
   - id: domain_representations.column_default_fixture_not_yet_folded
     note: >
@@ -702,7 +702,7 @@ gaps:
       spec/conformance/fixtures/README.md). Re-check `to_regclass` before
       triaging a 1822 failure. Nothing in this area's spec files needs to change
       when the fold lands.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/fixtures/schema.sql#L3234
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/fixtures/schema.sql#L3234
 
   - id: domain_representations.arrays_and_composites
     note: >
@@ -712,7 +712,7 @@ gaps:
       rather than guessed. The catalog query that discovers representations
       (SchemaCache.hs dataRepresentations) only matches casts where one side is
       a DOMAIN (`typtype = 'd'`) and the other is exactly json or text.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/src/library/PostgREST/SchemaCache.hs#L404
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/src/library/PostgREST/SchemaCache.hs#L404
 
   - id: domain_representations.rpc_unsupported
     note: >
@@ -720,4 +720,4 @@ gaps:
       CHANGELOG entry that introduced the feature states "data representations
       are not implemented for RPC", and v16.0 ships no RpcSpec test exercising
       a datarep domain. No case models RPC + representations.
-    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/CHANGELOG.md#L649
+    source_url: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/CHANGELOG.md#L665

@@ -1,0 +1,28 @@
+id: 11150
+feature: select/spread/one-to-many-star-nested-to-one-star
+request:
+  method: GET
+  path: /factories?select=factory:name,...processes(*,...process_costs(*))&order=name&processes.order=name
+  headers: { Accept: application/json }
+schema: test
+expect:
+  status: 200
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body_exact:
+    - {"factory":"Factory A","id":[1, 2],"name":["Process A1", "Process A2"],"factory_id":[1, 1],"category_id":[1, 2],"process_id":[1, 2],"cost":[150.00, 200.00]}
+    - {"factory":"Factory B","id":[3, 4],"name":["Process B1", "Process B2"],"factory_id":[2, 2],"category_id":[1, 1],"process_id":[3, 4],"cost":[180.00, 70.00]}
+    - {"factory":"Factory C","id":[5, 6, 7, 8],"name":["Process C1", "Process C2", "Process XX", "Process YY"],"factory_id":[3, 3, 3, 3],"category_id":[2, 2, 2, 2],"process_id":[5, 6, null, 8],"cost":[40.00, 70.00, null, 40.00]}
+    - {"factory":"Factory D","id":[],"name":[],"factory_id":[],"category_id":[],"process_id":[],"cost":[]}
+notes: >
+  `*` inside a one-to-many spread combined with a nested to-one SPREAD that
+  also selects `*`: the columns of BOTH relations are hoisted to the root as
+  parallel arrays (`id`, `name`, `factory_id`, `category_id` from processes,
+  then `process_id`, `cost` from process_costs). Mirrors "should work when
+  selecting all columns in a nested to-one resource"
+  (SpreadQueriesSpec.hs:250, request at L251). "Process XX" has no
+  process_costs row, so its slot is `null` in both `process_id` and `cost` —
+  the left join's null is kept as an array element (cf. 11103), keeping all
+  six arrays the same length. 11104 pins `*` on the spread alone; this adds
+  the star expansion of the nested spread's own table.
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/SpreadQueriesSpec.hs#L250

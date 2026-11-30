@@ -27,4 +27,4 @@ notes: >-
   `put "/tiobe_pls?name=eq.Javascript&offset=1"`, L306 the exact error envelope,
   L307 matchStatus 400 + matchContentTypeJson). Companion to case 1016, which
   covers the `limit` spelling.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/spec/Feature/Query/UpsertSpec.hs#L394
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/spec/Feature/Query/UpsertSpec.hs#L394

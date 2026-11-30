@@ -20,8 +20,8 @@ notes: >
   itself invalid. v16.2 (PostgREST#5171) accepts that grammar again as
   deprecated syntax, so `.role.other` now loads (see 11700) and upstream
   rewrote the fixture entry to `@@.role.other`
-  (https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/io/fixtures/fixtures.yaml#L190).
+  (https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/io/fixtures/fixtures.yaml#L190).
   The deprecated grammar has its own invalid list
   (deprecatedinvalidroleclaimkeys, fixtures.yaml#L289, e.g. `role.other`),
   which fails with the same message.
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/test/io/test_cli.py#L216
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/test/io/test_cli.py#L216

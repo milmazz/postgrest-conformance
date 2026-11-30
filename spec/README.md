@@ -49,7 +49,7 @@ pass.
 > +45 on five), whose growth lived inside case `notes:`. Case **1821** shows why
 > the case half stayed flat here: its `notes:` argues four separate upstream
 > facts — the `OpQuant` vs `Op` arms of `SqlFragment.hs#L433`/`#L429`, the
-> `Error.hs#L584-L587` 42883→404 mapping, upstream's PG-version body branch at
+> `Error.hs#L589-L592` 42883→404 mapping, upstream's PG-version body branch at
 > `QuerySpec.hs#L1902-L1910`, and `SpecHelper.hs#L148`'s empty
 > `configDbExtraSearchPath` — using **bare `file#Lnnn` anchors rather than
 > URLs**, so a URL sweep sees one citation where the argument rests on five.
@@ -88,7 +88,7 @@ pass.
 
 > **Match the URL prefix, not just the tag.** A naive `grep -v 'postgrest/v16\.0/'`
 > reports dozens of false stale hits, because
-> `github.com/PostgREST/postgrest/blob/v16.4/…` puts `blob/` between the repo
+> `github.com/PostgREST/postgrest/blob/v16.6/…` puts `blob/` between the repo
 > and the tag. Sweep with a prefix-aware pattern
 > (`postgrest/(raw/|blob/|tree/)?<tag>`) or the count is wrong. Do not anchor on
 > `https://` either — several in-scope URLs are written scheme-less.
@@ -427,8 +427,8 @@ There are two layers:
    > wrote the tree's **second** `fixture_notes:` key (five entries). **And the
    > audit still found two behaviors with neither a case nor an entry**: the
    > `/rpc/*` per-operation `produces` / `responses.200` pair
-   > (`OpenAPI.hs#L448-449`) and the shared `$.parameters.on_conflict` definition
-   > (`#L275-286`), both emitted by every document the server can produce.
+   > (`OpenAPI.hs#L441-442`) and the shared `$.parameters.on_conflict` definition
+   > (`#L273-284`), both emitted by every document the server can produce.
    > Confirmed on disk during synthesis: `on_conflict` appears in four case files,
    > **none of them in the openapi band**, and nowhere in `openapi.yaml`. A gap
    > list records the gaps its author *saw* — which is the same lesson `rpc.yaml`'s
@@ -469,7 +469,7 @@ expect:
     Content-Range: "0-1/*"
   body_exact: [ ... ]          # body_exact | body_jsonpath | body_contains | body_raw | body_json
 notes: "..."                   # rationale, references the upstream it-block
-source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.4/...#L<n>
+source: https://raw.githubusercontent.com/PostgREST/postgrest/v16.6/...#L<n>
 ```
 
 The schema's `required` list is six keys — `id`, `feature`, `request`, `schema`,
@@ -685,7 +685,7 @@ no `mutations.delta.sql` and no `representations.delta.sql`.**
 > loader replaces with independent real tables — `items`, `articles`,
 > `complex_items`, `tiobe_pls`, `simple_pk`, `no_pk`, `single_unique`,
 > `compound_unique`, `safe_update_items`, `safe_delete_items`
-> (`isolate_mutations/1`, `lib/mix/tasks/bier.fixtures.load.ex:541-544`, a
+> (`isolate_mutations/1`, `tools/regen_area_schemas.exs:541-544`, a
 > hard-coded list). **Ten** of the pass's 17 new cases target relations
 > **outside** that list — `menagerie` (11402), `json_table` (11403), `car_models`
 > (11408, 11409, 11414), `only_pk` (11410, 11411), `tasks`/`projects` (11412),
@@ -701,7 +701,7 @@ no `mutations.delta.sql` and no `representations.delta.sql`.**
 >
 > **`representations` has the same structure with a different list, which is why
 > the previous revision's "the other areas never touch this" was wrong.**
-> `isolate_representations/1` (`lib/mix/tasks/bier.fixtures.load.ex:459-460`)
+> `isolate_representations/1` (`tools/regen_area_schemas.exs:459-460`)
 > replaces exactly **five** relations with independent real tables — `items`,
 > `projects`, `clients`, `complex_items`, `auto_incrementing_pk` — and
 > **`no_pk` is not among them**. So the representations re-sync's cases **1316**
@@ -863,8 +863,8 @@ un-audited area left**; `COVERAGE.md` → follow-up 1 is CLOSED.
 > **withdrawn**, **no fixture object**). Both uncovered behaviors are emitted by
 > **every** document the server can produce, and neither had a case *or* a gap
 > entry before the audit: the per-operation `produces` / `responses.200` pair on
-> every `/rpc/*` path item (`OpenAPI.hs#L448-449`) and the shared
-> `$.parameters.on_conflict` parameter definition (`#L275-284`). **Zero coverage
+> every `/rpc/*` path item (`OpenAPI.hs#L441-442`) and the shared
+> `$.parameters.on_conflict` parameter definition (`#L273-282`). **Zero coverage
 > plus zero disclosure is a worse state than a long gap list**, and it is exactly
 > the state a "the area was already re-synced" reading would have left in place.
 >
@@ -1043,9 +1043,9 @@ transcribed. Its history is 36 → 42 → 46 → 46 → 46 → 46 → 53 → 53 
 > **The total moved +4 this pass, and unusually the composition moved further
 > than the total.** The openapi pass produced **five** motions in one area:
 > **1651** moved *onto* implementation code (`RootSpec.hs#L35` →
-> `Response.hs#L218`), **1662** likewise (`OpenApiSpec.hs#L127` →
-> `OpenAPI.hs#L403`), three of the six new cases arrived there
-> (**1684** `OpenAPI.hs#L175`, **1687** `#L460`, **1688** `#L507`) — and **1682**
+> `Response.hs#L217`), **1662** likewise (`OpenApiSpec.hs#L127` →
+> `OpenAPI.hs#L396`), three of the six new cases arrived there
+> (**1684** `OpenAPI.hs#L175`, **1687** `#L453`, **1688** `#L500`) — and **1682**
 > moved *off* it, to `docs/references/api/openapi.rst#L71`, the **only** place
 > that prints the `db-root-spec` document the case asserts byte for byte. Net +4,
 > and the openapi band alone went 3 → **7**. Two of the five (1687, 1688) exist
@@ -1072,9 +1072,9 @@ The seven that produced the last real movement before this one are all
 representations cases —
 **1315**/**1317** (`Query/Statements.hs#L65`/`#L66`, the two Location
 suppressions), **1318** (`ApiRequest/Preferences.hs#L101`, duplicate `return=`
-resolves to the first token in *request* order), **1319** (`Plan.hs#L228`, an
+resolves to the first token in *request* order), **1319** (`ApiRequest.hs#L117`, an
 unknown value is ignored unless `handling=strict`), **1325**/**1326**
-(`Response.hs#L290`/`#L288`, `return=` not echoed on reads or RPC) and **1327**
+(`Response.hs#L289`/`#L287`, `return=` not echoed on reads or RPC) and **1327**
 (`Preferences.hs#L182`, fixed `Preference-Applied` order) — and every one pins a
 rule **upstream never asserts black-box**, which each says in its `notes:`. The
 implementation-anchored *share* is **7.48 %** (57/762) — **down** for the first
